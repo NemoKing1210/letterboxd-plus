@@ -138,6 +138,7 @@ export default {
   enhancedCrew: 'Equipo ampliado',
   enhancedCrewHint: 'Muestra retratos y nombres de todos en la sección de equipo.',
   showAllCast: 'Mostrar todo el reparto',
+  showLessCast: 'Mostrar menos reparto',
   showFilmMiniProfile: 'Mini tarjetas de películas',
   showFilmMiniProfileHint: 'Muestra una mini tarjeta con valoraciones para pósters en listas, catálogo y películas similares.',
   showUserMiniProfileHint: 'Muestra una mini tarjeta con datos del perfil al pasar el cursor sobre avatares y nombres.',

@@ -15,7 +15,7 @@ Letterboxd Plus 在影片页面加入 Rotten Tomatoes 和 Metacritic 评分，�
 [Greasemonkey](https://www.greasespot.net/)、
 [ScriptCat](https://scriptcat.org/) 以及其他支持 `// ==UserScript==` 元数据块的用户脚本管理器。
 
-> **状态：** `0.23.1`。包含评分、增强演职员、影片与会员迷你卡片、翻译、缓存控制以及七种界面语言。后续的 Letterboxd 增强功能可以作为独立模块添加。
+> **状态：** `0.24.1`。包含评分、增强演职员、影片与会员迷你卡片、翻译、缓存控制以及七种界面语言。后续的 Letterboxd 增强功能可以作为独立模块添加。
 
 > `@updateURL` / `@downloadURL` 指向 GitHub 的 `main` 分支 —— 下方的直接安装链接始终提供最新版本。
 
@@ -79,7 +79,7 @@ https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-p
 
 演员区块可以显示紧凑卡片，包含每位演员的头像、姓名和角色。剧组页面则对导演、制片、编剧和其他剧组成员采用相同呈现方式。
 
-只有在卡片接近可视区域时才会从 Letterboxd 公开的人物页面读取头像，并限制请求频率。首先显示前十位演员；其余内容在点击 **Show All** 并且卡片进入可视区域后才加载。结果仅保存在内存中。
+只有在卡片接近可视区域时才会从 Letterboxd 公开的人物页面读取头像，并限制请求频率。首先显示前十位演员；其余内容在点击 **Show All** 并且卡片进入可视区域后才加载。长名单滚动时，固定显示的 **Show Less** 按钮会保持可见，无需返回顶部即可收起演员列表。结果仅保存在内存中。
 
 ### 影片迷你卡片
 

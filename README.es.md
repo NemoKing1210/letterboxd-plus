@@ -23,7 +23,7 @@ Compatible con [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) y otros gestores que admiten el bloque de
 metadatos `// ==UserScript==`.
 
-> **Estado:** `0.23.1`. Incluye valoraciones, Reparto y Equipo mejorados, mini
+> **Estado:** `0.24.1`. Incluye valoraciones, Reparto y Equipo mejorados, mini
 > tarjetas de películas y miembros, traducción, control de caché e interfaz en
 > siete idiomas. Se pueden añadir más mejoras de Letterboxd como módulos
 > independientes.
@@ -109,8 +109,9 @@ dirección, producción, guion y otros miembros del equipo.
 Los retratos se leen de páginas públicas de personas de Letterboxd solo cuando
 las tarjetas se acercan a la vista, con un límite de solicitudes. Primero se
 muestran diez miembros del reparto; el resto queda sin cargar hasta pulsar
-**Show All** y que sus tarjetas se acerquen a la vista. Los resultados se
-guardan solo en memoria.
+**Show All** y que sus tarjetas se acerquen a la vista. En listas largas, el
+control fijo **Show Less** permanece accesible al desplazarse, para plegar el
+reparto sin volver arriba. Los resultados se guardan solo en memoria.
 
 ### Mini tarjetas de películas
 

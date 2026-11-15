@@ -4,11 +4,16 @@ import { t } from '../../i18n/index.js';
 
 const CARD_CLASS = 'lbp-cast-card';
 const ENHANCED_LIST_CLASS = 'lbp-cast-list--enhanced';
+const EXPANDED_LIST_CLASS = 'lbp-cast-list--expanded';
+const LESS_BUTTON_CLASS = 'lbp-cast-show-less';
+const CAST_LIST_ID_PREFIX = 'lbp-cast-list-';
 const PORTRAIT_ROOT_MARGIN = '240px 0px';
 const VISIBLE_CAST_COUNT = 10;
 
 const observedCards = new Set();
 const castTriggers = new Map();
+const castLists = new Map();
+let castListId = 0;
 let portraitObserver = null;
 
 function loadPortrait(card) {
@@ -116,17 +121,89 @@ function enhanceCard(anchor) {
   observeCard(anchor);
 }
 
-function expandCast(list, trigger) {
-  list.classList.add('lbp-cast-list--expanded');
+function getCastListState(list) {
+  let state = castLists.get(list);
+  if (!state) {
+    state = { trigger: null, lessButton: null, onLessClick: null };
+    castLists.set(list, state);
+  }
+  return state;
+}
+
+function ensureCastListId(list) {
+  if (!list.id) list.id = `${CAST_LIST_ID_PREFIX}${++castListId}`;
+  return list.id;
+}
+
+function setLessButtonVisible(state, visible) {
+  if (!state.lessButton) return;
+  state.lessButton.hidden = !visible;
+  state.lessButton.setAttribute('aria-expanded', String(visible));
+}
+
+function ensureLessButton(list, state) {
+  if (state.lessButton?.isConnected) {
+    state.lessButton.textContent = t('showLessCast');
+    return state.lessButton;
+  }
+
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = `text-slug ${LESS_BUTTON_CLASS}`;
+  button.textContent = t('showLessCast');
+  button.hidden = true;
+  button.setAttribute('aria-expanded', 'false');
+  button.setAttribute('aria-controls', ensureCastListId(list));
+
+  const onLessClick = () => collapseCast(list, state);
+  button.addEventListener('click', onLessClick);
+  list.insertAdjacentElement('afterend', button);
+
+  state.lessButton = button;
+  state.onLessClick = onLessClick;
+  return button;
+}
+
+function expandCast(list, trigger, state) {
+  list.classList.add(EXPANDED_LIST_CLASS);
   trigger.setAttribute('aria-expanded', 'true');
   trigger.hidden = true;
+  setLessButtonVisible(state, true);
+}
+
+function collapseCast(list, state) {
+  const { trigger } = state;
+  if (!trigger) return;
+
+  const listTop = list.getBoundingClientRect().top;
+  list.classList.remove(EXPANDED_LIST_CLASS);
+  trigger.hidden = false;
+  trigger.setAttribute('aria-expanded', 'false');
+  setLessButtonVisible(state, false);
+
+  trigger.focus({ preventScroll: true });
+  if (listTop < 0) {
+    const reduceMotion = window.matchMedia?.(
+      '(prefers-reduced-motion: reduce)',
+    )?.matches;
+    trigger.scrollIntoView({
+      block: 'center',
+      behavior: reduceMotion ? 'auto' : 'smooth',
+    });
+  }
 }
 
 function setupCastTrigger(list, cards) {
   for (const [index, card] of cards.entries()) {
     card.classList.toggle('lbp-cast-card--extra', index >= VISIBLE_CAST_COUNT);
   }
-  if (cards.length <= VISIBLE_CAST_COUNT) return;
+
+  const state = getCastListState(list);
+  if (cards.length <= VISIBLE_CAST_COUNT) {
+    state.trigger = null;
+    setLessButtonVisible(state, false);
+    return;
+  }
 
   let trigger = list.querySelector(
     '.lbp-cast-show-all, #has-cast-overflow',
@@ -142,9 +219,14 @@ function setupCastTrigger(list, cards) {
   } else {
     trigger.classList.add('lbp-cast-show-all');
   }
+
+  state.trigger = trigger;
+  ensureLessButton(list, state);
+  setLessButtonVisible(state, list.classList.contains(EXPANDED_LIST_CLASS));
+
   if (castTriggers.has(trigger)) {
-    const state = castTriggers.get(trigger);
-    if (state?.isCreated) trigger.textContent = t('showAllCast');
+    const triggerState = castTriggers.get(trigger);
+    if (triggerState?.isCreated) trigger.textContent = t('showAllCast');
     return;
   }
 
@@ -163,13 +245,13 @@ function setupCastTrigger(list, cards) {
   const onClick = (event) => {
     event.preventDefault();
     event.stopImmediatePropagation();
-    expandCast(list, trigger);
+    expandCast(list, trigger, state);
   };
   const onKeydown = (event) => {
     if (trigger.tagName !== 'A' || !['Enter', ' '].includes(event.key)) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    expandCast(list, trigger);
+    expandCast(list, trigger, state);
   };
   trigger.addEventListener('click', onClick, true);
   trigger.addEventListener('keydown', onKeydown, true);
@@ -211,6 +293,16 @@ function restoreCard(card) {
   card.replaceChildren(document.createTextNode(name));
 }
 
+function removeLessButton(state) {
+  if (!state.lessButton) return;
+  if (state.onLessClick) {
+    state.lessButton.removeEventListener('click', state.onLessClick);
+  }
+  state.lessButton.remove();
+  state.lessButton = null;
+  state.onLessClick = null;
+}
+
 function cleanupDetachedObservers() {
   for (const card of observedCards) {
     if (!card.isConnected) {
@@ -225,6 +317,12 @@ function cleanupDetachedObservers() {
       castTriggers.delete(trigger);
     }
   }
+  for (const [list, state] of castLists) {
+    if (!list.isConnected) {
+      removeLessButton(state);
+      castLists.delete(list);
+    }
+  }
 }
 
 function disableEnhancedCast() {
@@ -232,11 +330,13 @@ function disableEnhancedCast() {
     restoreCard(card);
   }
   for (const list of document.querySelectorAll(`.${ENHANCED_LIST_CLASS}`)) {
-    list.classList.remove(
-      ENHANCED_LIST_CLASS,
-      'lbp-cast-list--expanded',
-    );
+    list.classList.remove(ENHANCED_LIST_CLASS, EXPANDED_LIST_CLASS);
+    if (list.id.startsWith(CAST_LIST_ID_PREFIX)) list.removeAttribute('id');
   }
+  for (const state of castLists.values()) {
+    removeLessButton(state);
+  }
+  castLists.clear();
   for (const [trigger, state] of castTriggers) {
     restoreCastTrigger(trigger, state);
   }

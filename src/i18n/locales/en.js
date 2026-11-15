@@ -134,6 +134,7 @@ export default {
   enhancedCrew: 'Enhanced crew',
   enhancedCrewHint: 'Show portraits and names for everyone listed in the Crew section.',
   showAllCast: 'Show all cast',
+  showLessCast: 'Show less cast',
   showFilmMiniProfile: 'Film mini-cards',
   showFilmMiniProfileHint: 'Show a mini-card with ratings for posters in lists, browse, and similar films.',
   showUserMiniProfile: 'User mini-cards',

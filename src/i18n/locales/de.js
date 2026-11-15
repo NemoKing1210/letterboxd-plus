@@ -139,6 +139,7 @@ export default {
   enhancedCrew: 'Erweiterter Stab',
   enhancedCrewHint: 'Zeigt Porträts und Namen aller Einträge im Stab-Bereich.',
   showAllCast: 'Gesamte Besetzung anzeigen',
+  showLessCast: 'Weniger Besetzung anzeigen',
   showFilmMiniProfile: 'Film-Minikarten',
   showFilmMiniProfileHint: 'Zeigt eine Minikarte mit Wertungen für Poster in Listen, im Katalog und bei ähnlichen Filmen.',
   showUserMiniProfileHint: 'Zeigt eine Minikarte mit Profildetails beim Hover über Avatare und Anzeigenamen.',

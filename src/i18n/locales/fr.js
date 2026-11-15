@@ -146,6 +146,7 @@ export default {
   enhancedCrew: 'Équipe enrichie',
   enhancedCrewHint: 'Affiche portraits et noms de tous dans la section équipe.',
   showAllCast: 'Afficher toute la distribution',
+  showLessCast: 'Afficher moins de distribution',
   showFilmMiniProfile: 'Mini-cartes de films',
   showFilmMiniProfileHint: 'Affiche une mini-carte avec notes pour les affiches dans les listes, le catalogue et les films similaires.',
   showUserMiniProfile: 'Mini-cartes utilisateurs',

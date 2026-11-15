@@ -138,6 +138,7 @@ export default {
   enhancedCrew: 'Расширенная съёмочная группа',
   enhancedCrewHint: 'Показывать портреты и имена всех участников в разделе Crew.',
   showAllCast: 'Показать всех актёров',
+  showLessCast: 'Свернуть список актёров',
   showFilmMiniProfile: 'Мини-карточки фильмов',
   showFilmMiniProfileHint: 'Показывать мини-карточку с рейтингами для постеров в списках, каталоге и похожих фильмах.',
   showUserMiniProfile: 'Мини-карточки пользователей',

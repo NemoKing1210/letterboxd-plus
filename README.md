@@ -3,7 +3,7 @@
 [![CI](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-00e054?style=for-the-badge&labelColor=14181c)](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-40bcf4?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.23.1-ff8000?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/package.json)
+[![Version](https://img.shields.io/badge/version-0.24.1-ff8000?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/package.json)
 
 **English** · [Русский](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.ru.md) · [Español](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.es.md) · [Português (Brasil)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.pt-BR.md) · [Deutsch](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.de.md) · [Français](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.fr.md) · [简体中文](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.zh-CN.md)
 
@@ -24,7 +24,7 @@ Compatible with [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/), and other managers that support the
 `// ==UserScript==` metadata block.
 
-> **Status:** `0.23.1`. Ratings, enhanced Cast and Crew, film and member
+> **Status:** `0.24.1`. Ratings, enhanced Cast and Crew, film and member
 > mini-cards, translation, cache controls, and a seven-language interface are
 > available. More Letterboxd enhancements can be added as independent feature
 > modules.
@@ -108,7 +108,9 @@ writers, and other crew members.
 Portraits are read from public Letterboxd person pages only as cards approach
 the viewport, with a small request limit. The first ten cast members are shown
 initially; the rest remain unloaded until **Show All** is selected and their
-cards approach the viewport. Results are kept in memory only.
+cards approach the viewport. On long lists a sticky **Show Less** control stays
+in reach while scrolling, so the cast can be collapsed without returning to the
+top. Results are kept in memory only.
 
 ### Film mini-cards
 

@@ -23,7 +23,7 @@ Compatible avec [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) et les autres gestionnaires qui prennent en
 charge le bloc de métadonnées `// ==UserScript==`.
 
-> **Statut :** `0.23.1`. Inclut les notes, les distributions et équipes
+> **Statut :** `0.24.1`. Inclut les notes, les distributions et équipes
 > enrichies, les mini-fiches de films et de membres, la traduction, le contrôle
 > du cache et une interface en sept langues. D'autres améliorations de
 > Letterboxd peuvent être ajoutées comme modules indépendants.
@@ -110,7 +110,9 @@ Les portraits sont lus depuis les pages publiques des personnes sur Letterboxd
 uniquement lorsque les cartes approchent de la zone visible, avec une limite de
 requêtes modérée. Les dix premiers membres de la distribution apparaissent
 d'abord ; le reste n'est chargé qu'après avoir choisi **Show All** et fait
-apparaître les cartes. Les résultats sont conservés uniquement en mémoire.
+apparaître les cartes. Sur les longues listes, le contrôle fixe **Show Less**
+reste accessible pendant le défilement, pour replier la distribution sans
+remonter. Les résultats sont conservés uniquement en mémoire.
 
 ### Mini-fiches de films
 

@@ -137,6 +137,7 @@ export default {
   enhancedCrew: '增强幕后团队',
   enhancedCrewHint: '在幕后团队区块中显示所有成员的头像和姓名。',
   showAllCast: '显示全部演员',
+  showLessCast: '收起演员列表',
   showFilmMiniProfile: '影片迷你卡片',
   showFilmMiniProfileHint: '在列表、浏览页和相似影片的海报上显示带评分的迷你卡片。',
   showUserMiniProfile: '用户迷你卡片',

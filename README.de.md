@@ -23,7 +23,7 @@ Kompatibel mit [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) und anderen Managern, die den
 Metadatenblock `// ==UserScript==` unterstützen.
 
-> **Status:** `0.23.1`. Enthält Wertungen, erweiterte Besetzung und Crew,
+> **Status:** `0.24.1`. Enthält Wertungen, erweiterte Besetzung und Crew,
 > Minikarten für Filme und Mitglieder, Übersetzung, Cache-Steuerung und eine
 > Oberfläche in sieben Sprachen. Weitere Letterboxd-Verbesserungen können als
 > unabhängige Module ergänzt werden.
@@ -109,7 +109,9 @@ Produktion, Drehbuch und weitere Crew-Mitglieder.
 Porträts werden nur dann von öffentlichen Letterboxd-Personenseiten gelesen,
 wenn sich die Karten dem sichtbaren Bereich nähern, mit einem kleinen
 Anfragelimit. Zunächst erscheinen die ersten zehn Besetzungsmitglieder; der Rest
-bleibt ungeladen, bis **Show All** gewählt und die Karten sichtbar werden.
+bleibt ungeladen, bis **Show All** gewählt und die Karten sichtbar werden. Bei
+langen Listen bleibt die fixierte Schaltfläche **Show Less** beim Scrollen
+erreichbar, sodass die Besetzung ohne Zurückscrollen eingeklappt werden kann.
 Ergebnisse werden nur im Arbeitsspeicher gehalten.
 
 ### Film-Minikarten

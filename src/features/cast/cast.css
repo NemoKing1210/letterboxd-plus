@@ -116,6 +116,49 @@
   font: inherit;
 }
 
+.lbp-cast-list--enhanced > .lbp-cast-show-all[hidden] {
+  display: none;
+}
+
+.lbp-cast-show-less {
+  appearance: none;
+  border: 0;
+  bottom: 12px;
+  box-shadow: inset 0 1px #ffffff0d, 0 6px 16px rgba(0, 0, 0, 0.35);
+  box-sizing: border-box;
+  cursor: pointer;
+  display: block;
+  font: inherit;
+  font-size: var(--font-size, 0.8125rem);
+  line-height: 1.5;
+  margin-top: 12px;
+  position: sticky;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  width: fit-content;
+  z-index: 4;
+}
+
+.lbp-cast-show-less:hover,
+.lbp-cast-show-less:active {
+  background: #303840;
+  color: #def;
+}
+
+.lbp-cast-show-less:focus-visible {
+  outline: 2px solid var(--lbp-blue);
+  outline-offset: 2px;
+}
+
+.lbp-cast-show-less[hidden] {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lbp-cast-show-less {
+    transition: none;
+  }
+}
+
 .lbp-cast-list--enhanced:not(.lbp-cast-list--expanded)
   .lbp-cast-card--extra {
   display: none;
