@@ -489,6 +489,7 @@
   background: #0f1317;
   border: 1px solid #456;
   border-radius: 5px;
+  box-sizing: border-box;
   color: #fff;
   font: inherit;
   padding: 8px 10px;
