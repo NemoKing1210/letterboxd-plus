@@ -18,10 +18,55 @@ Tampermonkey, Violentmonkey, Greasemonkey, ScriptCat, and compatible managers.
 Edit files under `src/`. Never hand-edit generated `.user.js` or `.meta.js`
 files; regenerate them with `npm run build`.
 
+## Task backlog (TODO.md)
+
+[`TODO.md`](TODO.md) is the single source of truth for planned work. Read it
+before starting a task, and do not start work that is not in the backlog unless
+the user explicitly asks for it.
+
+When adding a task, describe it in as much detail as a small implementation
+plan, not as a one-line reminder. The task must preserve enough context for a
+future agent to execute it without rediscovering the problem:
+
+- **Context** — current behavior, why the task matters, and links to the
+  relevant files, docs, commits, or user reports.
+- **Approach** — intended steps, modules to touch, and alternatives already
+  ruled out.
+- **Scope** — what is in and out of the task; split work that is too large.
+- **Acceptance** — observable checks that prove completion.
+- **Verify** — commands and manual checks to run.
+- **Risks / open questions** — unknowns, dependencies, and decisions still
+  needed.
+
+Prefer more detail over brevity. If the approach is not settled yet, record the
+open questions and options instead of leaving a vague reminder.
+
+Workflow for every task:
+
+1. **Select** — take the highest-priority unblocked task, or the one the user
+   names. Check its priority, dependencies, and `Blocked by` field.
+2. **Plan before coding** — write down the goal, files to touch, approach,
+   risks, acceptance criteria, and verification. Use plan mode for non-trivial
+   work and wait for approval; for small fixes, record the plan in the task
+   itself. If requirements are unclear, resolve them with the user before
+   implementation.
+3. **Implement** — follow the conventions below and keep the change scoped to
+   the task.
+4. **Verify** — run `npm run ci`. For UI work also check the affected live
+   Letterboxd page, keyboard/focus behavior, responsive layout, and
+   `prefers-reduced-motion`.
+5. **Ship** — bump the version, run `npm run build`, update the task status,
+   notes, and commit/PR link, then move it to **Done**.
+
+Update `TODO.md` in the same change that implements a task. Never report a task
+complete while a verification step is failing or was skipped. If a task grows
+beyond its original scope, split it and record the new task before continuing.
+
 ## Architecture
 
 - `src/main.js` initializes the userscript, registers the settings command,
   and rescans dynamic Letterboxd pages via `src/features/index.js`.
+- [`TODO.md`](TODO.md) tracks the planned-work backlog and per-task plans.
 - `src/core/constants.js` contains storage keys, defaults, URLs, and timeouts.
 - `src/core/cache.js` owns rating cache persistence, usage statistics, and cleanup.
 - `src/core/settings.js` validates and persists settings through GM storage.

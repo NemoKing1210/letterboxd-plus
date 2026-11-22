@@ -1,0 +1,154 @@
+# TODO.md — Letterboxd Plus backlog
+
+Planned work for Letterboxd Plus. This file is the single source of truth for
+what to do next; git history is the record of what shipped. Keep it accurate —
+an agent or contributor should be able to pick the next task from here without
+re-reading the whole codebase.
+
+- Rules and conventions: [`AGENTS.md`](AGENTS.md)
+- Visual language: [`DESIGN.md`](DESIGN.md)
+- Letterboxd DOM notes: [`docs/letterboxd-dom/`](docs/letterboxd-dom/README.md)
+
+## How to work a task
+
+1. **Select** — pick the highest-priority task in **In progress** or **Up
+   next**, or the task the user named. Respect `Blocked by`.
+2. **Plan before coding** — write the goal, files to touch, approach, risks,
+   acceptance criteria, and verification. Use plan mode for anything beyond a
+   trivial fix and wait for approval; for small fixes, record the plan in the
+   task itself. Resolve unclear requirements with the user first.
+3. **Implement** — follow [`AGENTS.md`](AGENTS.md) and stay inside the task
+   scope.
+4. **Verify** — run `npm run ci`. For UI changes also check the affected live
+   Letterboxd page, keyboard/focus behavior, responsive layout, and reduced
+   motion.
+5. **Ship** — bump the version, run `npm run build`, then update the task
+   (status, notes, commit/PR link) and move it to **Done**.
+
+Do not report a task complete while a verification step is failing or was
+skipped. If a task grows beyond its original scope, split it and record the
+new task before continuing.
+
+## Task format
+
+Use `LBP-###` IDs and never renumber them. Keep fields in this order:
+
+| Field | Meaning |
+|-------|---------|
+| **Priority** | `P0` blocker · `P1` next release · `P2` normal · `P3` nice-to-have |
+| **Area** | `core`, `api`, `ratings`, `cast`, `crew`, `film-mini-profile`, `user-mini-profile`, `translate`, `settings`, `i18n`, `docs`, `build` |
+| **Status** | `todo`, `planned`, `in progress`, `blocked`, `done` |
+| **Blocked by** | Task IDs or external input; `—` when none |
+| **Context** | Why the task exists, current behavior, and links to files/docs/commits |
+| **Approach** | Intended steps, modules to touch, alternatives ruled out |
+| **Scope** | What is in and out; split work that is too large |
+| **Plan** | Filled before implementation; link the approved plan |
+| **Acceptance** | Observable checks that prove completion; use checkboxes |
+| **Verify** | Commands and manual checks |
+| **Risks / open questions** | Unknowns, dependencies, decisions still needed |
+
+Write each task like a small implementation plan, not a one-line reminder. The
+next agent should be able to start from the task alone; prefer more detail over
+brevity, and record open questions when the approach is not settled yet.
+
+```markdown
+### LBP-000 — Imperative task title
+
+- **Priority:** P2 · **Area:** core · **Status:** todo
+- **Blocked by:** —
+- **Context:** current behavior, why it matters, links to files/docs/commits.
+- **Approach:** intended steps, modules to touch, alternatives ruled out.
+- **Scope:** what is in and out.
+- **Plan:** _(fill before implementation)_
+- **Acceptance:**
+  - [ ] ...
+- **Verify:** `npm run ci`; ...
+- **Risks / open questions:** unknowns, dependencies, decisions needed.
+```
+
+## At a glance
+
+| ID | Task | Priority | Area | Status |
+|----|------|----------|------|--------|
+| LBP-001 | Document list, diary, and search pages | P2 | docs | todo |
+| LBP-002 | Add parser tests | P2 | api | todo |
+| LBP-003 | Add a release QA checklist | P2 | docs | todo |
+
+## In progress
+
+_None._
+
+## Up next
+
+### LBP-001 — Document list, diary, and search pages in the DOM reference
+
+- **Priority:** P2 · **Area:** docs · **Status:** todo
+- **Blocked by:** saved Letterboxd HTML for those pages
+- **Context:** [`docs/letterboxd-dom/README.md`](docs/letterboxd-dom/README.md)
+  still lists list, diary, and search as `TODO (send HTML)`. Film mini-cards
+  already run on these pages, so the stable poster-card selectors should be
+  written down instead of rediscovered.
+- **Plan:** _(fill before implementation)_
+- **Acceptance:**
+  - [ ] Add page doc(s) under `docs/letterboxd-dom/` for list, diary, and
+        search pages.
+  - [ ] Update the catalog row from `TODO (send HTML)` to `Documented`.
+  - [ ] Cross-check selectors against saved HTML and the live site.
+  - [ ] Note the sample page and capture date in the doc footer.
+- **Verify:** links resolve; every documented selector matches the saved page.
+
+### LBP-002 — Add automated tests for external parsers
+
+- **Priority:** P2 · **Area:** api · **Status:** todo
+- **Blocked by:** —
+- **Context:** `npm run ci` only builds and verifies artifacts. The parsers
+  in `src/api/` (Rotten Tomatoes, Metacritic, film profile, user profile,
+  Google Translate) are exercised manually, so selector or markup changes can
+  silently break scores and mini-cards.
+- **Plan:** _(fill before implementation)_
+- **Acceptance:**
+  - [ ] Use Node's built-in `node:test`; do not add a runtime dependency.
+  - [ ] Add sanitized fixtures under `test/fixtures/` — no personal data.
+  - [ ] Cover success, missing-score, and provider-error responses for each
+        provider.
+  - [ ] Run the suite from `npm run ci`.
+  - [ ] Document the test command in `README.md` and `AGENTS.md`.
+- **Verify:** `npm test`; `npm run ci` fails when a parser assertion breaks.
+
+### LBP-003 — Add a release QA checklist
+
+- **Priority:** P2 · **Area:** docs · **Status:** todo
+- **Blocked by:** —
+- **Context:** UI, cache, and localization regressions are currently caught by
+  hand with no documented pass. A checklist makes releases repeatable and gives
+  the acceptance step in this file something concrete to run.
+- **Plan:** _(fill before implementation)_
+- **Acceptance:**
+  - [ ] Add `docs/qa-checklist.md`.
+  - [ ] Cover ratings, cast/crew, both mini-cards, translation, every settings
+        tab, cache limits, and provider failure states.
+  - [ ] Include a locale pass for all seven languages plus `auto` fallback.
+  - [ ] Link it from `README.md` (Development) and `AGENTS.md`.
+- **Verify:** the checklist can be followed start to finish on a fresh install.
+
+## Ideas
+
+Not scheduled and not approved. Do not start these without a product decision.
+
+- **IDE-001 — IMDb as a third rating provider.** Needs a terms/API review, a
+  new cache key, and matching rules against Letterboxd's TMDB identifier.
+- **IDE-002 — Export and import settings and cache.** Useful for migrating
+  browsers; needs a schema version and validation on import.
+- **IDE-003 — Per-provider cache durations.** The Cache tab currently exposes
+  one retention value for every source; split it only if users need different
+  freshness per provider.
+
+## Done
+
+Recently shipped. Older entries live in git history; remove entries once they
+stop being useful.
+
+- **v0.24.3** — Keep settings inputs inside field cards.
+- **v0.24.2** — Sticky **Show Less** control for long cast lists.
+- **v0.23.1** — Screenshots, security policy, localized READMEs, and an RT
+  score parsing fix.
