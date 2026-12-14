@@ -2,6 +2,13 @@
 
 All notable changes to Letterboxd Plus are documented in this file.
 
+## [0.26.4] - 2026-12-14
+
+### Fixed
+
+- Clean the website dependency lockfile so `npm ci` works on Linux and the CI
+  and GitHub Pages workflows can build the site.
+
 ## [0.26.3] - 2026-12-14
 
 ### Changed

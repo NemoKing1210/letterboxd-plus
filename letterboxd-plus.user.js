@@ -7,7 +7,7 @@
 // @name:fr            Letterboxd Plus
 // @name:zh-CN         Letterboxd Plus
 // @namespace          https://github.com/NemoKing1210/letterboxd-plus
-// @version            0.26.3
+// @version            0.26.4
 // @author             NemoKing1210
 // @description        Adds external ratings, film hover mini-cards, and enhanced cast to Letterboxd
 // @description:ru     Добавляет в Letterboxd внешние рейтинги, мини-карточки фильмов и карточки актёров
@@ -5780,7 +5780,7 @@
   var _GM_registerMenuCommand = /* @__PURE__ */ (() => typeof GM_registerMenuCommand != "undefined" ? GM_registerMenuCommand : void 0)();
   var _GM_setValue = /* @__PURE__ */ (() => typeof GM_setValue != "undefined" ? GM_setValue : void 0)();
   var _GM_xmlhttpRequest = /* @__PURE__ */ (() => typeof GM_xmlhttpRequest != "undefined" ? GM_xmlhttpRequest : void 0)();
-  const version = "0.26.3";
+  const version = "0.26.4";
   const pkg = {
     version
   };

@@ -29,7 +29,7 @@ Compatível com [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) e outros gerenciadores que aceitam o bloco
 de metadados `// ==UserScript==`.
 
-> **Status:** `0.26.3`. Inclui avaliações, Elenco e Equipe aprimorados, mini
+> **Status:** `0.26.4`. Inclui avaliações, Elenco e Equipe aprimorados, mini
 > cartões de filmes e membros, tradução, controle de cache e interface em sete
 > idiomas. Novas melhorias do Letterboxd podem ser adicionadas como módulos
 > independentes.
