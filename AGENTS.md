@@ -11,12 +11,18 @@ Tampermonkey, Violentmonkey, Greasemonkey, ScriptCat, and compatible managers.
 
 - Source entry point: `src/main.js`
 - Version source of truth: `package.json`
-- Generated install artifacts: `letterboxd-plus.user.js` and
-  `letterboxd-plus.meta.js`
+- Generated install artifacts: readable `letterboxd-plus.user.js`, minified
+  `letterboxd-plus.user.min.js`, and metadata-only `letterboxd-plus.meta.js`
 - License: MIT
 
-Edit files under `src/`. Never hand-edit generated `.user.js` or `.meta.js`
-files; regenerate them with `npm run build`.
+Edit files under `src/`. Never hand-edit generated `.user.js`, `.user.min.js`,
+or `.meta.js` files; regenerate them with `npm run build`.
+
+`letterboxd-plus.user.js` is the readable primary install/update artifact and
+the only variant to publish on Greasy Fork. `letterboxd-plus.user.min.js` is an
+optional minified build with its own `@updateURL` and `@downloadURL`. Both
+userscripts keep the same `@name` and `@namespace`, so installing one replaces
+the other.
 
 ## Task backlog (TODO.md)
 
@@ -163,7 +169,7 @@ Versioning and choose the increment according to the scope:
 
 Keep the version synchronized in `package.json` and `package-lock.json`.
 The userscript metadata and `SCRIPT_VERSION` are generated from
-`package.json`; run `npm run build` after bumping the version to refresh both
+`package.json`; run `npm run build` after bumping the version to refresh all
 root artifacts.
 
 ## Build and verification
@@ -178,13 +184,27 @@ npm run verify:artifacts
 npm run ci
 ```
 
+`npm run build` runs two Vite passes: a readable, unminified build
+(`letterboxd-plus.user.js` plus the shared `letterboxd-plus.meta.js`) and a
+minified build (`letterboxd-plus.user.min.js`, no extra meta file). The
+readable artifact is the primary install/update artifact and the only one that
+may be published on Greasy Fork; the minified artifact lives in the repository
+with its own update/download URLs. `verify:artifacts` checks dist ↔ root parity
+for all three files, readable/minified formatting, size and metadata parity,
+and that each artifact's URLs match its own filename.
+
 After every source, style, metadata, or version change, run `npm run build` so
 the root install artifacts stay synchronized. Before finishing, run
 `npm run ci` and check diagnostics for edited files.
 
 ## Do not
 
-- Hand-edit `letterboxd-plus.user.js` or `letterboxd-plus.meta.js`.
+- Hand-edit `letterboxd-plus.user.js`, `letterboxd-plus.user.min.js`, or
+  `letterboxd-plus.meta.js`.
+- Publish the minified artifact on Greasy Fork or point the readable artifact's
+  `@updateURL` / `@downloadURL` at the minified file.
+- Post-process the readable artifact with Terser; build both variants through
+  Vite modes so the userscript header and bundled CSS stay correct.
 - Commit `node_modules/`, `dist/`, or development-only update URLs.
 - Scrape aggressively, retry indefinitely, or cache request failures as valid
   ratings.

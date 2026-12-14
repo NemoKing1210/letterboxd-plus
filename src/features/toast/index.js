@@ -125,7 +125,7 @@ function bindEscape() {
     'keydown',
     (event) => {
       if (event.key !== 'Escape') return;
-      if (document.querySelector('.lbp-settings-backdrop')) return;
+      if (document.querySelector('.lbp-settings-dock')) return;
       const top = [...activeToasts.keys()].at(-1);
       if (top == null) return;
       event.preventDefault();

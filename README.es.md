@@ -23,7 +23,7 @@ Compatible con [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) y otros gestores que admiten el bloque de
 metadatos `// ==UserScript==`.
 
-> **Estado:** `0.24.1`. Incluye valoraciones, Reparto y Equipo mejorados, mini
+> **Estado:** `0.26.1`. Incluye valoraciones, Reparto y Equipo mejorados, mini
 > tarjetas de películas y miembros, traducción, control de caché e interfaz en
 > siete idiomas. Se pueden añadir más mejoras de Letterboxd como módulos
 > independientes.
@@ -324,6 +324,7 @@ letterboxd-plus/
 ├── scripts/                          # Copia y verificación de artefactos
 ├── .github/workflows/ci.yml          # Compilación y verificación
 ├── letterboxd-plus.user.js           # Userscript instalable generado
+├── letterboxd-plus.user.min.js       # Userscript opcional minificado generado
 ├── letterboxd-plus.meta.js           # Metadatos generados para actualizaciones
 ├── vite.config.js                    # Compilación y metadatos del userscript
 ├── package.json                      # Versión, dependencias y scripts npm
@@ -338,6 +339,7 @@ letterboxd-plus/
 | `src/` | Fuente legible; los cambios de producto se hacen aquí |
 | `dist/` | Salida local de Vite; generada e ignorada por git |
 | `letterboxd-plus.user.js` | Artefacto completo de instalación y actualización |
+| `letterboxd-plus.user.min.js` | Artefacto alternativo minificado con sus propias URL; no para Greasy Fork |
 | `letterboxd-plus.meta.js` | Metadatos ligeros para comprobar actualizaciones |
 | `vite.config.js` | `@match`, `@connect`, nombres, URL y configuración de compilación |
 
@@ -385,10 +387,14 @@ Después de cada cambio:
 
 1. actualiza la versión con Versionado Semántico;
 2. ejecuta `npm run ci`;
-3. incluye los artefactos regenerados `.user.js` y `.meta.js`.
+3. incluye los artefactos regenerados `.user.js`, `.user.min.js` y `.meta.js`.
 
-No edites directamente los artefactos minificados ni hagas commit de URL
-temporales de localhost.
+El archivo legible `letterboxd-plus.user.js` es el artefacto principal de
+instalación y actualización, y el único que debe publicarse en Greasy Fork. El
+archivo minificado `letterboxd-plus.user.min.js` tiene sus propios
+`@updateURL` y `@downloadURL`; ambos comparten el mismo `@name` y `@namespace`,
+así que instalar uno reemplaza al otro. No edites los artefactos generados
+directamente ni hagas commit de URL temporales de localhost.
 
 Consulta también:
 

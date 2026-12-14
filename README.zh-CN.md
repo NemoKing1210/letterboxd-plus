@@ -15,7 +15,7 @@ Letterboxd Plus 在影片页面加入 Rotten Tomatoes 和 Metacritic 评分，�
 [Greasemonkey](https://www.greasespot.net/)、
 [ScriptCat](https://scriptcat.org/) 以及其他支持 `// ==UserScript==` 元数据块的用户脚本管理器。
 
-> **状态：** `0.24.1`。包含评分、增强演职员、影片与会员迷你卡片、翻译、缓存控制以及七种界面语言。后续的 Letterboxd 增强功能可以作为独立模块添加。
+> **状态：** `0.26.1`。包含评分、增强演职员、影片与会员迷你卡片、翻译、缓存控制以及七种界面语言。后续的 Letterboxd 增强功能可以作为独立模块添加。
 
 > `@updateURL` / `@downloadURL` 指向 GitHub 的 `main` 分支 —— 下方的直接安装链接始终提供最新版本。
 
@@ -241,6 +241,7 @@ letterboxd-plus/
 ├── scripts/                          # 产物复制与校验
 ├── .github/workflows/ci.yml          # 构建与产物校验
 ├── letterboxd-plus.user.js           # 生成的可安装用户脚本
+├── letterboxd-plus.user.min.js       # 可选的压缩生成用户脚本
 ├── letterboxd-plus.meta.js           # 生成的更新元数据
 ├── vite.config.js                    # 构建与用户脚本元数据
 ├── package.json                      # 版本、依赖和 npm 脚本
@@ -255,6 +256,7 @@ letterboxd-plus/
 | `src/` | 可读源码；所有产品修改都在这里进行 |
 | `dist/` | 本地 Vite 输出；由构建生成并被 git 忽略 |
 | `letterboxd-plus.user.js` | 完整的安装和更新产物 |
+| `letterboxd-plus.user.min.js` | 使用独立更新 URL 的压缩替代产物；不适用于 Greasy Fork |
 | `letterboxd-plus.meta.js` | 用于更新检查的轻量元数据 |
 | `vite.config.js` | `@match`、`@connect`、名称、URL 和构建配置 |
 
@@ -301,9 +303,9 @@ npm run ci                 # 构建并运行所有仓库检查
 
 1. 按语义化版本更新版本号；
 2. 运行 `npm run ci`；
-3. 包含重新生成的 `.user.js` 和 `.meta.js` 产物。
+3. 包含重新生成的 `.user.js`、`.user.min.js` 和 `.meta.js` 产物。
 
-不要直接编辑压缩后的产物，也不要提交临时的本地更新 URL。
+可读的 `letterboxd-plus.user.js` 是主要的安装和更新产物，也是唯一应发布到 Greasy Fork 的版本。压缩版 `letterboxd-plus.user.min.js` 带有自己的 `@updateURL` 和 `@downloadURL`；两个产物共用相同的 `@name` 和 `@namespace`，因此安装其中一个会替换另一个。不要直接编辑生成的产物，也不要提交临时的本地更新 URL。
 
 另请参阅：
 

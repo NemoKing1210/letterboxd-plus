@@ -3,7 +3,7 @@
 [![CI](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-00e054?style=for-the-badge&labelColor=14181c)](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-40bcf4?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.24.1-ff8000?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/package.json)
+[![Version](https://img.shields.io/badge/version-0.26.1-ff8000?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/package.json)
 
 **English** · [Русский](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.ru.md) · [Español](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.es.md) · [Português (Brasil)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.pt-BR.md) · [Deutsch](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.de.md) · [Français](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.fr.md) · [简体中文](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.zh-CN.md)
 
@@ -24,7 +24,7 @@ Compatible with [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/), and other managers that support the
 `// ==UserScript==` metadata block.
 
-> **Status:** `0.24.1`. Ratings, enhanced Cast and Crew, film and member
+> **Status:** `0.26.1`. Ratings, enhanced Cast and Crew, film and member
 > mini-cards, translation, cache controls, and a seven-language interface are
 > available. More Letterboxd enhancements can be added as independent feature
 > modules.
@@ -344,6 +344,7 @@ letterboxd-plus/
 │   └── lib/artifacts.mjs             # Shared artifact names
 ├── .github/workflows/ci.yml          # Build and artifact verification
 ├── letterboxd-plus.user.js           # Installable generated userscript
+├── letterboxd-plus.user.min.js       # Minified optional generated userscript
 ├── letterboxd-plus.meta.js           # Metadata-only generated artifact
 ├── vite.config.js                    # Build and userscript metadata
 ├── package.json                      # Version, dependencies, npm scripts
@@ -361,6 +362,7 @@ letterboxd-plus/
 | `src/` | Readable source of truth; make product changes here |
 | `dist/` | Local Vite output; generated and gitignored |
 | `letterboxd-plus.user.js` | Full install/update artifact |
+| `letterboxd-plus.user.min.js` | Minified alternative with its own URLs; not for Greasy Fork |
 | `letterboxd-plus.meta.js` | Lightweight metadata used by update checks |
 | `vite.config.js` | `@match`, `@connect`, names, URLs, and build configuration |
 
@@ -407,10 +409,13 @@ After every change:
 
 1. update the version using Semantic Versioning;
 2. run `npm run ci`;
-3. include the regenerated `.user.js` and `.meta.js` artifacts.
+3. include the regenerated `.user.js`, `.user.min.js`, and `.meta.js` artifacts.
 
-Do not edit minified generated artifacts directly and do not commit temporary
-localhost update URLs.
+The readable `letterboxd-plus.user.js` is the main install/update artifact and
+the one to publish on Greasy Fork. The minified `letterboxd-plus.user.min.js`
+keeps its own `@updateURL` and `@downloadURL`; both artifacts share the same
+`@name` and `@namespace`, so installing one replaces the other. Do not edit any
+generated artifact directly and do not commit temporary localhost update URLs.
 
 See also:
 

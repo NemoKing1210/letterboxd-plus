@@ -42,6 +42,7 @@ jobs:
           name: letterboxd-plus-${{ github.sha }}
           path: |
             dist/letterboxd-plus.user.js
+            dist/letterboxd-plus.user.min.js
             dist/letterboxd-plus.meta.js
           if-no-files-found: ignore
           retention-days: 14

@@ -1,32 +1,14 @@
-export const TABS = [
-  'general',
-  'film',
-  'user-card',
-  'translate',
-  'cache',
-  'about',
-];
+export const TABS = Object.freeze([
+  { id: 'general', titleKey: 'tabGeneral', icon: 'sliders' },
+  { id: 'film', titleKey: 'tabFilm', icon: 'film' },
+  { id: 'user-card', titleKey: 'tabUserCard', icon: 'user' },
+  { id: 'translate', titleKey: 'tabTranslate', icon: 'translate' },
+  { id: 'cache', titleKey: 'tabCache', icon: 'database' },
+  { id: 'about', titleKey: 'tabAbout', icon: 'info' },
+]);
+
+export const TAB_IDS = Object.freeze(TABS.map((tab) => tab.id));
 
 export function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-}
-
-export function activateTab(dialog, tabId, shouldFocus = false) {
-  if (!TABS.includes(tabId)) return;
-  dialog.querySelectorAll('[data-tab]').forEach((tab) => {
-    const isActive = tab.dataset.tab === tabId;
-    tab.classList.toggle('is-active', isActive);
-    tab.setAttribute('aria-selected', String(isActive));
-    tab.tabIndex = isActive ? 0 : -1;
-    if (isActive && shouldFocus) tab.focus();
-  });
-  dialog.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
-    const show = panel.dataset.panel === tabId;
-    panel.classList.remove('is-entering');
-    panel.hidden = !show;
-    if (!show) return;
-    if (prefersReducedMotion()) return;
-    void panel.offsetWidth;
-    panel.classList.add('is-entering');
-  });
 }

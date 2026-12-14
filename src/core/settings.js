@@ -83,21 +83,47 @@ function normalizeSettings(value) {
   };
 }
 
-export function loadSettings() {
+let previewOverride = null;
+
+function readStoredSettings() {
   try {
     return normalizeSettings(GM_getValue(SETTINGS_KEY, DEFAULT_SETTINGS));
   } catch (error) {
     console.warn('[Letterboxd Plus] Failed to load settings.', error);
-    return { ...DEFAULT_SETTINGS };
+    return normalizeSettings(DEFAULT_SETTINGS);
   }
 }
 
+export function loadStoredSettings() {
+  return readStoredSettings();
+}
+
+export function loadSettings() {
+  if (previewOverride) return { ...previewOverride };
+  return readStoredSettings();
+}
+
+/**
+ * Apply a settings draft to the live page without persisting it.
+ * Passing a falsy value clears the preview and returns to stored settings.
+ */
+export function previewSettings(value) {
+  previewOverride = value ? normalizeSettings(value) : null;
+  return previewOverride ? { ...previewOverride } : null;
+}
+
+export function clearPreviewSettings() {
+  previewOverride = null;
+}
+
 export function saveSettings(value) {
+  previewOverride = null;
   const settings = normalizeSettings(value);
   GM_setValue(SETTINGS_KEY, settings);
   return settings;
 }
 
 export function resetSettings() {
+  previewOverride = null;
   return saveSettings({ ...DEFAULT_SETTINGS });
 }

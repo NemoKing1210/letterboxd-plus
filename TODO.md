@@ -73,6 +73,8 @@ brevity, and record open questions when the approach is not settled yet.
 | LBP-001 | Document list, diary, and search pages | P2 | docs | todo |
 | LBP-002 | Add parser tests | P2 | api | todo |
 | LBP-003 | Add a release QA checklist | P2 | docs | todo |
+| LBP-004 | Docked settings side panel with live previews | P1 | settings | done |
+| LBP-005 | Page spotlight for hovered settings | P2 | settings | done |
 
 ## In progress
 
@@ -148,6 +150,17 @@ Not scheduled and not approved. Do not start these without a product decision.
 Recently shipped. Older entries live in git history; remove entries once they
 stop being useful.
 
+- **v0.26.1** — Split build artifacts: readable `letterboxd-plus.user.js` for
+  Greasy Fork and minified `letterboxd-plus.user.min.js` with its own update
+  URLs; artifact verification now checks formatting, sizes, metadata, and URLs.
+- **v0.26.0** — **LBP-005:** Hovering or focusing a setting row highlights its
+  real page block, reveals hidden blocks through the live-preview pipeline, and
+  outlines the matching part of each preview card.
+- **v0.25.2** — Remove the logo mark from the settings header.
+- **v0.25.1** — Remove badges from settings tab items.
+- **v0.25.0** — **LBP-004:** Docked settings side panel with search, resizable
+  width, live previews for every section, hints, persistent UI state, and
+  redesigned About/Cache views across all seven locales.
 - **v0.24.3** — Keep settings inputs inside field cards.
 - **v0.24.2** — Sticky **Show Less** control for long cast lists.
 - **v0.23.1** — Screenshots, security policy, localized READMEs, and an RT

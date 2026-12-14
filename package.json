@@ -1,6 +1,6 @@
 {
   "name": "letterboxd-plus",
-  "version": "0.24.5",
+  "version": "0.26.1",
   "private": true,
   "type": "module",
   "description": "Userscript that extends Letterboxd with external ratings and quality-of-life features",
@@ -16,7 +16,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/copy-dist.mjs",
+    "build": "vite build && vite build --mode min && node scripts/copy-dist.mjs",
     "verify:artifacts": "node scripts/verify-artifacts.mjs",
     "ci": "npm run build && npm run verify:artifacts",
     "preview": "vite preview"

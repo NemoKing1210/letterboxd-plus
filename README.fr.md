@@ -23,7 +23,7 @@ Compatible avec [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) et les autres gestionnaires qui prennent en
 charge le bloc de métadonnées `// ==UserScript==`.
 
-> **Statut :** `0.24.1`. Inclut les notes, les distributions et équipes
+> **Statut :** `0.26.1`. Inclut les notes, les distributions et équipes
 > enrichies, les mini-fiches de films et de membres, la traduction, le contrôle
 > du cache et une interface en sept langues. D'autres améliorations de
 > Letterboxd peuvent être ajoutées comme modules indépendants.
@@ -332,6 +332,7 @@ letterboxd-plus/
 ├── scripts/                          # Copie et vérification des artefacts
 ├── .github/workflows/ci.yml          # Build et vérification des artefacts
 ├── letterboxd-plus.user.js           # Userscript généré installable
+├── letterboxd-plus.user.min.js       # Userscript généré optionnel minifié
 ├── letterboxd-plus.meta.js           # Métadonnées générées pour les mises à jour
 ├── vite.config.js                    # Build et métadonnées du userscript
 ├── package.json                      # Version, dépendances et scripts npm
@@ -346,6 +347,7 @@ letterboxd-plus/
 | `src/` | Source lisible ; les changements de produit se font ici |
 | `dist/` | Sortie Vite locale ; générée et ignorée par git |
 | `letterboxd-plus.user.js` | Artefact complet d'installation et de mise à jour |
+| `letterboxd-plus.user.min.js` | Artefact alternatif minifié avec ses propres URL ; pas pour Greasy Fork |
 | `letterboxd-plus.meta.js` | Métadonnées légères pour les vérifications de mise à jour |
 | `vite.config.js` | `@match`, `@connect`, noms, URL et configuration du build |
 
@@ -394,10 +396,15 @@ Après chaque changement :
 
 1. mettez à jour la version selon le versionnage sémantique ;
 2. lancez `npm run ci` ;
-3. incluez les artefacts régénérés `.user.js` et `.meta.js`.
+3. incluez les artefacts régénérés `.user.js`, `.user.min.js` et `.meta.js`.
 
-Ne modifiez pas directement les artefacts minifiés et ne commitez pas d'URL de
-mise à jour localhost temporaires.
+Le fichier lisible `letterboxd-plus.user.js` est l'artefact principal
+d'installation et de mise à jour, et la seule variante à publier sur Greasy
+Fork. Le fichier minifié `letterboxd-plus.user.min.js` possède ses propres
+`@updateURL` et `@downloadURL` ; les deux partagent le même `@name` et le même
+`@namespace`, donc installer l'un remplace l'autre. Ne modifiez pas directement
+les artefacts générés et ne commitez pas d'URL de mise à jour localhost
+temporaires.
 
 Voir aussi :
 

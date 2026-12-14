@@ -9,5 +9,5 @@ export const PAGE_POSTER_SELECTOR =
 export const UMP_POSTER_SELECTOR = 'a.lbp-ump__poster:not(.is-skeleton)';
 export const POSTER_SELECTOR = `${PAGE_POSTER_SELECTOR}, ${UMP_POSTER_SELECTOR}`;
 /** Skip FMP chrome / settings; UMP posters are intentionally eligible. */
-export const FMP_SKIP = `#${POPOVER_ID}, .lbp-fmp, .lbp-settings-backdrop`;
+export const FMP_SKIP = `#${POPOVER_ID}, .lbp-fmp, .lbp-settings-dock`;
 export const UMP_POPOVER_SELECTOR = '#lbp-user-mini-profile, .lbp-ump';

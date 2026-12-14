@@ -18,6 +18,16 @@ import {
 } from '../../core/constants.js';
 import { t } from '../../i18n/index.js';
 import { escapeAttr, escapeHtml } from '../../utils/html.js';
+import { iconSvg } from './icons.js';
+
+const ABOUT_FEATURES = Object.freeze([
+  { titleKey: 'filmGroupScores', hintKey: 'filmGroupScoresHint' },
+  { titleKey: 'filmGroupCast', hintKey: 'filmGroupCastHint' },
+  { titleKey: 'showFilmMiniProfile', hintKey: 'showFilmMiniProfileHint' },
+  { titleKey: 'showUserMiniProfile', hintKey: 'showUserMiniProfileHint' },
+  { titleKey: 'showTranslate', hintKey: 'showTranslateHint' },
+  { titleKey: 'cacheGroupUsage', hintKey: 'cacheDescription' },
+]);
 
 const CACHE_ENTITY_META = Object.freeze({
   film: {
@@ -102,9 +112,10 @@ export function stackListHtml(...content) {
   return `<div class="lbp-settings-list lbp-settings-list--stack">${content.filter(Boolean).join('')}</div>`;
 }
 
-export function fieldHtml(id, label, hint, controlHtml) {
+export function fieldHtml(id, label, hint, controlHtml, settingKey = '') {
+  const rowKey = settingKey || id;
   return `
-    <label class="lbp-field" for="${escapeAttr(id)}">
+    <label class="lbp-field" for="${escapeAttr(id)}" data-setting-row="${escapeAttr(rowKey)}">
       <span>${escapeHtml(label)}</span>
       <small>${escapeHtml(hint)}</small>
       ${controlHtml}
@@ -324,52 +335,86 @@ export function paintCachePanel(root, cacheHours, draft) {
     entities.replaceWith(wrapper.firstElementChild);
   }
 
-  const badge = root.querySelector('[data-cache-tab-badge]');
-  if (badge) badge.textContent = `${typed.fillPercent}%`;
   return typed;
 }
 
 export function aboutHtml() {
+  const features = ABOUT_FEATURES.map(
+    (feature) => `
+      <li class="lbp-about__feature">
+        <span class="lbp-about__feature-dot" aria-hidden="true"></span>
+        <span>
+          <strong>${escapeHtml(t(feature.titleKey))}</strong>
+          <small>${escapeHtml(t(feature.hintKey))}</small>
+        </span>
+      </li>
+    `,
+  ).join('');
+  const repoLabel = REPO_URL.replace(/^https?:\/\//, '').replace(/\/$/, '');
   return `
-    ${groupHtml(
-      'aboutGroupScript',
-      null,
-      stackListHtml(`
-        <div class="lbp-about__brand">
-          <span class="lbp-about__mark" aria-hidden="true"><i></i><i></i><i></i></span>
-          <strong>Letterboxd Plus</strong>
+    <section class="lbp-about">
+      <div class="lbp-about__hero">
+        <span class="lbp-about__mark lbp-about__mark--lg" aria-hidden="true"><i></i><i></i><i></i></span>
+        <div class="lbp-about__hero-copy">
+          <span class="lbp-about__eyebrow">${escapeHtml(t('aboutGroupScript'))}</span>
+          <h3 class="lbp-about__title">Letterboxd Plus</h3>
+          <p class="lbp-about__description">${escapeHtml(t('aboutDescription'))}</p>
+          <div class="lbp-about__chips">
+            <span>v${escapeHtml(SCRIPT_VERSION)}</span>
+            <span>${escapeHtml(t('aboutLicense'))}</span>
+          </div>
         </div>
-        <p class="lbp-about__description">${t('aboutDescription')}</p>
-        <div class="lbp-about__chips">
-          <span>v${SCRIPT_VERSION}</span>
-          <span>${t('aboutLicense')}</span>
+      </div>
+      <a class="lbp-about__repo" href="${escapeAttr(REPO_URL)}" target="_blank" rel="noopener noreferrer">
+        <span class="lbp-about__repo-icon" aria-hidden="true">GH</span>
+        <span>
+          <strong>${escapeHtml(t('aboutRepository'))}</strong>
+          <small>${escapeHtml(t('aboutRepositoryHint'))}</small>
+        </span>
+        <b aria-hidden="true">↗</b>
+      </a>
+      <section class="lbp-about__section">
+        <h3 class="lbp-about__section-title">${escapeHtml(t('aboutWhatItDoes'))}</h3>
+        <ul class="lbp-about__features">${features}</ul>
+      </section>
+      <section class="lbp-about__section lbp-about__privacy">
+        <span class="lbp-about__privacy-icon" aria-hidden="true">${iconSvg('shield', 20)}</span>
+        <div>
+          <h3 class="lbp-about__section-title">${escapeHtml(t('aboutPrivacyTitle'))}</h3>
+          <p>${escapeHtml(t('aboutPrivacyDesc'))}</p>
         </div>
-        <a class="lbp-about__repo" href="${REPO_URL}" target="_blank" rel="noopener noreferrer">
-          <span class="lbp-about__repo-icon" aria-hidden="true">GH</span>
-          <span>
-            <strong>${t('aboutRepository')}</strong>
-            <small>${t('aboutRepositoryHint')}</small>
-          </span>
-          <b aria-hidden="true">↗</b>
-        </a>
-      `),
-    )}
-    ${groupHtml(
-      'aboutAuthor',
-      null,
-      stackListHtml(`
+      </section>
+      <section class="lbp-about__section">
+        <h3 class="lbp-about__section-title">${escapeHtml(t('aboutDetails'))}</h3>
+        <dl class="lbp-about__details">
+          <div>
+            <dt>${escapeHtml(t('aboutVersion'))}</dt>
+            <dd>${escapeHtml(SCRIPT_VERSION)}</dd>
+          </div>
+          <div>
+            <dt>${escapeHtml(t('aboutLicense'))}</dt>
+            <dd>MIT</dd>
+          </div>
+          <div>
+            <dt>${escapeHtml(t('aboutRepository'))}</dt>
+            <dd><a href="${escapeAttr(REPO_URL)}" target="_blank" rel="noopener noreferrer">${escapeHtml(repoLabel)}</a></dd>
+          </div>
+        </dl>
+      </section>
+      <section class="lbp-about__section">
+        <h3 class="lbp-about__section-title">${escapeHtml(t('aboutAuthor'))}</h3>
         <div class="lbp-about__author">
-          <a href="${AUTHOR_URL}" target="_blank" rel="noopener noreferrer" aria-label="${AUTHOR_NAME}">
-            <img src="${AUTHOR_AVATAR_URL}" alt="" width="56" height="56" loading="lazy" decoding="async">
+          <a href="${escapeAttr(AUTHOR_URL)}" target="_blank" rel="noopener noreferrer" aria-label="${escapeAttr(AUTHOR_NAME)}">
+            <img src="${escapeAttr(AUTHOR_AVATAR_URL)}" alt="" width="56" height="56" loading="lazy" decoding="async">
           </a>
           <span>
-            <a class="lbp-about__author-name" href="${AUTHOR_URL}" target="_blank" rel="noopener noreferrer">${AUTHOR_NAME}</a>
-            <small>@${AUTHOR_HANDLE}</small>
-            <a class="lbp-about__email" href="mailto:${AUTHOR_EMAIL}">${AUTHOR_EMAIL}</a>
+            <a class="lbp-about__author-name" href="${escapeAttr(AUTHOR_URL)}" target="_blank" rel="noopener noreferrer">${escapeHtml(AUTHOR_NAME)}</a>
+            <small>@${escapeHtml(AUTHOR_HANDLE)}</small>
+            <a class="lbp-about__email" href="mailto:${escapeAttr(AUTHOR_EMAIL)}">${escapeHtml(AUTHOR_EMAIL)}</a>
           </span>
         </div>
-      `),
-    )}
+      </section>
+    </section>
   `;
 }
 

@@ -23,7 +23,7 @@ Kompatibel mit [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) und anderen Managern, die den
 Metadatenblock `// ==UserScript==` unterstützen.
 
-> **Status:** `0.24.1`. Enthält Wertungen, erweiterte Besetzung und Crew,
+> **Status:** `0.26.1`. Enthält Wertungen, erweiterte Besetzung und Crew,
 > Minikarten für Filme und Mitglieder, Übersetzung, Cache-Steuerung und eine
 > Oberfläche in sieben Sprachen. Weitere Letterboxd-Verbesserungen können als
 > unabhängige Module ergänzt werden.
@@ -327,6 +327,7 @@ letterboxd-plus/
 ├── scripts/                          # Kopieren und Prüfen von Artefakten
 ├── .github/workflows/ci.yml          # Build und Artefaktprüfung
 ├── letterboxd-plus.user.js           # Installierbares generiertes Userscript
+├── letterboxd-plus.user.min.js       # Minimiertes optionales generiertes Userscript
 ├── letterboxd-plus.meta.js           # Generierte Metadaten für Updates
 ├── vite.config.js                    # Build und Userscript-Metadaten
 ├── package.json                      # Version, Abhängigkeiten und npm-Skripte
@@ -341,6 +342,7 @@ letterboxd-plus/
 | `src/` | Lesbare Quelle; Produktänderungen erfolgen hier |
 | `dist/` | Lokale Vite-Ausgabe; generiert und von git ignoriert |
 | `letterboxd-plus.user.js` | Vollständiges Installations- und Update-Artefakt |
+| `letterboxd-plus.user.min.js` | Minifiziertes Alternativartefakt mit eigenen URLs; nicht für Greasy Fork |
 | `letterboxd-plus.meta.js` | Leichtgewichtige Metadaten für Update-Prüfungen |
 | `vite.config.js` | `@match`, `@connect`, Namen, URLs und Build-Konfiguration |
 
@@ -389,10 +391,14 @@ Nach jeder Änderung:
 
 1. Version nach Semantic Versioning aktualisieren;
 2. `npm run ci` ausführen;
-3. die neu erzeugten Artefakte `.user.js` und `.meta.js` einbeziehen.
+3. die neu erzeugten Artefakte `.user.js`, `.user.min.js` und `.meta.js` einbeziehen.
 
-Bearbeite minifizierte Artefakte nicht direkt und committe keine temporären
-Localhost-Update-URLs.
+Die lesbare `letterboxd-plus.user.js` ist das Hauptartefakt für Installation
+und Updates und die einzige Variante für Greasy Fork. Die minifizierte
+`letterboxd-plus.user.min.js` besitzt eigene `@updateURL`- und
+`@downloadURL`-Werte; beide Artefakte teilen sich `@name` und `@namespace`,
+daher ersetzt die Installation des einen das andere. Bearbeite generierte
+Artefakte nicht direkt und committe keine temporären Localhost-Update-URLs.
 
 Siehe auch:
 
