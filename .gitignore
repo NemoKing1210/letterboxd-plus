@@ -5,3 +5,7 @@ dist/
 Thumbs.db
 docs/superpowers/
 .superpowers/
+site/node_modules/
+site/_site/
+site/.cache/
+site/src/assets/screenshots/

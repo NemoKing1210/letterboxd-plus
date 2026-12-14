@@ -1,10 +1,17 @@
 # Letterboxd Plus
 
+<!-- lbp:readme -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="Letterboxd Plus">
+</p>
+
 [![CI](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml)
+[![Site](https://img.shields.io/badge/Site-nemoking1210.github.io-00e054?style=for-the-badge&labelColor=14181c)](https://nemoking1210.github.io/letterboxd-plus/)
 [![Installer le userscript](https://img.shields.io/badge/Install-userscript-00e054?style=for-the-badge&labelColor=14181c)](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js)
 [![Licence : MIT](https://img.shields.io/badge/License-MIT-40bcf4?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/LICENSE)
 
 [English](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.md) · [Русский](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.ru.md) · [Español](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.es.md) · [Português (Brasil)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.pt-BR.md) · [Deutsch](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.de.md) · **Français** · [简体中文](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.zh-CN.md)
+<!-- /lbp:readme -->
 
 Un userscript léger qui enrichit [Letterboxd](https://letterboxd.com/) avec des
 notes externes, des distributions et équipes plus détaillées, des mini-fiches au
@@ -23,7 +30,7 @@ Compatible avec [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) et les autres gestionnaires qui prennent en
 charge le bloc de métadonnées `// ==UserScript==`.
 
-> **Statut :** `0.26.1`. Inclut les notes, les distributions et équipes
+> **Statut :** `0.26.3`. Inclut les notes, les distributions et équipes
 > enrichies, les mini-fiches de films et de membres, la traduction, le contrôle
 > du cache et une interface en sept langues. D'autres améliorations de
 > Letterboxd peuvent être ajoutées comme modules indépendants.
@@ -330,6 +337,7 @@ letterboxd-plus/
 │   ├── letterboxd-dom/               # Sélecteurs stables et cartes de données
 │   └── screenshots/                  # Captures d'écran du README
 ├── scripts/                          # Copie et vérification des artefacts
+├── site/                             # Site du projet (Eleventy)
 ├── .github/workflows/ci.yml          # Build et vérification des artefacts
 ├── letterboxd-plus.user.js           # Userscript généré installable
 ├── letterboxd-plus.user.min.js       # Userscript généré optionnel minifié

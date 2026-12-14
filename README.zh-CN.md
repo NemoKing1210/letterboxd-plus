@@ -1,10 +1,17 @@
 # Letterboxd Plus
 
+<!-- lbp:readme -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="Letterboxd Plus">
+</p>
+
 [![CI](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml)
+[![网站](https://img.shields.io/badge/%E7%BD%91%E7%AB%99-nemoking1210.github.io-00e054?style=for-the-badge&labelColor=14181c)](https://nemoking1210.github.io/letterboxd-plus/)
 [![安装用户脚本](https://img.shields.io/badge/Install-userscript-00e054?style=for-the-badge&labelColor=14181c)](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js)
 [![许可证：MIT](https://img.shields.io/badge/License-MIT-40bcf4?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/LICENSE)
 
 [English](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.md) · [Русский](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.ru.md) · [Español](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.es.md) · [Português (Brasil)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.pt-BR.md) · [Deutsch](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.de.md) · [Français](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.fr.md) · **简体中文**
+<!-- /lbp:readme -->
 
 一个轻量级用户脚本，为 [Letterboxd](https://letterboxd.com/) 增加外部影片评分、更完整的演职员列表、悬停迷你卡片以及页面内翻译，同时不改变网站熟悉的观感。
 
@@ -15,7 +22,7 @@ Letterboxd Plus 在影片页面加入 Rotten Tomatoes 和 Metacritic 评分，�
 [Greasemonkey](https://www.greasespot.net/)、
 [ScriptCat](https://scriptcat.org/) 以及其他支持 `// ==UserScript==` 元数据块的用户脚本管理器。
 
-> **状态：** `0.26.1`。包含评分、增强演职员、影片与会员迷你卡片、翻译、缓存控制以及七种界面语言。后续的 Letterboxd 增强功能可以作为独立模块添加。
+> **状态：** `0.26.3`。包含评分、增强演职员、影片与会员迷你卡片、翻译、缓存控制以及七种界面语言。后续的 Letterboxd 增强功能可以作为独立模块添加。
 
 > `@updateURL` / `@downloadURL` 指向 GitHub 的 `main` 分支 —— 下方的直接安装链接始终提供最新版本。
 
@@ -239,6 +246,7 @@ letterboxd-plus/
 │   ├── letterboxd-dom/               # 稳定选择器和数据说明
 │   └── screenshots/                  # README 截图
 ├── scripts/                          # 产物复制与校验
+├── site/                             # 项目网站（Eleventy）
 ├── .github/workflows/ci.yml          # 构建与产物校验
 ├── letterboxd-plus.user.js           # 生成的可安装用户脚本
 ├── letterboxd-plus.user.min.js       # 可选的压缩生成用户脚本

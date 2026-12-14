@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "name": "Français",
+    "title": "Letterboxd Plus — notes externes et améliorations pour Letterboxd",
+    "description": "Un userscript pour Letterboxd : notes Rotten Tomatoes et Metacritic, distributions et équipes enrichies, mini-fiches au survol, traduction et un panneau de réglages natif."
+  },
+  "ui": {
+    "docs": "Documentation",
+    "install": "Installer",
+    "github": "GitHub",
+    "language": "Langue",
+    "nav": "Navigation",
+    "links": "Liens",
+    "skipToContent": "Aller au contenu",
+    "backHome": "Retour à l'accueil",
+    "onThisPage": "Sur cette page",
+    "copyUrl": "Copier l'URL",
+    "copied": "Copié",
+    "version": "Version",
+    "license": "Licence",
+    "changelog": "Changelog",
+    "issues": "Problèmes",
+    "menu": "Menu",
+    "menuClose": "Fermer le menu"
+  },
+  "updates": {
+    "title": "Mises à jour",
+    "hint": "Notes de version issues du changelog — ce qui a changé dans chaque version.",
+    "changelog": "Ouvrir le changelog complet"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Userscript pour letterboxd.com",
+      "title": "Letterboxd, avec les notes de partout ailleurs.",
+      "lead": "Ajoutez les notes de Rotten Tomatoes et Metacritic, des portraits pour les distributions et équipes, des mini-fiches détaillées pour les films et les membres, et la traduction dans la page — au sein de l'interface de Letterboxd.",
+      "install": "Installer le userscript",
+      "docs": "Lire la documentation",
+      "managers": "Fonctionne avec Tampermonkey, Violentmonkey, Greasemonkey et ScriptCat.",
+      "disclaimer": "Letterboxd Plus est un userscript indépendant. Sans affiliation avec Letterboxd."
+    },
+    "features": {
+      "title": "Ce qu'il fait",
+      "lead": "Sept fonctions indépendantes derrière un seul panneau de réglages qui semble natif à Letterboxd.",
+      "learnMore": "En savoir plus",
+      "cards": {
+        "ratings": {
+          "title": "Notes externes dans la barre latérale",
+          "desc": "Tomatometer et Popcornmeter de Rotten Tomatoes, Metascore et User Score de Metacritic, et une moyenne combinée sur chaque page de film — sans clé API.",
+          "anchor": "external-ratings"
+        },
+        "cast": {
+          "title": "Distributions et équipes enrichies",
+          "desc": "Portraits, noms et rôles chargés à la demande quand les cartes approchent de l'écran, avec un contrôle Afficher moins collant sur les longues listes.",
+          "anchor": "enhanced-cast-crew"
+        },
+        "film": {
+          "title": "Mini-fiches de films",
+          "desc": "Survolez une affiche pour voir les notes, la distribution, les genres, la durée, le synopsis et des liens rapides sans quitter la page.",
+          "anchor": "film-mini-cards"
+        },
+        "member": {
+          "title": "Mini-fiches de membres",
+          "desc": "Survolez un avatar ou un lien de profil pour voir le niveau et la progression, les statistiques, le lieu, les favoris et l'activité récente.",
+          "anchor": "member-mini-cards"
+        },
+        "translation": {
+          "title": "Traduction dans la page",
+          "desc": "Traduisez synopsis, critiques et commentaires en sept langues — sous l'original ou à la place.",
+          "anchor": "translation"
+        },
+        "settings": {
+          "title": "Panneau de réglages natif",
+          "desc": "Panneau ancré avec recherche, aperçus en direct, navigation au clavier et six onglets au style de Letterboxd.",
+          "anchor": "settings"
+        },
+        "cache": {
+          "title": "Cache et résilience",
+          "desc": "Interrupteurs de cache par source, contrôle de la rétention, statistiques de stockage et replis soignés quand un fournisseur échoue.",
+          "anchor": "caching-resilience"
+        }
+      }
+    },
+    "shots": {
+      "title": "Un coup d'œil",
+      "lead": "Capturé avec le userscript sur de vraies pages Letterboxd.",
+      "panelAlt": "Le panneau de réglages de Letterboxd Plus avec ses onglets et sa recherche",
+      "panelCaption": "Un seul panneau pour toutes les fonctions",
+      "panelTag": "Réglages",
+      "ratingsAlt": "Sections Rotten Tomatoes, Metacritic et moyenne dans la barre latérale du film",
+      "ratingsCaption": "Les notes externes à côté de celle de Letterboxd",
+      "ratingsTag": "Notes",
+      "castAlt": "Liste de distribution avec portraits, noms et rôles",
+      "castCaption": "Portraits, noms et rôles pour la distribution",
+      "castTag": "Distribution",
+      "crewAlt": "Page d'équipe avec portraits des réalisateurs, producteurs et scénaristes",
+      "crewCaption": "Le même traitement pour l'équipe",
+      "crewTag": "Équipe",
+      "filmAlt": "Mini-fiche de film avec notes, distribution, genres et synopsis",
+      "filmCaption": "Tout sur un film au survol de l'affiche",
+      "filmTag": "Fiche film",
+      "memberAlt": "Mini-fiche de membre avec niveau, statistiques, lieu, favoris et activité récente",
+      "memberCaption": "Statistiques et activité du membre en un coup d'œil",
+      "memberTag": "Fiche membre",
+      "translationAlt": "Synopsis d'un film avec traduction espagnole sous l'original",
+      "translationCaption": "Synopsis, critiques et commentaires dans votre langue",
+      "translationTag": "Traduction",
+      "hint": "Cliquez sur une image pour la voir en pleine taille.",
+      "close": "Fermer"
+    },
+    "install": {
+      "title": "Installation en une minute",
+      "lead": "Il vous faut un gestionnaire de userscripts. Si vous en avez déjà un, passez à l'étape 2.",
+      "step1Title": "Installez un gestionnaire de userscripts",
+      "step1Desc": "Tampermonkey, Violentmonkey, Greasemonkey ou ScriptCat — n'importe lequel convient.",
+      "step2Title": "Ajoutez Letterboxd Plus",
+      "step2Desc": "Cliquez sur Installer et confirmez dans votre gestionnaire. Le script se met à jour seul depuis la branche main.",
+      "step3Title": "Ouvrez Letterboxd",
+      "step3Desc": "Allez sur letterboxd.com. Ouvrez les réglages depuis le menu du compte ou celui de votre gestionnaire.",
+      "managersTitle": "Installer depuis une URL",
+      "whereColumn": "Où",
+      "rawLabel": "URL directe du userscript",
+      "autoUpdate": "Le script installé cherche les mises à jour sur la branche main.",
+      "tampermonkey": "Tableau de bord → Utilities → Install from URL",
+      "violentmonkey": "Tableau de bord → + → Install from URL",
+      "greasemonkey": "Menu de l'extension → New User Script → collez le script",
+      "scriptcat": "Tableau de bord → installer depuis une URL → collez le lien direct",
+      "manual": "Créez un nouveau script et collez le fichier",
+      "manualManager": "Manuel"
+    },
+    "footer": {
+      "tagline": "Notes externes, distributions et équipes enrichies, mini-fiches, traduction et un panneau de réglages natif pour Letterboxd.",
+      "disclaimer": "Sans affiliation avec Letterboxd, Rotten Tomatoes ou Metacritic."
+    },
+    "family": {
+      "title": "D'autres scripts Plus",
+      "lead": "La même approche — un panneau de réglages, le même soin apporté au site — pour d'autres sites.",
+      "install": "Installer",
+      "scripts": {
+        "x-plus": {
+          "name": "X Plus",
+          "desc": "Traduction, téléchargement de médias, mode Shorts et nettoyage de l'interface pour X."
+        },
+        "steam-plus": {
+          "name": "Steam Plus",
+          "desc": "Traduction et panneau de réglages pour la boutique et la communauté Steam."
+        },
+        "youtube-plus": {
+          "name": "YouTube Plus",
+          "desc": "Masque le superflu et améliore le lecteur."
+        },
+        "github-plus": {
+          "name": "GitHub Plus",
+          "desc": "Un panneau de réglages et une galerie plein écran pour les images en Markdown rendu."
+        },
+        "backloggd-plus": {
+          "name": "Backloggd Plus",
+          "desc": "Des informations de jeu supplémentaires et une interface plus riche."
+        }
+      }
+    }
+  }
+}

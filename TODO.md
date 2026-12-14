@@ -75,6 +75,7 @@ brevity, and record open questions when the approach is not settled yet.
 | LBP-003 | Add a release QA checklist | P2 | docs | todo |
 | LBP-004 | Docked settings side panel with live previews | P1 | settings | done |
 | LBP-005 | Page spotlight for hovered settings | P2 | settings | done |
+| LBP-006 | Refresh the project favicon | P2 | docs / build | done |
 
 ## In progress
 
@@ -150,6 +151,25 @@ Not scheduled and not approved. Do not start these without a product decision.
 Recently shipped. Older entries live in git history; remove entries once they
 stop being useful.
 
+### LBP-006 — Refresh the project favicon
+
+- **Priority:** P2 · **Area:** docs / build · **Status:** done in v0.26.3
+- **Blocked by:** —
+- **Context:** The site and README badges shared [`favicon.svg`](site/src/assets/favicon.svg), while userscript metadata used Letterboxd's favicon. [X Plus](https://github.com/NemoKing1210/x-plus) uses one project SVG across those surfaces.
+- **Approach:** Adapt the rounded gradient tile and distinct plus from X Plus using Letterboxd's palette and three colored dots.
+- **Scope:** Project branding on the site, in README badges, and in userscript metadata.
+- **Plan:** Update `site/src/assets/favicon.svg` and the `@icon` source in `vite.config.js`, bump the patch version, and regenerate all three install artifacts.
+- **Acceptance:**
+  - [x] The SVG is legible at browser tab size and retains the three brand colors.
+  - [x] The site, READMEs, and all generated `@icon` entries reference the shared SVG.
+- **Verify:** `npm run ci`, `npm --prefix site test` (24 passed), and `npm --prefix site run build` passed on Node 22. Checked the icon at 16 px in Edge and verified references in 23 built pages, seven READMEs, and three install artifacts.
+- **Risks / open questions:** The raw GitHub URL serves the new SVG when this change reaches `main`.
+- **Release:** [v0.26.3 changelog](CHANGELOG.md#0263---2026-12-14).
+
+- **v0.26.2** — Added the project website (`site/`, Eleventy) in the Letterboxd
+  visual style: localized landing, docs from the seven READMEs, updates from
+  `CHANGELOG.md`, GitHub Pages workflow, CI site job, and README website
+  badges/favicon.
 - **v0.26.1** — Split build artifacts: readable `letterboxd-plus.user.js` for
   Greasy Fork and minified `letterboxd-plus.user.min.js` with its own update
   URLs; artifact verification now checks formatting, sizes, metadata, and URLs.

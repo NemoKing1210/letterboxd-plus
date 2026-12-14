@@ -1,0 +1,167 @@
+---
+layout: layouts/base.njk
+pageType: landing
+pagination:
+  data: site.locales
+  size: 1
+  alias: locale
+permalink: "/{{ locale }}/index.html"
+---
+{% from "partials/icons.njk" import icon %}
+{% set t = locales[locale] %}
+{% set docsUrl = ('/' ~ locale ~ '/docs/') | url %}
+
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="eyebrow"><span class="eyebrow__dots" aria-hidden="true">{{ icon('dots') }}</span>{{ t.landing.hero.eyebrow }}</p>
+      <h1>{{ t.landing.hero.title }}</h1>
+      <p class="lead">{{ t.landing.hero.lead }}</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="{{ site.rawInstallUrl }}">{{ t.landing.hero.install }}</a>
+        <a class="button button--ghost" href="{{ docsUrl }}">{{ t.landing.hero.docs }}</a>
+      </div>
+      <p class="hero__meta">{{ t.landing.hero.managers }}</p>
+      <p class="hero__disclaimer">{{ t.landing.hero.disclaimer }}</p>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <figure class="hero__shot">
+        <img src="{{ '/assets/screenshots/settings-panel.png' | url }}" width="882" height="830" alt="" loading="eager">
+      </figure>
+      <span class="hero__chip hero__chip--ratings">{{ icon('ratings') }}<span>{{ t.landing.features.cards.ratings.title }}</span></span>
+      <span class="hero__chip hero__chip--film">{{ icon('film') }}<span>{{ t.landing.features.cards.film.title }}</span></span>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section section--panel">
+  <div class="container">
+    <h2>{{ t.landing.features.title }}</h2>
+    <p class="section__lead">{{ t.landing.features.lead }}</p>
+    <div class="features">
+      {% for key, card in t.landing.features.cards %}
+      {% set wide = key == 'ratings' %}
+      <article class="feature feature--{{ key }}{% if wide %} feature--wide{% endif %}">
+        <a class="feature__link" href="{{ docsUrl }}#{{ card.anchor }}">
+          <span class="feature__icon">{{ icon(key) }}</span>
+          <h3 class="feature__title">{{ card.title }}</h3>
+          <p class="feature__desc">{{ card.desc }}</p>
+          <span class="feature__more">{{ t.landing.features.learnMore }} <span aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section id="screenshots" class="section">
+  <div class="container">
+    <h2>{{ t.landing.shots.title }}</h2>
+    <p class="section__lead">{{ t.landing.shots.lead }}</p>
+    <div class="shots">
+      {% set images = [
+        { name: 'settings-panel', src: 'settings-panel.png', width: 882, height: 830, alt: t.landing.shots.panelAlt, caption: t.landing.shots.panelCaption, tag: t.landing.shots.panelTag },
+        { name: 'ratings', src: 'ratings.png', width: 258, height: 558, alt: t.landing.shots.ratingsAlt, caption: t.landing.shots.ratingsCaption, tag: t.landing.shots.ratingsTag },
+        { name: 'enhanced-cast', src: 'enhanced-cast.png', width: 418, height: 440, alt: t.landing.shots.castAlt, caption: t.landing.shots.castCaption, tag: t.landing.shots.castTag },
+        { name: 'crew', src: 'crew.png', width: 430, height: 575, alt: t.landing.shots.crewAlt, caption: t.landing.shots.crewCaption, tag: t.landing.shots.crewTag },
+        { name: 'film-mini-card', src: 'film-mini-card.png', width: 324, height: 545, alt: t.landing.shots.filmAlt, caption: t.landing.shots.filmCaption, tag: t.landing.shots.filmTag },
+        { name: 'user-mini-card', src: 'user-mini-card.png', width: 366, height: 660, alt: t.landing.shots.memberAlt, caption: t.landing.shots.memberCaption, tag: t.landing.shots.memberTag },
+        { name: 'translation', src: 'translation.png', width: 418, height: 660, alt: t.landing.shots.translationAlt, caption: t.landing.shots.translationCaption, tag: t.landing.shots.translationTag }
+      ] %}
+      {% for image in images %}
+      <figure class="shot shot--{{ image.name }}">
+        <a class="shot__frame" href="{{ ('/assets/screenshots/' ~ image.src) | url }}" data-lightbox-src="{{ ('/assets/screenshots/' ~ image.src) | url }}" data-lightbox-caption="{{ image.caption }}">
+          <img src="{{ ('/assets/screenshots/' ~ image.src) | url }}" width="{{ image.width }}" height="{{ image.height }}" alt="{{ image.alt }}" loading="lazy">
+          <figcaption class="shot__caption">
+            <span class="shot__tag">{{ image.tag }}</span>
+            <span class="shot__text">{{ image.caption }}</span>
+            <span class="shot__zoom" aria-hidden="true">{{ icon('expand') }}</span>
+          </figcaption>
+        </a>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="shots__hint">{{ t.landing.shots.hint }}</p>
+  </div>
+</section>
+
+<div class="lightbox" data-lightbox hidden>
+  <button class="lightbox__close" type="button" data-lightbox-close aria-label="{{ t.landing.shots.close }}">{{ icon('close') }}</button>
+  <figure class="lightbox__figure">
+    <img data-lightbox-image src="" alt="">
+    <figcaption class="lightbox__caption" data-lightbox-text></figcaption>
+  </figure>
+</div>
+
+<section id="install" class="section section--panel">
+  <div class="container">
+    <h2>{{ t.landing.install.title }}</h2>
+    <p class="section__lead">{{ t.landing.install.lead }}</p>
+    <ol class="steps">
+      <li>
+        <h3>{{ t.landing.install.step1Title }}</h3>
+        <p>{{ t.landing.install.step1Desc }}</p>
+        <p class="steps__links">
+          <a href="https://www.tampermonkey.net/">Tampermonkey</a>
+          <a href="https://violentmonkey.github.io/">Violentmonkey</a>
+          <a href="https://scriptcat.org/">ScriptCat</a>
+        </p>
+      </li>
+      <li>
+        <h3>{{ t.landing.install.step2Title }}</h3>
+        <p>{{ t.landing.install.step2Desc }}</p>
+        <a class="button button--primary" href="{{ site.rawInstallUrl }}">{{ t.ui.install }}</a>
+      </li>
+      <li>
+        <h3>{{ t.landing.install.step3Title }}</h3>
+        <p>{{ t.landing.install.step3Desc }}</p>
+      </li>
+    </ol>
+
+    <h3 class="install__subtitle">{{ t.landing.install.managersTitle }}</h3>
+    <table class="install-table">
+      <thead>
+        <tr><th scope="col">{{ t.ui.install }}</th><th scope="col">{{ t.landing.install.whereColumn }}</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Tampermonkey</th><td>{{ t.landing.install.tampermonkey }}</td></tr>
+        <tr><th scope="row">Violentmonkey</th><td>{{ t.landing.install.violentmonkey }}</td></tr>
+        <tr><th scope="row">Greasemonkey</th><td>{{ t.landing.install.greasemonkey }}</td></tr>
+        <tr><th scope="row">ScriptCat</th><td>{{ t.landing.install.scriptcat }}</td></tr>
+        <tr><th scope="row">{{ t.landing.install.manualManager }}</th><td>{{ t.landing.install.manual }}</td></tr>
+      </tbody>
+    </table>
+
+    <div class="raw-url">
+      <label for="raw-url">{{ t.landing.install.rawLabel }}</label>
+      <div class="raw-url__row">
+        <input id="raw-url" type="text" readonly value="{{ site.rawInstallUrl }}">
+        <button type="button" data-copy-target="raw-url" data-copied="{{ t.ui.copied }}">{{ t.ui.copyUrl }}</button>
+      </div>
+    </div>
+    <p class="note">{{ t.landing.install.autoUpdate }}</p>
+  </div>
+</section>
+
+<section id="more-plus" class="section">
+  <div class="container">
+    <h2>{{ t.landing.family.title }}</h2>
+    <p class="section__lead">{{ t.landing.family.lead }}</p>
+    <div class="family__panel">
+      {% for slug, script in t.landing.family.scripts %}
+      <div class="family__row">
+        <a class="family__body" href="https://github.com/NemoKing1210/{{ slug }}">
+          <span class="family__mark" aria-hidden="true">
+            <img class="family__favicon" src="https://raw.githubusercontent.com/NemoKing1210/{{ slug }}/main/site/src/assets/favicon.svg" width="24" height="24" alt="" loading="lazy">
+          </span>
+          <div class="family__text">
+            <h3 class="family__name">{{ script.name }}</h3>
+            <p class="family__desc">{{ script.desc }}</p>
+          </div>
+        </a>
+        <a class="family__install" href="https://raw.githubusercontent.com/NemoKing1210/{{ slug }}/main/{{ slug }}.user.js" aria-label="{{ t.landing.family.install }} {{ script.name }}">{{ t.landing.family.install }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

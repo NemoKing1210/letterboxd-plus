@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "name": "简体中文",
+    "title": "Letterboxd Plus — 为 Letterboxd 增加外部评分与增强功能",
+    "description": "适用于 Letterboxd 的用户脚本：Rotten Tomatoes 和 Metacritic 评分、增强演员与剧组、悬停迷你卡片、翻译以及原生风格设置面板。"
+  },
+  "ui": {
+    "docs": "文档",
+    "install": "安装",
+    "github": "GitHub",
+    "language": "语言",
+    "nav": "导航",
+    "links": "链接",
+    "skipToContent": "跳到正文",
+    "backHome": "返回首页",
+    "onThisPage": "本页目录",
+    "copyUrl": "复制 URL",
+    "copied": "已复制",
+    "version": "版本",
+    "license": "许可证",
+    "changelog": "更新日志",
+    "issues": "问题反馈",
+    "menu": "菜单",
+    "menuClose": "关闭菜单"
+  },
+  "updates": {
+    "title": "更新",
+    "hint": "来自更新日志的版本说明——每个版本有哪些变化。",
+    "changelog": "查看完整更新日志"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "适用于 letterboxd.com 的用户脚本",
+      "title": "Letterboxd，汇集各处的评分。",
+      "lead": "在 Letterboxd 自己的界面中，添加 Rotten Tomatoes 和 Metacritic 评分、演员与剧组头像、详细的影片和会员迷你卡片，以及页面内翻译。",
+      "install": "安装用户脚本",
+      "docs": "阅读文档",
+      "managers": "支持 Tampermonkey、Violentmonkey、Greasemonkey 和 ScriptCat。",
+      "disclaimer": "Letterboxd Plus 是独立的用户脚本，与 Letterboxd 无关。"
+    },
+    "features": {
+      "title": "功能概览",
+      "lead": "七项独立功能，集中在一个与 Letterboxd 风格一致的设置面板中。",
+      "learnMore": "了解更多",
+      "cards": {
+        "ratings": {
+          "title": "侧栏中的外部评分",
+          "desc": "每部影片页面都显示 Rotten Tomatoes 的 Tomatometer 与 Popcornmeter、Metacritic 的 Metascore 与 User Score，以及综合平均分——无需 API 密钥。",
+          "anchor": "external-ratings"
+        },
+        "cast": {
+          "title": "增强演员与剧组",
+          "desc": "卡片接近可视区域时按需加载头像、姓名和角色，长列表中还有吸顶的“显示更少”按钮。",
+          "anchor": "enhanced-cast-crew"
+        },
+        "film": {
+          "title": "影片迷你卡片",
+          "desc": "悬停海报即可查看评分、演员、类型、片长、简介和快捷链接，无需离开当前页面。",
+          "anchor": "film-mini-cards"
+        },
+        "member": {
+          "title": "会员迷你卡片",
+          "desc": "悬停头像或个人资料链接即可查看等级与进度、统计、位置、收藏和最近动态。",
+          "anchor": "member-mini-cards"
+        },
+        "translation": {
+          "title": "页面内翻译",
+          "desc": "用七种语言翻译简介、影评和评论——可显示在原文下方或直接替换原文。",
+          "anchor": "translation"
+        },
+        "settings": {
+          "title": "原生风格设置面板",
+          "desc": "可停靠面板，带搜索、实时预览、键盘导航和六个借鉴 Letterboxd 风格的标签页。",
+          "anchor": "settings"
+        },
+        "cache": {
+          "title": "缓存与容错",
+          "desc": "按来源开关缓存、控制保留时间、查看存储统计，并在评分来源失败时优雅降级。",
+          "anchor": "caching-resilience"
+        }
+      }
+    },
+    "shots": {
+      "title": "快速预览",
+      "lead": "在真实的 Letterboxd 页面运行用户脚本时截取。",
+      "panelAlt": "带标签页和搜索的 Letterboxd Plus 设置面板",
+      "panelCaption": "一个面板管理全部功能",
+      "panelTag": "设置",
+      "ratingsAlt": "影片侧栏中的 Rotten Tomatoes、Metacritic 和平均评分区域",
+      "ratingsCaption": "Letterboxd 评分旁的外部评分",
+      "ratingsTag": "评分",
+      "castAlt": "带头像、姓名和角色的演员列表",
+      "castCaption": "演员的头像、姓名和角色",
+      "castTag": "演员",
+      "crewAlt": "带导演、制片和编剧头像的剧组页面",
+      "crewCaption": "剧组成员采用同样的呈现方式",
+      "crewTag": "剧组",
+      "filmAlt": "显示评分、演员、类型和简介的影片迷你卡片",
+      "filmCaption": "悬停海报即可查看影片全部信息",
+      "filmTag": "影片卡片",
+      "memberAlt": "显示等级、统计、位置、收藏和最近活动的会员迷你卡片",
+      "memberCaption": "会员统计与动态一目了然",
+      "memberTag": "会员卡片",
+      "translationAlt": "原文下方显示西班牙语翻译的影片简介",
+      "translationCaption": "用你的语言阅读简介、影评和评论",
+      "translationTag": "翻译",
+      "hint": "点击任意图片可查看大图。",
+      "close": "关闭"
+    },
+    "install": {
+      "title": "一分钟安装",
+      "lead": "你需要一个用户脚本管理器。如果已经安装，请直接跳到第 2 步。",
+      "step1Title": "安装用户脚本管理器",
+      "step1Desc": "Tampermonkey、Violentmonkey、Greasemonkey 或 ScriptCat，任选其一即可。",
+      "step2Title": "添加 Letterboxd Plus",
+      "step2Desc": "点击安装并在管理器中确认。脚本会从 main 分支自动更新。",
+      "step3Title": "打开 Letterboxd",
+      "step3Desc": "前往 letterboxd.com。从账户菜单或管理器菜单打开设置。",
+      "managersTitle": "通过 URL 安装",
+      "whereColumn": "位置",
+      "rawLabel": "用户脚本直链",
+      "autoUpdate": "安装后的脚本会从 main 分支检查更新。",
+      "tampermonkey": "Dashboard → Utilities → Install from URL",
+      "violentmonkey": "Dashboard → + → Install from URL",
+      "greasemonkey": "附加组件菜单 → New User Script → 粘贴脚本",
+      "scriptcat": "Dashboard → 通过 URL 安装 → 粘贴直链",
+      "manual": "新建脚本并粘贴文件内容",
+      "manualManager": "手动"
+    },
+    "footer": {
+      "tagline": "为 Letterboxd 提供外部评分、增强演员与剧组、迷你卡片、翻译和原生风格设置面板。",
+      "disclaimer": "与 Letterboxd、Rotten Tomatoes 或 Metacritic 无关。"
+    },
+    "family": {
+      "title": "更多 Plus 脚本",
+      "lead": "同样的思路——一个设置面板，同样用心地融入原网站——适用于其他网站。",
+      "install": "安装",
+      "scripts": {
+        "x-plus": {
+          "name": "X Plus",
+          "desc": "为 X 提供翻译、媒体下载、Shorts 模式和界面清理。"
+        },
+        "steam-plus": {
+          "name": "Steam Plus",
+          "desc": "适用于 Steam 商店和社区的翻译与设置面板。"
+        },
+        "youtube-plus": {
+          "name": "YouTube Plus",
+          "desc": "隐藏杂乱内容并改进播放器。"
+        },
+        "github-plus": {
+          "name": "GitHub Plus",
+          "desc": "设置面板以及渲染后 Markdown 图片的全屏画廊。"
+        },
+        "backloggd-plus": {
+          "name": "Backloggd Plus",
+          "desc": "更多游戏信息和更丰富的界面。"
+        }
+      }
+    }
+  }
+}

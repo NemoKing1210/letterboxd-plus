@@ -1,11 +1,18 @@
 # Letterboxd Plus
 
+<!-- lbp:readme -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="Letterboxd Plus">
+</p>
+
 [![CI](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/Website-nemoking1210.github.io-00e054?style=for-the-badge&labelColor=14181c)](https://nemoking1210.github.io/letterboxd-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-00e054?style=for-the-badge&labelColor=14181c)](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-40bcf4?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.26.1-ff8000?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/package.json)
+[![Version](https://img.shields.io/badge/version-0.26.3-ff8000?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/package.json)
 
 **English** · [Русский](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.ru.md) · [Español](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.es.md) · [Português (Brasil)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.pt-BR.md) · [Deutsch](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.de.md) · [Français](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.fr.md) · [简体中文](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.zh-CN.md)
+<!-- /lbp:readme -->
 
 A lightweight userscript that extends
 [Letterboxd](https://letterboxd.com/) with external film ratings, richer cast
@@ -24,7 +31,7 @@ Compatible with [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/), and other managers that support the
 `// ==UserScript==` metadata block.
 
-> **Status:** `0.26.1`. Ratings, enhanced Cast and Crew, film and member
+> **Status:** `0.26.3`. Ratings, enhanced Cast and Crew, film and member
 > mini-cards, translation, cache controls, and a seven-language interface are
 > available. More Letterboxd enhancements can be added as independent feature
 > modules.
@@ -342,6 +349,7 @@ letterboxd-plus/
 │   ├── copy-dist.mjs                 # Copy dist artifacts to repository root
 │   ├── verify-artifacts.mjs          # Verify dist and root files match
 │   └── lib/artifacts.mjs             # Shared artifact names
+├── site/                             # Project website (Eleventy)
 ├── .github/workflows/ci.yml          # Build and artifact verification
 ├── letterboxd-plus.user.js           # Installable generated userscript
 ├── letterboxd-plus.user.min.js       # Minified optional generated userscript

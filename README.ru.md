@@ -1,10 +1,17 @@
 # Letterboxd Plus
 
+<!-- lbp:readme -->
+<p align="center">
+  <img src="https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/site/src/assets/favicon.svg" width="72" height="72" alt="Letterboxd Plus">
+</p>
+
 [![CI](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/letterboxd-plus/actions/workflows/ci.yml)
+[![Сайт](https://img.shields.io/badge/%D0%A1%D0%B0%D0%B9%D1%82-nemoking1210.github.io-00e054?style=for-the-badge&labelColor=14181c)](https://nemoking1210.github.io/letterboxd-plus/)
 [![Установить юзерскрипт](https://img.shields.io/badge/Install-userscript-00e054?style=for-the-badge&labelColor=14181c)](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js)
 [![Лицензия: MIT](https://img.shields.io/badge/License-MIT-40bcf4?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/LICENSE)
 
 [English](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.md) · **Русский** · [Español](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.es.md) · [Português (Brasil)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.pt-BR.md) · [Deutsch](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.de.md) · [Français](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.fr.md) · [简体中文](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.zh-CN.md)
+<!-- /lbp:readme -->
 
 Лёгкий юзерскрипт, который дополняет [Letterboxd](https://letterboxd.com/)
 внешними рейтингами фильмов, карточками актёров и съёмочной группы,
@@ -23,7 +30,7 @@ Metacritic, дополняет разделы Cast и Crew портретами,
 [ScriptCat](https://scriptcat.org/) и другими менеджерами, поддерживающими
 блок метаданных `// ==UserScript==`.
 
-> **Статус:** `0.26.1`. Доступны рейтинги, расширенные Cast и Crew,
+> **Статус:** `0.26.3`. Доступны рейтинги, расширенные Cast и Crew,
 > мини-карточки фильмов и участников, перевод, управление кэшем и интерфейс на
 > семи языках. Дальнейшие улучшения Letterboxd добавляются как независимые
 > модули.
@@ -346,6 +353,7 @@ letterboxd-plus/
 │   ├── copy-dist.mjs                 # Копирование артефактов в корень
 │   ├── verify-artifacts.mjs          # Проверка совпадения dist и корня
 │   └── lib/artifacts.mjs             # Общие имена артефактов
+├── site/                             # Сайт проекта (Eleventy)
 ├── .github/workflows/ci.yml          # Сборка и проверка артефактов
 ├── letterboxd-plus.user.js           # Устанавливаемый сгенерированный юзерскрипт
 ├── letterboxd-plus.user.min.js       # Минифицированный дополнительный юзерскрипт

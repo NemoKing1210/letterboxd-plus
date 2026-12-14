@@ -32,7 +32,7 @@ const METADATA = {
   homepageURL: 'https://github.com/NemoKing1210/letterboxd-plus',
   supportURL: 'https://github.com/NemoKing1210/letterboxd-plus/issues',
   license: 'MIT',
-  icon: 'https://letterboxd.com/favicon.ico',
+  icon: `${RAW_BASE}/site/src/assets/favicon.svg`,
   match: ['https://letterboxd.com/*', 'https://www.letterboxd.com/*'],
   connect: [
     'www.rottentomatoes.com',

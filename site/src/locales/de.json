@@ -1,0 +1,162 @@
+{
+  "meta": {
+    "name": "Deutsch",
+    "title": "Letterboxd Plus — externe Wertungen und Verbesserungen für Letterboxd",
+    "description": "Ein Userscript für Letterboxd: Wertungen von Rotten Tomatoes und Metacritic, erweiterte Besetzung und Crew, Hover-Minikarten, Übersetzung und ein natives Einstellungsfenster."
+  },
+  "ui": {
+    "docs": "Dokumentation",
+    "install": "Installieren",
+    "github": "GitHub",
+    "language": "Sprache",
+    "nav": "Navigation",
+    "links": "Links",
+    "skipToContent": "Zum Inhalt springen",
+    "backHome": "Zurück zur Startseite",
+    "onThisPage": "Auf dieser Seite",
+    "copyUrl": "URL kopieren",
+    "copied": "Kopiert",
+    "version": "Version",
+    "license": "Lizenz",
+    "changelog": "Changelog",
+    "issues": "Issues",
+    "menu": "Menü",
+    "menuClose": "Menü schließen"
+  },
+  "updates": {
+    "title": "Aktualisierungen",
+    "hint": "Versionshinweise aus dem Changelog – was sich in jeder Version geändert hat.",
+    "changelog": "Vollständiges Changelog öffnen"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Userscript für letterboxd.com",
+      "title": "Letterboxd — mit Wertungen von überall.",
+      "lead": "Ergänze Wertungen von Rotten Tomatoes und Metacritic, Porträts für Besetzung und Crew, detaillierte Mini-Karten für Filme und Mitglieder und Übersetzung direkt auf der Seite – in der Oberfläche von Letterboxd.",
+      "install": "Userscript installieren",
+      "docs": "Dokumentation lesen",
+      "managers": "Funktioniert mit Tampermonkey, Violentmonkey, Greasemonkey und ScriptCat.",
+      "disclaimer": "Letterboxd Plus ist ein unabhängiges Userscript. Nicht mit Letterboxd verbunden."
+    },
+    "features": {
+      "title": "Was es kann",
+      "lead": "Sieben unabhängige Funktionen hinter einem Einstellungsfenster, das nativ zu Letterboxd wirkt.",
+      "learnMore": "Mehr erfahren",
+      "cards": {
+        "ratings": {
+          "title": "Externe Wertungen in der Seitenleiste",
+          "desc": "Tomatometer und Popcornmeter von Rotten Tomatoes, Metascore und User Score von Metacritic sowie ein kombinierter Durchschnitt auf jeder Filmseite – ohne API-Schlüssel.",
+          "anchor": "external-ratings"
+        },
+        "cast": {
+          "title": "Erweiterte Besetzung und Crew",
+          "desc": "Porträts, Namen und Rollen werden nachgeladen, sobald Karten ins Sichtfeld kommen – mit angeheftetem Weniger anzeigen bei langen Listen.",
+          "anchor": "enhanced-cast-crew"
+        },
+        "film": {
+          "title": "Film-Minikarten",
+          "desc": "Fahre über ein Poster, um Wertungen, Besetzung, Genres, Laufzeit, Inhaltsangabe und Schnelllinks zu sehen, ohne die Seite zu verlassen.",
+          "anchor": "film-mini-cards"
+        },
+        "member": {
+          "title": "Mitglieder-Minikarten",
+          "desc": "Fahre über einen Avatar oder Profillink für Level und Fortschritt, Statistiken, Ort, Favoriten und letzte Aktivität.",
+          "anchor": "member-mini-cards"
+        },
+        "translation": {
+          "title": "Übersetzung auf der Seite",
+          "desc": "Übersetze Inhaltsangaben, Rezensionen und Kommentare in sieben Sprachen – unter dem Original oder es ersetzend.",
+          "anchor": "translation"
+        },
+        "settings": {
+          "title": "Natives Einstellungsfenster",
+          "desc": "Andockbares Panel mit Suche, Live-Vorschauen, Tastaturnavigation und sechs Tabs im Look von Letterboxd.",
+          "anchor": "settings"
+        },
+        "cache": {
+          "title": "Cache und Ausfallsicherheit",
+          "desc": "Cache-Schalter pro Quelle, Aufbewahrungsoptionen, Speicherstatistiken und saubere Rückfallebenen bei Anbieterfehlern.",
+          "anchor": "caching-resilience"
+        }
+      }
+    },
+    "shots": {
+      "title": "Ein kurzer Blick",
+      "lead": "Aufgenommen mit dem Userscript auf echten Letterboxd-Seiten.",
+      "panelAlt": "Das Einstellungsfenster von Letterboxd Plus mit Tabs und Suche",
+      "panelCaption": "Ein Panel für alle Funktionen",
+      "panelTag": "Einstellungen",
+      "ratingsAlt": "Bereiche für Rotten Tomatoes, Metacritic und Durchschnitt in der Film-Seitenleiste",
+      "ratingsCaption": "Externe Wertungen neben der Letterboxd-Wertung",
+      "ratingsTag": "Wertungen",
+      "castAlt": "Besetzungsliste mit Porträts, Namen und Rollen",
+      "castCaption": "Porträts, Namen und Rollen der Besetzung",
+      "castTag": "Besetzung",
+      "crewAlt": "Crew-Seite mit Porträts von Regie, Produktion und Drehbuch",
+      "crewCaption": "Dieselbe Aufbereitung für die Crew",
+      "crewTag": "Crew",
+      "filmAlt": "Film-Minikarte mit Wertungen, Besetzung, Genres und Inhaltsangabe",
+      "filmCaption": "Alles zu einem Film beim Poster-Hover",
+      "filmTag": "Filmkarte",
+      "memberAlt": "Mitglieder-Minikarte mit Level, Statistiken, Ort, Favoriten und letzter Aktivität",
+      "memberCaption": "Mitgliederstatistik und Aktivität auf einen Blick",
+      "memberTag": "Mitgliederkarte",
+      "translationAlt": "Inhaltsangabe eines Films mit spanischer Übersetzung unter dem Original",
+      "translationCaption": "Inhaltsangaben, Rezensionen und Kommentare in deiner Sprache",
+      "translationTag": "Übersetzung",
+      "hint": "Klicke auf ein Bild, um es in voller Größe zu sehen.",
+      "close": "Schließen"
+    },
+    "install": {
+      "title": "Installation in einer Minute",
+      "lead": "Du brauchst einen Userscript-Manager. Falls du schon einen hast, springe zu Schritt 2.",
+      "step1Title": "Userscript-Manager installieren",
+      "step1Desc": "Tampermonkey, Violentmonkey, Greasemonkey oder ScriptCat – jedes davon funktioniert.",
+      "step2Title": "Letterboxd Plus hinzufügen",
+      "step2Desc": "Klicke auf Installieren und bestätige im Manager. Das Skript aktualisiert sich selbst aus dem main-Branch.",
+      "step3Title": "Letterboxd öffnen",
+      "step3Desc": "Gehe auf letterboxd.com. Öffne die Einstellungen im Kontomenü oder im Menü deines Managers.",
+      "managersTitle": "Per URL installieren",
+      "whereColumn": "Wo",
+      "rawLabel": "Direkte Userscript-URL",
+      "autoUpdate": "Das installierte Skript sucht im main-Branch nach Updates.",
+      "tampermonkey": "Dashboard → Utilities → Install from URL",
+      "violentmonkey": "Dashboard → + → Install from URL",
+      "greasemonkey": "Add-on-Menü → New User Script → Skript einfügen",
+      "scriptcat": "Dashboard → per URL installieren → direkten Link einfügen",
+      "manual": "Neues Skript anlegen und die Datei einfügen",
+      "manualManager": "Manuell"
+    },
+    "footer": {
+      "tagline": "Externe Wertungen, erweiterte Besetzung und Crew, Minikarten, Übersetzung und ein natives Einstellungsfenster für Letterboxd.",
+      "disclaimer": "Nicht mit Letterboxd, Rotten Tomatoes oder Metacritic verbunden."
+    },
+    "family": {
+      "title": "Weitere Plus-Skripte",
+      "lead": "Derselbe Ansatz – ein Einstellungsfenster, dieselbe Sorgfalt für die Website – für andere Seiten.",
+      "install": "Installieren",
+      "scripts": {
+        "x-plus": {
+          "name": "X Plus",
+          "desc": "Übersetzung, Medien-Download, Shorts-Modus und aufgeräumte Oberfläche für X."
+        },
+        "steam-plus": {
+          "name": "Steam Plus",
+          "desc": "Übersetzung und ein Einstellungsfenster für Steam Store und Community."
+        },
+        "youtube-plus": {
+          "name": "YouTube Plus",
+          "desc": "Blendet Ballast aus und verbessert den Player."
+        },
+        "github-plus": {
+          "name": "GitHub Plus",
+          "desc": "Ein Einstellungsfenster und eine Vollbildgalerie für Bilder in gerendertem Markdown."
+        },
+        "backloggd-plus": {
+          "name": "Backloggd Plus",
+          "desc": "Zusätzliche Spielinformationen und eine reichhaltigere Oberfläche."
+        }
+      }
+    }
+  }
+}

@@ -13,6 +13,12 @@ Tampermonkey, Violentmonkey, Greasemonkey, ScriptCat, and compatible managers.
 - Version source of truth: `package.json`
 - Generated install artifacts: readable `letterboxd-plus.user.js`, minified
   `letterboxd-plus.user.min.js`, and metadata-only `letterboxd-plus.meta.js`
+- Project website sources: `site/` (Eleventy). It builds the GitHub Pages
+  site — `/{locale}/` landing, `/{locale}/docs/` generated from the localized
+  READMEs, and `/{locale}/updates/` from `CHANGELOG.md` — with
+  `cd site && npm run build`; `.github/workflows/pages.yml` deploys
+  `site/_site`. Site work is a `docs`/`build` change that uses the Letterboxd
+  visual language from `DESIGN.md`.
 - License: MIT
 
 Edit files under `src/`. Never hand-edit generated `.user.js`, `.user.min.js`,
@@ -155,6 +161,11 @@ user-facing string in `src/i18n/locales/*.js` (one file per locale) and add
 each new key to all seven locale files. Runtime helpers live in
 `src/i18n/index.js`. Do not hardcode interface copy in feature modules.
 
+Every localized README keeps its badges and language switcher inside the
+`<!-- lbp:readme -->` … `<!-- /lbp:readme -->` block. The site docs parser
+strips that block and requires the canonical heading structure in
+`site/lib/sections.js`; update both together when headings change.
+
 ## Versioning
 
 Update the project version with every completed change. Follow Semantic
@@ -182,6 +193,10 @@ npm run dev
 npm run build
 npm run verify:artifacts
 npm run ci
+
+cd site
+npm test
+npm run build
 ```
 
 `npm run build` runs two Vite passes: a readable, unminified build
