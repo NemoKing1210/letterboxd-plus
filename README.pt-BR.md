@@ -29,9 +29,9 @@ Compatível com [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) e outros gerenciadores que aceitam o bloco
 de metadados `// ==UserScript==`.
 
-> **Status:** `0.26.4`. Inclui avaliações, Elenco e Equipe aprimorados, mini
-> cartões de filmes e membros, tradução, controle de cache e interface em sete
-> idiomas. Novas melhorias do Letterboxd podem ser adicionadas como módulos
+> **Status:** `0.27.0`. Inclui avaliações, Elenco e Equipe aprimorados, mini
+> cartões de filmes, membros e elenco e equipe, tradução, controle de cache e
+> interface em sete idiomas. Novas melhorias do Letterboxd podem ser adicionadas como módulos
 > independentes.
 
 > `@updateURL` / `@downloadURL` apontam para a branch `main` do GitHub — o link
@@ -119,6 +119,23 @@ longas, o controle fixo **Show Less** permanece acessível durante a rolagem,
 para recolher o elenco sem voltar ao topo. Os resultados ficam apenas na
 memória.
 
+### Mini cartões de elenco e equipe
+
+Ao passar o mouse ou focar um cartão aprimorado de elenco ou equipe, abre-se
+um mini cartão compacto da pessoa com:
+
+- retrato, nome, biografia curta e quantos filmes dessa pessoa você assistiu
+  quando a página fornece essa informação;
+- até quatro créditos mais recentes e até quatro filmes mais bem avaliados,
+  ordenados pela página pública da pessoa e pela visualização por avaliação;
+- pôsteres que abrem o mini cartão de filme e um link direto para a página da
+  pessoa.
+
+O cartão abre ao passar o mouse ou com clique direito (configuração
+compartilhada de modo de abertura), aceita foco de teclado e Escape e não exibe
+pontuações numéricas. Páginas de pessoa analisadas com sucesso são armazenadas
+em cache, a menos que o cache esteja desativado.
+
 ### Mini cartões de filmes
 
 Ao passar o mouse em um pôster em listas, catálogo, diário, watchlist, busca e
@@ -179,7 +196,8 @@ O painel acessível com abas segue a linguagem visual do Letterboxd e inclui:
 
 - **Geral** — idioma da interface e posição dos avisos;
 - **Filme** — visibilidade das fontes de avaliação, Elenco e Equipe aprimorados,
-  comportamento e conteúdo dos mini cartões de filmes;
+  comportamento e conteúdo dos mini cartões de filmes e ajustes dos cartões de
+  elenco e equipe;
 - **Cartão do usuário** — comportamento e conteúdo dos mini cartões de membros;
 - **Tradução** — idioma de destino, modo de exibição e escopos de tradução;
 - **Cache** — medidor de armazenamento, estatísticas por tipo, retenção,
@@ -211,8 +229,8 @@ idioma em **Settings → General → Interface language**.
 
 - Respostas bem-sucedidas do Rotten Tomatoes e do Metacritic são armazenadas no
   storage do userscript com chaves separadas por fonte.
-- Mini cartões de filmes e membros e traduções usam suas próprias chaves de
-  cache, e cada tipo pode ser desativado na aba Cache.
+- Mini cartões de filmes, membros e elenco e equipe e traduções usam suas
+  próprias chaves de cache, e cada tipo pode ser desativado na aba Cache.
 - A duração do cache é configurável entre `0` e `168` horas.
 - Com `0`, os dados são sempre solicitados novamente.
 - A aba Cache mostra o uso atual diante de um orçamento orientativo e
@@ -267,10 +285,12 @@ Rotten Tomatoes e Metacritic não oferecem APIs públicas compatíveis para este
 caso de uso. O Letterboxd Plus lê páginas públicas do Rotten Tomatoes e os
 endpoints JSON usados pelo próprio site do Metacritic via `GM_xmlhttpRequest`.
 
-Elenco e Equipe aprimorados leem páginas públicas de pessoas do Letterboxd com
-requisições do navegador na mesma origem e exibem a URL do retrato já fornecida
-ali. Os resultados ficam apenas na memória; biografias e retratos não são
-persistidos.
+Elenco e Equipe aprimorados e suas mini cartas de pessoa leem páginas públicas
+de pessoas do Letterboxd com requisições do navegador na mesma origem. Os
+retratos ficam na memória; os perfis analisados das mini cartas (biografia,
+progresso de visualização e até quatro filmes recentes e quatro mais bem
+avaliados) são armazenados em cache local somente depois de abrir um cartão e
+podem ser desativados na aba Cache.
 
 A tradução envia o texto selecionado para o endpoint público do Google. O texto
 traduzido é armazenado localmente no storage do userscript, a menos que o cache
@@ -312,9 +332,9 @@ letterboxd-plus/
 ├── src/
 │   ├── main.js                       # Inicialização e observador do DOM
 │   ├── core/                         # Constantes, cache e configurações
-│   ├── api/                          # Letterboxd, RT, Metacritic e tradução
+│   ├── api/                          # Letterboxd, pessoas, RT, Metacritic e tradução
 │   ├── features/                     # Avaliações, elenco, equipe, cartões,
-│   │                                 # configurações, tradução e avisos
+│   │                                 # de pessoas, configurações, tradução e avisos
 │   ├── i18n/                         # Locales e auxiliares de tradução
 │   ├── utils/                        # Debounce, escape HTML, nomes de usuário
 │   └── styles/tokens.css             # Tokens de design compartilhados

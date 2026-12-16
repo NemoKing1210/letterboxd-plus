@@ -6,6 +6,7 @@ export const README_SECTIONS = Object.freeze([
   { level: 2, id: 'features', en: 'Features' },
   { level: 3, id: 'external-ratings', en: 'External ratings' },
   { level: 3, id: 'enhanced-cast-crew', en: 'Enhanced cast and crew' },
+  { level: 3, id: 'cast-crew-mini-cards', en: 'Cast & crew mini-cards' },
   { level: 3, id: 'film-mini-cards', en: 'Film mini-cards' },
   { level: 3, id: 'member-mini-cards', en: 'Member mini-cards' },
   { level: 3, id: 'translation', en: 'Translation' },

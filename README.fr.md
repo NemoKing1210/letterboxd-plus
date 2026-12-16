@@ -30,9 +30,9 @@ Compatible avec [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) et les autres gestionnaires qui prennent en
 charge le bloc de métadonnées `// ==UserScript==`.
 
-> **Statut :** `0.26.4`. Inclut les notes, les distributions et équipes
-> enrichies, les mini-fiches de films et de membres, la traduction, le contrôle
-> du cache et une interface en sept langues. D'autres améliorations de
+> **Statut :** `0.27.0`. Inclut les notes, les distributions et équipes
+> enrichies, les mini-fiches de films, de membres et de distribution et équipe,
+> la traduction, le contrôle du cache et une interface en sept langues. D'autres améliorations de
 > Letterboxd peuvent être ajoutées comme modules indépendants.
 
 > `@updateURL` / `@downloadURL` pointent vers la branche GitHub `main` —
@@ -121,6 +121,23 @@ apparaître les cartes. Sur les longues listes, le contrôle fixe **Show Less**
 reste accessible pendant le défilement, pour replier la distribution sans
 remonter. Les résultats sont conservés uniquement en mémoire.
 
+### Mini-cartes distribution et équipe
+
+Au survol ou au focus d'une carte enrichie de distribution ou d'équipe, une
+mini-carte compacte de la personne s'ouvre avec :
+
+- le portrait, le nom, une courte biographie et le nombre de films de cette
+  personne que vous avez vus lorsque la page le fournit ;
+- jusqu'à quatre crédits les plus récents et quatre films les mieux notés,
+  triés depuis la page publique de la personne et sa vue par note ;
+- des affiches qui ouvrent la mini-fiche de film, ainsi qu'un lien direct vers
+  la page de la personne.
+
+La carte s'ouvre au survol ou par clic droit (réglage partagé du mode
+d'ouverture), prend en charge le focus clavier et Échap, et n'affiche pas de
+notes numériques. Les pages de personne analysées avec succès sont mises en
+cache sauf si celui-ci est désactivé.
+
 ### Mini-fiches de films
 
 Au survol d'une affiche dans les listes, le catalogue, le journal, les
@@ -189,7 +206,8 @@ contient :
 
 - **Général** — langue de l'interface et position des notifications ;
 - **Film** — visibilité des sources de notes, distribution et équipe enrichies,
-  comportement et contenu des mini-fiches ;
+  comportement et contenu des mini-fiches, et réglages des cartes distribution
+  et équipe ;
 - **Carte utilisateur** — comportement et contenu des mini-fiches de membres ;
 - **Traduction** — langue cible, mode d'affichage et sections traduites ;
 - **Cache** — utilisation du stockage, statistiques par type, rétention,
@@ -223,9 +241,9 @@ Interface language**.
 
 - Les réponses réussies de Rotten Tomatoes et Metacritic sont mises en cache
   dans le stockage du userscript sous des clés de source distinctes.
-- Les mini-fiches de films et de membres ainsi que les traductions utilisent
-  leurs propres clés de cache ; chaque type peut être désactivé dans l'onglet
-  Cache.
+- Les mini-fiches de films, de membres et de distribution et équipe ainsi que
+  les traductions utilisent leurs propres clés de cache ; chaque type peut être
+  désactivé dans l'onglet Cache.
 - La durée du cache est réglable de `0` à `168` heures.
 - Avec `0`, des données fraîches sont toujours demandées.
 - L'onglet Cache affiche l'utilisation actuelle par rapport à une référence
@@ -280,10 +298,12 @@ Rotten Tomatoes et Metacritic ne proposent pas d'API publiques prises en charge
 pour cet usage. Letterboxd Plus lit les pages publiques de Rotten Tomatoes et
 les points de terminaison JSON du site Metacritic via `GM_xmlhttpRequest`.
 
-La distribution et l'équipe enrichies lisent les pages publiques des personnes
-sur Letterboxd via des requêtes same-origin du navigateur et affichent l'URL du
-portrait déjà présente dans ces pages. Les résultats sont conservés uniquement
-en mémoire ; les biographies et portraits ne sont pas stockés.
+La distribution et l'équipe enrichies et leurs mini-cartes de personne lisent
+les pages publiques des personnes sur Letterboxd via des requêtes same-origin
+du navigateur. Les portraits sont conservés en mémoire ; les profils analysés
+des mini-cartes (biographie, progression de visionnage et jusqu'à quatre films
+récents et quatre mieux notés) sont mis en cache localement uniquement après
+l'ouverture d'une carte et peuvent être désactivés dans l'onglet Cache.
 
 La traduction envoie le texte sélectionné au point de terminaison public de
 Google. Le texte traduit est mis en cache localement dans le stockage du
@@ -327,9 +347,9 @@ letterboxd-plus/
 ├── src/
 │   ├── main.js                       # Démarrage et observateur DOM
 │   ├── core/                         # Constantes, cache et réglages
-│   ├── api/                          # Letterboxd, RT, Metacritic et traduction
+│   ├── api/                          # Letterboxd, personnes, RT, Metacritic et traduction
 │   ├── features/                     # Notes, distribution, équipe, fiches,
-│   │                                 # réglages, traduction et notifications
+│   │                                 # de personnes, réglages, traduction et notifications
 │   ├── i18n/                         # Locales et aides de traduction
 │   ├── utils/                        # Debounce, échappement HTML, noms d'utilisateur
 │   └── styles/tokens.css             # Jetons de design partagés

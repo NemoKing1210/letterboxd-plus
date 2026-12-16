@@ -9,7 +9,7 @@
 [![Website](https://img.shields.io/badge/Website-nemoking1210.github.io-00e054?style=for-the-badge&labelColor=14181c)](https://nemoking1210.github.io/letterboxd-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-00e054?style=for-the-badge&labelColor=14181c)](https://raw.githubusercontent.com/NemoKing1210/letterboxd-plus/main/letterboxd-plus.user.js)
 [![License: MIT](https://img.shields.io/badge/License-MIT-40bcf4?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.26.4-ff8000?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/package.json)
+[![Version](https://img.shields.io/badge/version-0.27.0-ff8000?style=for-the-badge&labelColor=14181c)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/package.json)
 
 **English** · [Русский](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.ru.md) · [Español](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.es.md) · [Português (Brasil)](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.pt-BR.md) · [Deutsch](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.de.md) · [Français](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.fr.md) · [简体中文](https://github.com/NemoKing1210/letterboxd-plus/blob/main/README.zh-CN.md)
 <!-- /lbp:readme -->
@@ -31,9 +31,9 @@ Compatible with [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/), and other managers that support the
 `// ==UserScript==` metadata block.
 
-> **Status:** `0.26.4`. Ratings, enhanced Cast and Crew, film and member
-> mini-cards, translation, cache controls, and a seven-language interface are
-> available. More Letterboxd enhancements can be added as independent feature
+> **Status:** `0.27.0`. Ratings, enhanced Cast and Crew, film, member, and
+> cast & crew mini-cards, translation, cache controls, and a seven-language
+> interface are available. More Letterboxd enhancements can be added as independent feature
 > modules.
 
 > The script's `@updateURL` / `@downloadURL` point at GitHub `main` — the raw
@@ -119,6 +119,22 @@ cards approach the viewport. On long lists a sticky **Show Less** control stays
 in reach while scrolling, so the cast can be collapsed without returning to the
 top. Results are kept in memory only.
 
+### Cast & crew mini-cards
+
+Hovering or focusing an enhanced cast or crew card opens a compact person
+mini-card with:
+
+- portrait, name, short bio, and how many of the person's films you have
+  watched when the page provides it;
+- up to four newest credits and up to four highest-rated films, sorted from
+  the public person page and its rating-sorted view;
+- poster links that open the film mini-card, plus a direct link to the person
+  page.
+
+The card can open on hover or on right-click (the shared open-mode setting),
+supports keyboard focus and Escape, and skips numeric rating scores. Successful
+person pages are cached unless the cache is switched off.
+
 ### Film mini-cards
 
 Hovering a poster in lists, browse, diary, watchlists, search, and similar-film
@@ -178,7 +194,7 @@ The accessible tabbed panel follows Letterboxd's visual language and contains:
 
 - **General** — interface language and toast position;
 - **Film** — rating-provider visibility, enhanced Cast and Crew, film
-  mini-card behavior and content;
+  mini-card behavior and content, and cast & crew card settings;
 - **User card** — member mini-card behavior and content;
 - **Translation** — target language, display mode, and translation scopes;
 - **Cache** — storage meter, per-type statistics, retention, per-source cache
@@ -211,8 +227,8 @@ can be selected under **Settings → General → Interface language**.
 
 - Successful Rotten Tomatoes and Metacritic responses are cached through
   userscript storage with separate provider keys.
-- Film and member mini-card scrapes, and translations, use their own cache
-  keys and can each be switched off on the Cache tab.
+- Film, member, and cast & crew mini-card scrapes, and translations, use
+  their own cache keys and can each be switched off on the Cache tab.
 - Cache duration is configurable from `0` to `168` hours.
 - A duration of `0` always requests fresh data.
 - The cache tab shows current usage against a conservative 5 MB advisory
@@ -267,9 +283,11 @@ use case. Letterboxd Plus reads publicly available Rotten Tomatoes pages and
 the JSON endpoints used by Metacritic's own website through
 `GM_xmlhttpRequest`.
 
-Enhanced Cast and Crew read public Letterboxd person pages through same-origin
-browser requests and display the portrait URL already supplied there. Results
-are kept only in memory; no person biography or portrait data is persisted.
+Enhanced Cast and Crew and their person mini-cards read public Letterboxd
+person pages through same-origin browser requests. Portrait results are kept in
+memory; parsed person mini-card profiles (bio, watched progress, and up to four
+recent and four best-rated films) are cached locally only after a card is opened
+and can be switched off on the Cache tab.
 
 Translation sends the selected text to Google's public translation endpoint.
 Translated text is cached locally in userscript storage unless the translation
@@ -317,7 +335,8 @@ letterboxd-plus/
 │   │   ├── normalize-title.js        # Shared title normalization
 │   │   ├── film-profile.js           # Film page scrape for mini-cards
 │   │   ├── user-profile.js           # Member page scrape for mini-cards
-│   │   ├── letterboxd-person.js      # Lazy Letterboxd portrait lookup
+│   │   ├── person-profile.js         # Contributor page scrape for person cards
+│   │   ├── letterboxd-person.js      # Queued person page loader and portraits
 │   │   ├── rotten-tomatoes.js        # RT search and scorecard parsing
 │   │   ├── metacritic.js             # Metacritic search and score parsing
 │   │   └── google-translate.js       # Translation request and cache
@@ -329,6 +348,7 @@ letterboxd-plus/
 │   │   ├── crew/                     # Enhanced crew portraits
 │   │   ├── film-mini-profile/        # Poster hover mini-cards
 │   │   ├── user-mini-profile/        # Member hover mini-cards
+│   │   ├── person-mini-profile/      # Cast and crew hover mini-cards
 │   │   ├── settings/                 # Account-menu entry and settings dialog
 │   │   ├── translate/                # Synopses, reviews, comments
 │   │   └── toast/                    # Toast notifications

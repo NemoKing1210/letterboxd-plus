@@ -2,6 +2,27 @@
 
 All notable changes to Letterboxd Plus are documented in this file.
 
+## [0.27.0] - 2026-12-16
+
+### Added
+
+- Cast & crew person mini-cards on enhanced Cast and Crew cards: portrait,
+  name, bio, watched progress, newest films, best-rated Letterboxd order,
+  nested film mini-cards from poster links, keyboard access (Tab, Shift+Tab,
+  Escape), and a link to the person page.
+- New **Cast & crew card** section on the Film settings tab with a live preview,
+  content switches, spotlight targets, and a shared open-mode setting.
+- Per-type cache controls and meter segment for cast & crew cards, with
+  graceful handling when the rating-sorted request fails.
+- [`docs/letterboxd-dom/person-page.md`](docs/letterboxd-dom/person-page.md)
+  documenting contributor person page selectors and sort routes.
+
+### Changed
+
+- The open-mode setting now applies to film, user, and cast & crew mini-cards.
+- All seven localized READMEs document cast & crew mini-cards and updated data
+  and cache behavior.
+
 ## [0.26.4] - 2026-12-14
 
 ### Fixed

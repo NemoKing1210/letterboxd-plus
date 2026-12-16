@@ -30,9 +30,9 @@ Kompatibel mit [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) und anderen Managern, die den
 Metadatenblock `// ==UserScript==` unterstützen.
 
-> **Status:** `0.26.4`. Enthält Wertungen, erweiterte Besetzung und Crew,
-> Minikarten für Filme und Mitglieder, Übersetzung, Cache-Steuerung und eine
-> Oberfläche in sieben Sprachen. Weitere Letterboxd-Verbesserungen können als
+> **Status:** `0.27.0`. Enthält Wertungen, erweiterte Besetzung und Crew, Film-,
+> Mitglieder- sowie Besetzungs- und Crew-Minikarten, Übersetzung, Cache-Steuerung
+> und eine Oberfläche in sieben Sprachen. Weitere Letterboxd-Verbesserungen können als
 > unabhängige Module ergänzt werden.
 
 > `@updateURL` / `@downloadURL` zeigen auf den GitHub-Branch `main` – die
@@ -121,6 +121,23 @@ langen Listen bleibt die fixierte Schaltfläche **Show Less** beim Scrollen
 erreichbar, sodass die Besetzung ohne Zurückscrollen eingeklappt werden kann.
 Ergebnisse werden nur im Arbeitsspeicher gehalten.
 
+### Minikarten für Besetzung und Crew
+
+Beim Überfahren oder Fokussieren einer erweiterten Besetzungs- oder Crew-Karte
+öffnet sich eine kompakte Personen-Minikarte mit:
+
+- Porträt, Name, kurzer Biografie und – sofern die Seite sie liefert – der
+  Anzahl der Filme dieser Person, die du gesehen hast;
+- bis zu vier neuesten Credits und bis zu vier bestbewerteten Filmen, sortiert
+  nach der öffentlichen Personenseite und ihrer Wertungsansicht;
+- Poster-Links, die die Film-Minikarte öffnen, sowie einem direkten Link zur
+  Personenseite.
+
+Die Karte öffnet per Hover oder Rechtsklick (gemeinsame
+Öffnungsmodus-Einstellung), unterstützt Tastaturfokus und Escape und zeigt keine
+numerischen Wertungen. Erfolgreich geparste Personenseiten werden
+zwischengespeichert, sofern der Cache nicht abgeschaltet ist.
+
 ### Film-Minikarten
 
 Beim Überfahren eines Posters in Listen, im Katalog, Tagebuch, in Watchlists,
@@ -186,7 +203,8 @@ und enthält:
 
 - **Allgemein** — Oberflächensprache und Position der Hinweise;
 - **Film** — Sichtbarkeit der Wertungsquellen, erweiterte Besetzung und Crew,
-  Verhalten und Inhalt der Film-Minikarten;
+  Verhalten und Inhalt der Film-Minikarten sowie Einstellungen für Besetzungs-
+  und Crew-Karten;
 - **Benutzerkarte** — Verhalten und Inhalt der Mitglieder-Minikarten;
 - **Übersetzung** — Zielsprache, Anzeigemodus und Übersetzungsbereiche;
 - **Cache** — Speicheranzeige, Statistiken pro Typ, Aufbewahrung,
@@ -220,8 +238,8 @@ wählen.
 
 - Erfolgreiche Antworten von Rotten Tomatoes und Metacritic werden im
   Userscript-Speicher unter getrennten Quellenschlüsseln zwischengespeichert.
-- Film- und Mitglieder-Minikarten sowie Übersetzungen nutzen eigene
-  Cache-Schlüssel; jeder Typ lässt sich im Cache-Tab abschalten.
+- Film-, Mitglieder- sowie Besetzungs- und Crew-Minikarten und Übersetzungen
+  nutzen eigene Cache-Schlüssel; jeder Typ lässt sich im Cache-Tab abschalten.
 - Die Cache-Dauer ist von `0` bis `168` Stunden einstellbar.
 - Bei `0` werden immer frische Daten angefordert.
 - Der Cache-Tab zeigt die aktuelle Nutzung gegenüber einem vorsichtigen
@@ -277,10 +295,12 @@ unterstützten öffentlichen APIs. Letterboxd Plus liest öffentliche
 Rotten-Tomatoes-Seiten und die JSON-Endpunkte der Metacritic-Website über
 `GM_xmlhttpRequest`.
 
-Erweiterte Besetzung und Crew lesen öffentliche Letterboxd-Personenseiten über
-Same-Origin-Browseranfragen und zeigen die dort bereits vorhandene Porträt-URL.
-Ergebnisse werden nur im Arbeitsspeicher gehalten; Biografien und Porträts
-werden nicht gespeichert.
+Erweiterte Besetzung und Crew sowie ihre Personen-Minikarten lesen öffentliche
+Letterboxd-Personenseiten über Same-Origin-Browseranfragen. Porträts werden im
+Arbeitsspeicher gehalten; geparste Minikarten-Profile (Biografie, Sehfortschritt
+sowie bis zu vier neuere und vier bestbewertete Filme) werden erst nach dem
+Öffnen einer Karte lokal zwischengespeichert und lassen sich im Cache-Tab
+abschalten.
 
 Die Übersetzung sendet den ausgewählten Text an den öffentlichen
 Google-Endpunkt. Übersetzter Text wird lokal im Userscript-Speicher
@@ -322,9 +342,9 @@ letterboxd-plus/
 ├── src/
 │   ├── main.js                       # Start und DOM-Beobachter
 │   ├── core/                         # Konstanten, Cache und Einstellungen
-│   ├── api/                          # Letterboxd, RT, Metacritic und Übersetzung
+│   ├── api/                          # Letterboxd, Personen, RT, Metacritic und Übersetzung
 │   ├── features/                     # Wertungen, Besetzung, Crew, Karten,
-│   │                                 # Einstellungen, Übersetzung und Hinweise
+│   │                                 # Personen-Minikarten, Einstellungen, Übersetzung und Hinweise
 │   ├── i18n/                         # Locales und Übersetzungshelfer
 │   ├── utils/                        # Debounce, HTML-Escaping, Benutzernamen
 │   └── styles/tokens.css             # Gemeinsame Design-Tokens

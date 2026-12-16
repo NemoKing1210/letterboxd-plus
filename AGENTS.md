@@ -84,8 +84,12 @@ beyond its original scope, split it and record the new task before continuing.
 - `src/core/settings.js` validates and persists settings through GM storage.
 - `src/api/` contains external integrations. Cross-origin requests use
   `GM_xmlhttpRequest`.
+- `src/api/person-profile.js` parses public Letterboxd contributor pages and
+  their `/by/rating/` view for cast and crew mini-cards; `src/api/letterboxd-person.js`
+  shares the queued person-page loader and portrait parsing.
 - `src/features/` contains DOM integrations grouped by concern (`ratings/`,
-  `cast/`, `crew/`, `film-mini-profile/`, `settings/`, `toast/`), with co-located CSS.
+  `cast/`, `crew/`, `film-mini-profile/`, `user-mini-profile/`,
+  `person-mini-profile/`, `settings/`, `toast/`), with co-located CSS.
 - `src/styles/tokens.css` holds shared design tokens and cross-feature media
   queries.
 - [`DESIGN.md`](DESIGN.md) documents Letterboxd-aligned visual tokens and
@@ -115,6 +119,7 @@ matching page doc (or add one) and link it from the catalog README.
 | [film-page.md](docs/letterboxd-dom/film-page.md) | `/film/{slug}/` (+ cast/crew/details/genres/releases tabs) |
 | [review-page.md](docs/letterboxd-dom/review-page.md) | `/{username}/film/{slug}/` (standalone review + comments) |
 | [profile-page.md](docs/letterboxd-dom/profile-page.md) | `/{username}/` (member profile overview) |
+| [person-page.md](docs/letterboxd-dom/person-page.md) | `/{role}/{slug}/` (contributor person page, filmography, sort routes) |
 
 ## Conventions
 
@@ -146,8 +151,9 @@ matching page doc (or add one) and link it from the catalog README.
 Settings are stored under `lbp_settings`. The settings entry belongs in the
 account dropdown immediately after the profile/avatar item (highlighted in brand
 green) and is also available through `GM_registerMenuCommand`. Cache persistence
-for film mini-profiles, user mini-profiles, Rotten Tomatoes, Metacritic, and
-translations can be toggled per type on the Cache settings tab.
+for film mini-profiles, user mini-profiles, person mini-profiles, Rotten
+Tomatoes, Metacritic, and translations can be toggled per type on the Cache
+settings tab.
 
 Add defaults to `DEFAULT_SETTINGS`, normalize persisted values in
 `src/core/settings.js`, and expose user-facing controls in

@@ -76,6 +76,7 @@ brevity, and record open questions when the approach is not settled yet.
 | LBP-004 | Docked settings side panel with live previews | P1 | settings | done |
 | LBP-005 | Page spotlight for hovered settings | P2 | settings | done |
 | LBP-006 | Refresh the project favicon | P2 | docs / build | done |
+| LBP-007 | Cast and crew person mini-cards | P1 | cast / crew | done |
 
 ## In progress
 
@@ -150,6 +151,25 @@ Not scheduled and not approved. Do not start these without a product decision.
 
 Recently shipped. Older entries live in git history; remove entries once they
 stop being useful.
+
+### LBP-007 — Cast and crew person mini-cards
+
+- **Priority:** P1 · **Area:** cast / crew · **Status:** done in v0.27.0
+- **Blocked by:** —
+- **Context:** Enhanced Cast and Crew cards already load portraits from public Letterboxd person pages, but hovering them did nothing while film and member mini-cards existed. Person pages expose a portrait, bio, watched progress, the full filmography in one response, and a rating-sorted route (`/by/rating/`), enabling a fast mini-card without extra scraping.
+- **Approach:** Add `src/api/person-profile.js` parsing base person pages and rating order through the shared queued loader in `letterboxd-person.js`, with in-memory base summaries and a `person:mini:v1:` cache under a new `person` cache type. Add `src/features/person-mini-profile/` for skeleton/card rendering, hover/context/keyboard popovers, nested film mini-cards from poster links, and Film-tab settings with live preview and spotlight. Add strings to all seven locales.
+- **Scope:** In: enhanced cast/crew triggers, bio/progress, recent films (year not later than current year), best-rated Letterboxd order without numeric scores, nested film cards, keyboard access, cache controls, docs. Out: non-enhanced person links, preloading, numeric scores, other pages.
+- **Plan:** Local superpowers design and implementation plans (ignored by git under `docs/superpowers/`) executed inline; approach A (base person page plus `/by/rating/`).
+- **Acceptance:**
+  - [x] Person mini-card opens from hover, right-click (shared open mode), and keyboard focus on enhanced cast/crew cards.
+  - [x] Shows portrait, name, bio, watched progress, recent films, and best-rated order with skeleton and error states.
+  - [x] Poster links open nested film mini-cards; leaving back into the person card keeps both alive; existing user-card nesting still works.
+  - [x] Keyboard Tab/Shift+Tab/Escape flow, focus return, and reduced-motion behavior verified.
+  - [x] Film-tab settings, live preview, spotlight, per-type cache entity/meter/clear, and seven locales implemented.
+  - [x] `docs/letterboxd-dom/person-page.md` and all localized READMEs updated.
+- **Verify:** `npm run ci`, `cd site && npm test && npm run build`; live Letterboxd checks in the user's browser covered parser output, partial `/by/rating/` failure (not cached), hover/context/keyboard flows, nested cards, settings preview, and cache stats/clear.
+- **Risks / open questions:** Letterboxd DOM may change; the rating-sorted order can include low-vote titles and numeric scores are intentionally not shown. Person pages can be large, so requests are queued, cached, and never preloaded. Scores later would require per-film JSON requests.
+- **Release:** [v0.27.0 changelog](CHANGELOG.md#0270---2026-12-16).
 
 ### LBP-006 — Refresh the project favicon
 
