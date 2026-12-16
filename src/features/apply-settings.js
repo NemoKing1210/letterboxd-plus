@@ -4,6 +4,8 @@ import { ensureEnhancedCast } from './cast/index.js';
 import { ensureEnhancedCrew } from './crew/index.js';
 import { scheduleFilmMiniProfiles } from './film-mini-profile/index.js';
 import { hidePopover as hideFilmPopover } from './film-mini-profile/popover.js';
+import { schedulePersonMiniProfiles } from './person-mini-profile/index.js';
+import { hidePopover as hidePersonPopover } from './person-mini-profile/popover.js';
 import {
   ensureAverageRating,
   ensureFilmRating,
@@ -34,11 +36,18 @@ export function applyRuntimeSettings(settings) {
   if (next.showUserMiniProfile === false) {
     hideUserPopover({ immediate: true });
   }
+  if (
+    next.showPersonMiniProfile === false ||
+    (next.enhanceCast === false && next.enhanceCrew === false)
+  ) {
+    hidePersonPopover({ immediate: true });
+  }
 
   ensureEnhancedCast(next);
   ensureEnhancedCrew(next);
   scheduleFilmMiniProfiles(next);
   scheduleUserMiniProfiles(next);
+  schedulePersonMiniProfiles(next);
   void ensureFilmRating(next);
   void ensureMetacriticRating(next);
   ensureAverageRating();

@@ -11,7 +11,7 @@ import {
 import { configureLocale, t } from './i18n/index.js';
 
 const IGNORE_MUTATION_SELECTOR =
-  '#lbp-film-mini-profile, .lbp-fmp, #lbp-user-mini-profile, .lbp-ump, .lbp-settings-dock, .lbp-toast-host, .lbp-translate-btn, .lbp-translate-result, .lbp-translate-desc-slot, .lbp-translate-review-slot';
+  '#lbp-film-mini-profile, .lbp-fmp, #lbp-user-mini-profile, .lbp-ump, #lbp-person-mini-profile, .lbp-pmp, .lbp-settings-dock, .lbp-toast-host, .lbp-translate-btn, .lbp-translate-result, .lbp-translate-desc-slot, .lbp-translate-review-slot';
 
 let scanTimer = 0;
 
@@ -29,8 +29,10 @@ function shouldIgnoreMutation(mutation) {
       node.closest?.(IGNORE_MUTATION_SELECTOR) ||
         node.id === 'lbp-film-mini-profile' ||
         node.id === 'lbp-user-mini-profile' ||
+        node.id === 'lbp-person-mini-profile' ||
         node.classList?.contains('lbp-fmp') ||
         node.classList?.contains('lbp-ump') ||
+        node.classList?.contains('lbp-pmp') ||
         node.classList?.contains('lbp-settings-dock') ||
         node.classList?.contains('lbp-toast-host') ||
         node.classList?.contains('lbp-toast') ||

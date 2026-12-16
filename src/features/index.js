@@ -1,6 +1,7 @@
 import { ensureEnhancedCast } from './cast/index.js';
 import { ensureEnhancedCrew } from './crew/index.js';
 import { scheduleFilmMiniProfiles } from './film-mini-profile/index.js';
+import { schedulePersonMiniProfiles } from './person-mini-profile/index.js';
 import {
   ensureAverageRating,
   ensureFilmRating,
@@ -23,6 +24,7 @@ export const pageFeatures = [
   { scan: (settings) => ensureEnhancedCrew(settings) },
   { scan: (settings) => scheduleFilmMiniProfiles(settings) },
   { scan: (settings) => scheduleUserMiniProfiles(settings) },
+  { scan: (settings) => schedulePersonMiniProfiles(settings) },
   { scan: (settings) => void ensureFilmRating(settings) },
   { scan: (settings) => void ensureMetacriticRating(settings) },
   { scan: () => ensureAverageRating() },

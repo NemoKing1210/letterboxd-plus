@@ -1446,6 +1446,386 @@
   "    transition: none;\n",
   "  }\n",
   "}\n",
+  "/* Person mini-card — Letterboxd / settings-panel language (see DESIGN.md) */\n",
+  "\n",
+  "a.lbp-cast-card[data-lbp-pmp-hover='1'],\n",
+  "a.lbp-crew-card[data-lbp-pmp-hover='1'] {\n",
+  "  outline: 1px solid rgba(64, 188, 244, 0.35);\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp {\n",
+  "  position: fixed;\n",
+  "  z-index: 1000005;\n",
+  "  width: min(340px, calc(100vw - 24px));\n",
+  "  pointer-events: none;\n",
+  "  opacity: 0;\n",
+  "  transform: translateY(10px);\n",
+  "  transition:\n",
+  "    opacity 0.18s ease,\n",
+  "    transform 0.18s ease;\n",
+  "  font: 13px/1.45 'Graphik Web', GraphikWeb, Arial, Helvetica, sans-serif;\n",
+  "  color: var(--lbp-text, #f3f6f8);\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp.is-open {\n",
+  "  pointer-events: auto;\n",
+  "  opacity: 1;\n",
+  "  transform: none;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp.is-leaving {\n",
+  "  pointer-events: none;\n",
+  "  opacity: 0;\n",
+  "  transform: translateY(8px);\n",
+  "  transition:\n",
+  "    opacity 0.16s ease,\n",
+  "    transform 0.16s ease;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__card {\n",
+  "  overflow: hidden;\n",
+  "  border-radius: 4px;\n",
+  "  background: #2c3440;\n",
+  "  border: 1px solid #445566;\n",
+  "  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72);\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__body {\n",
+  "  padding: 14px 14px 12px;\n",
+  "  display: flex;\n",
+  "  flex-direction: column;\n",
+  "  gap: 12px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__hero {\n",
+  "  display: grid;\n",
+  "  grid-template-columns: 56px minmax(0, 1fr);\n",
+  "  gap: 12px;\n",
+  "  align-items: start;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__portrait-link {\n",
+  "  display: block;\n",
+  "  text-decoration: none;\n",
+  "  border-radius: 3px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__portrait-link:focus-visible {\n",
+  "  outline: 2px solid rgba(64, 188, 244, 0.55);\n",
+  "  outline-offset: 2px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__portrait {\n",
+  "  display: block;\n",
+  "  width: 56px;\n",
+  "  aspect-ratio: 2 / 3;\n",
+  "  border-radius: 3px;\n",
+  "  overflow: hidden;\n",
+  "  background: #1d2329;\n",
+  "  border: 1px solid #3d4854;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__portrait img {\n",
+  "  display: block;\n",
+  "  width: 100%;\n",
+  "  height: 100%;\n",
+  "  object-fit: cover;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__portrait-ph {\n",
+  "  display: block;\n",
+  "  width: 100%;\n",
+  "  height: 100%;\n",
+  "  background:\n",
+  "    radial-gradient(circle at 50% 34%, #445060 0 15%, transparent 16%),\n",
+  "    radial-gradient(ellipse at 50% 105%, #445060 0 42%, transparent 43%),\n",
+  "    #242b33;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__hero-meta {\n",
+  "  min-width: 0;\n",
+  "  display: flex;\n",
+  "  flex-direction: column;\n",
+  "  gap: 4px;\n",
+  "  padding-top: 2px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__name {\n",
+  "  color: #fff;\n",
+  "  font-size: 15px;\n",
+  "  font-weight: 700;\n",
+  "  letter-spacing: -0.015em;\n",
+  "  line-height: 1.2;\n",
+  "  text-decoration: none;\n",
+  "  display: -webkit-box;\n",
+  "  -webkit-line-clamp: 2;\n",
+  "  -webkit-box-orient: vertical;\n",
+  "  overflow: hidden;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__name--skel {\n",
+  "  display: flex;\n",
+  "  flex-direction: column;\n",
+  "  gap: 5px;\n",
+  "  -webkit-line-clamp: unset;\n",
+  "  width: 100%;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__name:hover,\n",
+  ".lbp-pmp__name:focus-visible {\n",
+  "  color: var(--lbp-blue, #40bcf4);\n",
+  "  outline: none;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bio {\n",
+  "  margin: 0;\n",
+  "  color: #c8d4dc;\n",
+  "  font-size: 12px;\n",
+  "  line-height: 1.45;\n",
+  "  display: -webkit-box;\n",
+  "  -webkit-line-clamp: 3;\n",
+  "  -webkit-box-orient: vertical;\n",
+  "  overflow: hidden;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__section {\n",
+  "  min-width: 0;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__progress {\n",
+  "  display: flex;\n",
+  "  flex-direction: column;\n",
+  "  gap: 5px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__progress-head {\n",
+  "  display: flex;\n",
+  "  align-items: baseline;\n",
+  "  justify-content: space-between;\n",
+  "  gap: 8px;\n",
+  "  min-width: 0;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__progress-label {\n",
+  "  color: #9ab;\n",
+  "  font-size: 11px;\n",
+  "  font-weight: 600;\n",
+  "  font-variant-numeric: tabular-nums;\n",
+  "  line-height: 1.3;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__progress-percent {\n",
+  "  flex: 0 0 auto;\n",
+  "  color: #789;\n",
+  "  font-size: 10px;\n",
+  "  font-weight: 700;\n",
+  "  font-variant-numeric: tabular-nums;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__progress-bar {\n",
+  "  position: relative;\n",
+  "  height: 6px;\n",
+  "  overflow: hidden;\n",
+  "  border-radius: 2px;\n",
+  "  background: #1d2329;\n",
+  "  border: 1px solid #3d4854;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__progress-fill {\n",
+  "  display: block;\n",
+  "  height: 100%;\n",
+  "  border-radius: 1px;\n",
+  "  background: var(--lbp-green, #00e054);\n",
+  "  transition: width 0.2s ease;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__section-title {\n",
+  "  display: block;\n",
+  "  margin: 0 0 8px;\n",
+  "  padding-bottom: 4px;\n",
+  "  border-bottom: 1px solid #456;\n",
+  "  color: #789;\n",
+  "  font-size: 10px;\n",
+  "  font-weight: 800;\n",
+  "  letter-spacing: 0.1em;\n",
+  "  line-height: 1.2;\n",
+  "  text-transform: uppercase;\n",
+  "  text-decoration: none;\n",
+  "}\n",
+  "\n",
+  "a.lbp-pmp__section-title:hover,\n",
+  "a.lbp-pmp__section-title:focus-visible {\n",
+  "  color: var(--lbp-blue, #40bcf4);\n",
+  "  outline: none;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__poster-row {\n",
+  "  display: grid;\n",
+  "  grid-template-columns: repeat(4, minmax(0, 1fr));\n",
+  "  gap: 8px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__poster {\n",
+  "  display: block;\n",
+  "  min-width: 0;\n",
+  "  text-decoration: none;\n",
+  "  color: inherit;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__poster:focus-visible {\n",
+  "  outline: none;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__poster:focus-visible .lbp-pmp__poster-frame {\n",
+  "  outline: 2px solid rgba(64, 188, 244, 0.55);\n",
+  "  outline-offset: 1px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__poster-frame {\n",
+  "  display: block;\n",
+  "  aspect-ratio: 2 / 3;\n",
+  "  border-radius: 3px;\n",
+  "  overflow: hidden;\n",
+  "  background: #1d2329;\n",
+  "  border: 1px solid #3d4854;\n",
+  "  transition: border-color 0.15s ease;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__poster:hover .lbp-pmp__poster-frame {\n",
+  "  border-color: #678;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__poster-frame img,\n",
+  ".lbp-pmp__poster-ph {\n",
+  "  display: block;\n",
+  "  width: 100%;\n",
+  "  height: 100%;\n",
+  "  object-fit: cover;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__poster-ph {\n",
+  "  background: #242b33;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__poster.is-skeleton {\n",
+  "  pointer-events: none;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__status {\n",
+  "  color: #9ab;\n",
+  "  font-size: 12px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__footer {\n",
+  "  display: flex;\n",
+  "  justify-content: stretch;\n",
+  "  gap: 8px;\n",
+  "  padding: 10px 12px;\n",
+  "  background: #242b33;\n",
+  "  border-top: 1px solid #456;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__cta {\n",
+  "  display: flex;\n",
+  "  flex: 1 1 auto;\n",
+  "  align-items: center;\n",
+  "  justify-content: center;\n",
+  "  width: 100%;\n",
+  "  box-sizing: border-box;\n",
+  "  text-align: center;\n",
+  "  text-decoration: none;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__cta:focus-visible {\n",
+  "  outline: 2px solid rgba(64, 188, 244, 0.55);\n",
+  "  outline-offset: 2px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone {\n",
+  "  display: inline-block;\n",
+  "  border-radius: 3px;\n",
+  "  background: linear-gradient(90deg, #242b33 0%, #303840 50%, #242b33 100%);\n",
+  "  background-size: 200% 100%;\n",
+  "  animation: lbp-pmp-shimmer 1.1s ease-in-out infinite;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone--portrait {\n",
+  "  display: block;\n",
+  "  width: 100%;\n",
+  "  height: 100%;\n",
+  "  border-radius: 0;\n",
+  "  background: linear-gradient(90deg, #1d2329 0%, #2c3540 50%, #1d2329 100%);\n",
+  "  background-size: 200% 100%;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone--title {\n",
+  "  width: 72%;\n",
+  "  height: 12px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone--title-2 {\n",
+  "  width: 46%;\n",
+  "  height: 12px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone--bio {\n",
+  "  display: block;\n",
+  "  width: 100%;\n",
+  "  height: 10px;\n",
+  "  margin-bottom: 6px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone--bio-2 {\n",
+  "  display: block;\n",
+  "  width: 74%;\n",
+  "  height: 10px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone--progress-label {\n",
+  "  width: 42%;\n",
+  "  height: 10px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone--progress-fill {\n",
+  "  display: block;\n",
+  "  width: 55%;\n",
+  "  height: 100%;\n",
+  "  border-radius: 0;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone--section-title {\n",
+  "  display: block;\n",
+  "  width: 36%;\n",
+  "  height: 10px;\n",
+  "  margin-bottom: 10px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp__bone--poster {\n",
+  "  display: block;\n",
+  "  width: 100%;\n",
+  "  height: 100%;\n",
+  "  border-radius: 0;\n",
+  "}\n",
+  "\n",
+  "@keyframes lbp-pmp-shimmer {\n",
+  "  0% {\n",
+  "    background-position: 200% 0;\n",
+  "  }\n",
+  "  100% {\n",
+  "    background-position: -200% 0;\n",
+  "  }\n",
+  "}\n",
+  "\n",
+  "@media (prefers-reduced-motion: reduce) {\n",
+  "  .lbp-pmp,\n",
+  "  .lbp-pmp__bone,\n",
+  "  .lbp-pmp__progress-fill,\n",
+  "  .lbp-pmp__poster-frame {\n",
+  "    animation: none !important;\n",
+  "    transition: none !important;\n",
+  "    transform: none !important;\n",
+  "  }\n",
+  "}\n",
   ".lbp-rating {\n",
   "  box-sizing: border-box;\n",
   "  margin: 0 0 28px;\n",
@@ -9519,7 +9899,7 @@
   const GENRES_MAX = 8;
   const CAST_MAX = 4;
   const USER_STATE_TTL_MS = 5 * 60 * 1e3;
-  const inFlight$1 = /* @__PURE__ */ new Map();
+  const inFlight$2 = /* @__PURE__ */ new Map();
   const userStateCache = /* @__PURE__ */ new Map();
   const userStateInFlight = /* @__PURE__ */ new Map();
   function filmMiniCacheKey(slug) {
@@ -10154,7 +10534,7 @@
       const cached = peekCachedFilmMiniProfile(key, cacheHours);
       if (cached) return cached;
     }
-    if (inFlight$1.has(key)) return inFlight$1.get(key);
+    if (inFlight$2.has(key)) return inFlight$2.get(key);
     const task = (async () => {
       const html = await requestFilmHtml(key);
       const profile = parseFilmMiniProfileHtml(html, key);
@@ -10178,9 +10558,9 @@
       });
       return null;
     }).finally(() => {
-      inFlight$1.delete(key);
+      inFlight$2.delete(key);
     });
-    inFlight$1.set(key, task);
+    inFlight$2.set(key, task);
     return task;
   }
   async function fetchFilmUserState(slug) {
@@ -10188,8 +10568,8 @@
     if (!key) return null;
     const cached = peekCachedUserState(key);
     if (cached && !userStateNeedsJsonFallback(cached)) return cached;
-    if (inFlight$1.has(key)) {
-      await inFlight$1.get(key);
+    if (inFlight$2.has(key)) {
+      await inFlight$2.get(key);
       const fromProfile = peekCachedUserState(key);
       if (fromProfile && !userStateNeedsJsonFallback(fromProfile)) {
         return fromProfile;
@@ -10242,8 +10622,8 @@
     }
     const cached = peekCachedUserState(key);
     if (cached && !userStateNeedsJsonFallback(cached)) return cached;
-    if (inFlight$1.has(key)) {
-      await inFlight$1.get(key);
+    if (inFlight$2.has(key)) {
+      await inFlight$2.get(key);
       const fromShared = peekCachedUserState(key);
       if (fromShared && !userStateNeedsJsonFallback(fromShared)) {
         return fromShared;
@@ -10258,14 +10638,14 @@
       timer = window.setTimeout(() => fn(...args), waitMs);
     };
   }
-  const HOVER_ATTR$1 = "data-lbp-fmp-hover";
+  const HOVER_ATTR$2 = "data-lbp-fmp-hover";
   const MARK_ATTR$2 = "data-lbp-fmp";
   const PRELOAD_ATTR$1 = "data-lbp-fmp-preload";
-  const POPOVER_ID$1 = "lbp-film-mini-profile";
+  const POPOVER_ID$2 = "lbp-film-mini-profile";
   const PAGE_POSTER_SELECTOR = '.react-component[data-component-class="LazyPoster"][data-item-slug], .film-poster';
   const UMP_POSTER_SELECTOR = "a.lbp-ump__poster:not(.is-skeleton)";
   const POSTER_SELECTOR$1 = `${PAGE_POSTER_SELECTOR}, ${UMP_POSTER_SELECTOR}`;
-  const FMP_SKIP = `#${POPOVER_ID$1}, .lbp-fmp, .lbp-settings-dock`;
+  const FMP_SKIP = `#${POPOVER_ID$2}, .lbp-fmp, .lbp-settings-dock`;
   const UMP_POPOVER_SELECTOR = "#lbp-user-mini-profile, .lbp-ump";
   function normalizeTitle(value) {
     return String(value || "").normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
@@ -10483,7 +10863,7 @@
     if (rating && persist) writeCache(cacheKey, rating);
     return rating;
   }
-  const DEFAULT_SETTINGS_FALLBACK$1 = {
+  const DEFAULT_SETTINGS_FALLBACK$2 = {
     showFilmMiniProfile: true,
     fmpOpenMode: "hover",
     preloadFilmMiniProfile: false,
@@ -10503,7 +10883,7 @@
     fmpShowQuickLinks: true,
     cacheHours: 24
   };
-  const state$2 = {
+  const state$3 = {
     settingsRef: null,
     bound: false,
     openTimer: 0,
@@ -10522,65 +10902,65 @@
     enrichFetches: /* @__PURE__ */ new Map(),
     userStateFetches: /* @__PURE__ */ new Map()
   };
-  function currentSettings$1() {
-    return state$2.settingsRef || DEFAULT_SETTINGS_FALLBACK$1;
+  function currentSettings$2() {
+    return state$3.settingsRef || DEFAULT_SETTINGS_FALLBACK$2;
   }
-  function setSettingsRef$1(settings2) {
-    state$2.settingsRef = settings2 || currentSettings$1();
+  function setSettingsRef$2(settings2) {
+    state$3.settingsRef = settings2 || currentSettings$2();
   }
   function enqueueFetch$1(fn) {
     return new Promise((resolve) => {
       const run = async () => {
-        state$2.inFlightFetches += 1;
+        state$3.inFlightFetches += 1;
         try {
           resolve(await fn());
         } finally {
-          state$2.inFlightFetches -= 1;
-          const next = state$2.fetchQueue.shift();
+          state$3.inFlightFetches -= 1;
+          const next = state$3.fetchQueue.shift();
           if (next) next();
         }
       };
-      if (state$2.inFlightFetches < FILM_FETCH_CONCURRENCY) run();
-      else state$2.fetchQueue.push(run);
+      if (state$3.inFlightFetches < FILM_FETCH_CONCURRENCY) run();
+      else state$3.fetchQueue.push(run);
     });
   }
   function ensureProfileFetch$1(slug) {
     const key = String(slug || "").trim().toLowerCase();
     if (!key) return Promise.resolve(null);
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     const persistCache = settings2.cacheFilmMiniProfile !== false;
     if (persistCache) {
       const cached = peekCachedFilmMiniProfile(key, settings2.cacheHours);
       if (cached) return Promise.resolve(cached);
     }
-    let pending = state$2.profileFetches.get(key);
+    let pending = state$3.profileFetches.get(key);
     if (pending) return pending;
     pending = enqueueFetch$1(
       () => fetchFilmMiniProfile(key, settings2.cacheHours, { persistCache })
     ).finally(() => {
-      state$2.profileFetches.delete(key);
+      state$3.profileFetches.delete(key);
     });
-    state$2.profileFetches.set(key, pending);
+    state$3.profileFetches.set(key, pending);
     return pending;
   }
   function ensureUserStateFetch(slug) {
     const key = String(slug || "").trim().toLowerCase();
     if (!key) return Promise.resolve(null);
-    if (currentSettings$1().fmpShowUserStatus === false) {
+    if (currentSettings$2().fmpShowUserStatus === false) {
       return Promise.resolve(null);
     }
     const cached = peekCachedUserState(key);
     if ((cached == null ? void 0 : cached.rating) != null) return Promise.resolve(cached);
-    let pending = state$2.userStateFetches.get(key);
+    let pending = state$3.userStateFetches.get(key);
     if (pending) return pending;
     pending = (async () => {
-      const profilePending = state$2.profileFetches.get(key);
+      const profilePending = state$3.profileFetches.get(key);
       if (profilePending) {
         await profilePending;
         const fromShared = peekCachedUserState(key);
         if ((fromShared == null ? void 0 : fromShared.rating) != null) return fromShared;
         if (fromShared && fromShared.watched != null) return fromShared;
-      } else if (!peekCachedFilmMiniProfile(key, currentSettings$1().cacheHours)) {
+      } else if (!peekCachedFilmMiniProfile(key, currentSettings$2().cacheHours)) {
         await ensureProfileFetch$1(key);
         const fromProfile = peekCachedUserState(key);
         if ((fromProfile == null ? void 0 : fromProfile.rating) != null) return fromProfile;
@@ -10588,13 +10968,13 @@
       }
       return enqueueFetch$1(() => ensureFilmUserState(key));
     })().finally(() => {
-      state$2.userStateFetches.delete(key);
+      state$3.userStateFetches.delete(key);
     });
-    state$2.userStateFetches.set(key, pending);
+    state$3.userStateFetches.set(key, pending);
     return pending;
   }
   function ensureScoreEnrich({ slug, title, year, tmdbId }) {
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (settings2.fmpShowExternalScores === false) {
       return Promise.resolve({ rt: null, mc: null });
     }
@@ -10605,7 +10985,7 @@
     }
     const mapKey = String(slug || "").trim().toLowerCase();
     if (!mapKey) return Promise.resolve({ rt: null, mc: null });
-    let pending = state$2.enrichFetches.get(mapKey);
+    let pending = state$3.enrichFetches.get(mapKey);
     if (pending) return pending;
     pending = (async () => {
       const filmTitle = String(title || "").trim();
@@ -10629,94 +11009,94 @@
       ]);
       return { rt, mc };
     })().finally(() => {
-      state$2.enrichFetches.delete(mapKey);
+      state$3.enrichFetches.delete(mapKey);
     });
-    state$2.enrichFetches.set(mapKey, pending);
+    state$3.enrichFetches.set(mapKey, pending);
     return pending;
   }
-  let onPopoverLeave$1 = null;
-  let onPopoverEnter = null;
-  function setPopoverLeaveHandler$1(handler) {
-    onPopoverLeave$1 = handler;
+  let onPopoverLeave$2 = null;
+  let onPopoverEnter$1 = null;
+  function setPopoverLeaveHandler$2(handler) {
+    onPopoverLeave$2 = handler;
   }
-  function setPopoverEnterHandler(handler) {
-    onPopoverEnter = handler;
+  function setPopoverEnterHandler$1(handler) {
+    onPopoverEnter$1 = handler;
   }
   function isOpenFromUserCard() {
     var _a, _b;
-    if (!((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return false;
-    const poster = state$2.activePoster;
+    if (!((_a = state$3.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return false;
+    const poster = state$3.activePoster;
     if (!poster || !document.contains(poster)) return false;
     return Boolean((_b = poster.closest) == null ? void 0 : _b.call(poster, "#lbp-user-mini-profile, .lbp-ump"));
   }
-  function ensurePopover$1() {
-    if (state$2.popoverEl && document.body.contains(state$2.popoverEl)) {
-      return state$2.popoverEl;
+  function ensurePopover$2() {
+    if (state$3.popoverEl && document.body.contains(state$3.popoverEl)) {
+      return state$3.popoverEl;
     }
-    state$2.popoverEl = document.createElement("div");
-    state$2.popoverEl.id = POPOVER_ID$1;
-    state$2.popoverEl.className = "lbp-fmp";
-    state$2.popoverEl.setAttribute("role", "dialog");
-    state$2.popoverEl.setAttribute("aria-hidden", "true");
-    state$2.popoverEl.addEventListener("pointerenter", () => {
-      window.clearTimeout(state$2.closeTimer);
-      onPopoverEnter == null ? void 0 : onPopoverEnter();
+    state$3.popoverEl = document.createElement("div");
+    state$3.popoverEl.id = POPOVER_ID$2;
+    state$3.popoverEl.className = "lbp-fmp";
+    state$3.popoverEl.setAttribute("role", "dialog");
+    state$3.popoverEl.setAttribute("aria-hidden", "true");
+    state$3.popoverEl.addEventListener("pointerenter", () => {
+      window.clearTimeout(state$3.closeTimer);
+      onPopoverEnter$1 == null ? void 0 : onPopoverEnter$1();
     });
-    state$2.popoverEl.addEventListener("pointerleave", () => {
-      onPopoverLeave$1 == null ? void 0 : onPopoverLeave$1();
+    state$3.popoverEl.addEventListener("pointerleave", () => {
+      onPopoverLeave$2 == null ? void 0 : onPopoverLeave$2();
     });
-    state$2.popoverEl.addEventListener("lbp:fmp-content", () => {
-      if (state$2.activePoster) positionPopover$1(state$2.activePoster);
+    state$3.popoverEl.addEventListener("lbp:fmp-content", () => {
+      if (state$3.activePoster) positionPopover$2(state$3.activePoster);
     });
-    document.body.appendChild(state$2.popoverEl);
-    return state$2.popoverEl;
+    document.body.appendChild(state$3.popoverEl);
+    return state$3.popoverEl;
   }
-  function finishHidePopover$1() {
+  function finishHidePopover$2() {
     var _a, _b;
-    window.clearTimeout(state$2.leaveTimer);
-    if (state$2.popoverEl && state$2.leaveHandler) {
-      state$2.popoverEl.removeEventListener("transitionend", state$2.leaveHandler);
-      state$2.leaveHandler = null;
+    window.clearTimeout(state$3.leaveTimer);
+    if (state$3.popoverEl && state$3.leaveHandler) {
+      state$3.popoverEl.removeEventListener("transitionend", state$3.leaveHandler);
+      state$3.leaveHandler = null;
     }
-    if (!state$2.popoverEl) return;
-    state$2.popoverEl.classList.remove("is-open", "is-leaving", "is-loading", "is-ready");
-    state$2.popoverEl.classList.remove("lbp-fmp--nested");
-    state$2.popoverEl.setAttribute("aria-hidden", "true");
-    state$2.popoverEl.innerHTML = "";
-    (_b = (_a = state$2.activePoster) == null ? void 0 : _a.removeAttribute) == null ? void 0 : _b.call(_a, HOVER_ATTR$1);
-    state$2.activePoster = null;
-    state$2.activeSlug = "";
+    if (!state$3.popoverEl) return;
+    state$3.popoverEl.classList.remove("is-open", "is-leaving", "is-loading", "is-ready");
+    state$3.popoverEl.classList.remove("lbp-fmp--nested");
+    state$3.popoverEl.setAttribute("aria-hidden", "true");
+    state$3.popoverEl.innerHTML = "";
+    (_b = (_a = state$3.activePoster) == null ? void 0 : _a.removeAttribute) == null ? void 0 : _b.call(_a, HOVER_ATTR$2);
+    state$3.activePoster = null;
+    state$3.activeSlug = "";
   }
-  function hidePopover$1({ immediate = false } = {}) {
-    if (!state$2.popoverEl) return;
-    window.clearTimeout(state$2.leaveTimer);
-    if (state$2.leaveHandler) {
-      state$2.popoverEl.removeEventListener("transitionend", state$2.leaveHandler);
-      state$2.leaveHandler = null;
+  function hidePopover$2({ immediate = false } = {}) {
+    if (!state$3.popoverEl) return;
+    window.clearTimeout(state$3.leaveTimer);
+    if (state$3.leaveHandler) {
+      state$3.popoverEl.removeEventListener("transitionend", state$3.leaveHandler);
+      state$3.leaveHandler = null;
     }
-    const wasOpen = state$2.popoverEl.classList.contains("is-open");
+    const wasOpen = state$3.popoverEl.classList.contains("is-open");
     if (immediate || !wasOpen) {
-      finishHidePopover$1();
+      finishHidePopover$2();
       return;
     }
-    state$2.popoverEl.classList.add("is-leaving");
-    state$2.popoverEl.classList.remove("is-open", "is-loading", "is-ready");
-    state$2.popoverEl.setAttribute("aria-hidden", "true");
-    state$2.leaveHandler = (event) => {
-      if (event.target !== state$2.popoverEl) return;
+    state$3.popoverEl.classList.add("is-leaving");
+    state$3.popoverEl.classList.remove("is-open", "is-loading", "is-ready");
+    state$3.popoverEl.setAttribute("aria-hidden", "true");
+    state$3.leaveHandler = (event) => {
+      if (event.target !== state$3.popoverEl) return;
       if (event.propertyName !== "opacity" && event.propertyName !== "transform") {
         return;
       }
-      finishHidePopover$1();
+      finishHidePopover$2();
     };
-    state$2.popoverEl.addEventListener("transitionend", state$2.leaveHandler);
-    state$2.leaveTimer = window.setTimeout(finishHidePopover$1, FILM_LEAVE_MS);
+    state$3.popoverEl.addEventListener("transitionend", state$3.leaveHandler);
+    state$3.leaveTimer = window.setTimeout(finishHidePopover$2, FILM_LEAVE_MS);
   }
-  function openPopover$1(el) {
-    window.clearTimeout(state$2.leaveTimer);
-    if (state$2.leaveHandler) {
-      el.removeEventListener("transitionend", state$2.leaveHandler);
-      state$2.leaveHandler = null;
+  function openPopover$2(el) {
+    window.clearTimeout(state$3.leaveTimer);
+    if (state$3.leaveHandler) {
+      el.removeEventListener("transitionend", state$3.leaveHandler);
+      state$3.leaveHandler = null;
     }
     el.classList.remove("is-leaving");
     if (!el.classList.contains("is-open")) {
@@ -10728,8 +11108,8 @@
       el.classList.add("is-ready");
     });
   }
-  function positionPopover$1(anchor) {
-    const el = ensurePopover$1();
+  function positionPopover$2(anchor) {
+    const el = ensurePopover$2();
     const rect = anchor.getBoundingClientRect();
     const pad = 10;
     const cardW = el.offsetWidth || 312;
@@ -10959,7 +11339,7 @@
   function clearPosterMark(poster) {
     if (!(poster == null ? void 0 : poster.removeAttribute)) return;
     poster.removeAttribute(MARK_ATTR$2);
-    poster.removeAttribute(HOVER_ATTR$1);
+    poster.removeAttribute(HOVER_ATTR$2);
     poster.removeAttribute(PRELOAD_ATTR$1);
   }
   function isEligiblePoster(poster) {
@@ -10994,33 +11374,33 @@
     };
   }
   function clearAllPosterMarks() {
-    state$2.profileFetches.clear();
-    state$2.userStateFetches.clear();
-    document.querySelectorAll(`[${MARK_ATTR$2}], [${HOVER_ATTR$1}], [${PRELOAD_ATTR$1}]`).forEach((el) => clearPosterMark(el));
+    state$3.profileFetches.clear();
+    state$3.userStateFetches.clear();
+    document.querySelectorAll(`[${MARK_ATTR$2}], [${HOVER_ATTR$2}], [${PRELOAD_ATTR$1}]`).forEach((el) => clearPosterMark(el));
   }
   function stopFilmPreload() {
     var _a;
-    (_a = state$2.preloadObserver) == null ? void 0 : _a.disconnect();
-    state$2.preloadObserver = null;
+    (_a = state$3.preloadObserver) == null ? void 0 : _a.disconnect();
+    state$3.preloadObserver = null;
   }
   function preloadSlug(slug) {
     const key = String(slug || "").trim().toLowerCase();
     if (!key) return;
-    const settings2 = currentSettings$1();
-    if (peekCachedFilmMiniProfile(key, settings2.cacheHours) || state$2.preloadQueued.has(key)) {
+    const settings2 = currentSettings$2();
+    if (peekCachedFilmMiniProfile(key, settings2.cacheHours) || state$3.preloadQueued.has(key)) {
       return;
     }
-    state$2.preloadQueued.add(key);
+    state$3.preloadQueued.add(key);
     ensureProfileFetch$1(key);
   }
   function ensurePreloadObserver$1() {
-    if (state$2.preloadObserver) return state$2.preloadObserver;
-    state$2.preloadObserver = new IntersectionObserver(
+    if (state$3.preloadObserver) return state$3.preloadObserver;
+    state$3.preloadObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const poster = entry.target;
-          state$2.preloadObserver.unobserve(poster);
+          state$3.preloadObserver.unobserve(poster);
           const slug = parsePosterSlug(poster);
           if (!slug) continue;
           preloadSlug(slug);
@@ -11028,10 +11408,10 @@
       },
       { rootMargin: FILM_PRELOAD_ROOT_MARGIN, threshold: 0.01 }
     );
-    return state$2.preloadObserver;
+    return state$3.preloadObserver;
   }
   function scheduleFilmPreload() {
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (settings2.showFilmMiniProfile === false || settings2.preloadFilmMiniProfile !== true) {
       stopFilmPreload();
       return;
@@ -11094,7 +11474,7 @@
   function filmUrlForSlug$1(slug) {
     return `/film/${encodeURIComponent(slug)}/`;
   }
-  function skelBone$1(extraClass = "") {
+  function skelBone$2(extraClass = "") {
     return `<span class="lbp-fmp__bone ${extraClass}" aria-hidden="true"></span>`;
   }
   function formatRuntime(mins) {
@@ -11113,7 +11493,7 @@
     const label = Number.isInteger(rounded) || Math.abs(rounded * 2 - Math.round(rounded * 2)) < 1e-9 ? String(rounded) : rounded.toFixed(1);
     return `${label}★`;
   }
-  function wantsExternalScores(settings2 = currentSettings$1()) {
+  function wantsExternalScores(settings2 = currentSettings$2()) {
     if (settings2.fmpShowExternalScores === false) return false;
     const wantsRt = settings2.showRottenTomatoes !== false;
     const wantsMc = settings2.showMetacritic !== false;
@@ -11139,11 +11519,11 @@
   `;
   }
   function extScoreSkeleton(withSecondary) {
-    const values = withSecondary ? `${skelBone$1("lbp-fmp__bone--ext-val")}${skelBone$1("lbp-fmp__bone--ext-val lbp-fmp__bone--ext-val-sec")}` : skelBone$1("lbp-fmp__bone--ext-val");
-    return `<span class="lbp-fmp__ext-score is-skeleton" aria-hidden="true">${skelBone$1("lbp-fmp__bone--ext-icon")}${values}</span>`;
+    const values = withSecondary ? `${skelBone$2("lbp-fmp__bone--ext-val")}${skelBone$2("lbp-fmp__bone--ext-val lbp-fmp__bone--ext-val-sec")}` : skelBone$2("lbp-fmp__bone--ext-val");
+    return `<span class="lbp-fmp__ext-score is-skeleton" aria-hidden="true">${skelBone$2("lbp-fmp__bone--ext-icon")}${values}</span>`;
   }
   function renderHeaderScores(ctx) {
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (!wantsExternalScores(settings2)) return "";
     const wantsRt = settings2.showRottenTomatoes !== false;
     const wantsMc = settings2.showMetacritic !== false;
@@ -11209,28 +11589,28 @@
     if (!html) return "";
     return `<div class="lbp-fmp__ext-scores">${html}</div>`;
   }
-  function renderHero$1(ctx) {
+  function renderHero$2(ctx) {
     var _a;
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     const profile = ctx.profile;
     const loading = Boolean(ctx.loadingProfile && !profile);
     const posterUrl = ctx.posterHint || (profile == null ? void 0 : profile.posterUrl) || "";
     const filmUrl = (profile == null ? void 0 : profile.filmUrl) || filmUrlForSlug$1(ctx.slug);
-    const img = posterUrl ? `<img src="${escapeAttr(posterUrl)}" alt="" loading="lazy" decoding="async">` : loading ? skelBone$1("lbp-fmp__bone--cover") : `<span class="lbp-fmp__cover-ph"></span>`;
+    const img = posterUrl ? `<img src="${escapeAttr(posterUrl)}" alt="" loading="lazy" decoding="async">` : loading ? skelBone$2("lbp-fmp__bone--cover") : `<span class="lbp-fmp__cover-ph"></span>`;
     const title = (profile == null ? void 0 : profile.title) || (!loading ? ctx.titleHint : "") || "";
     const titleHtml = loading ? `<div class="lbp-fmp__title lbp-fmp__title--skel" aria-hidden="true">
-        ${skelBone$1("lbp-fmp__bone--title")}
-        ${skelBone$1("lbp-fmp__bone--title-2")}
+        ${skelBone$2("lbp-fmp__bone--title")}
+        ${skelBone$2("lbp-fmp__bone--title-2")}
       </div>` : title ? `<a class="lbp-fmp__title" href="${escapeAttr(filmUrl)}">${escapeHtml(title)}</a>` : `<a class="lbp-fmp__title" href="${escapeAttr(filmUrl)}">${escapeHtml(ctx.slug)}</a>`;
     const year = (profile == null ? void 0 : profile.year) || (!loading ? ctx.yearHint : "") || "";
-    const yearHtml = loading ? `<span class="lbp-fmp__year" aria-hidden="true">${skelBone$1("lbp-fmp__bone--year")}</span>` : year ? `<span class="lbp-fmp__year">${escapeHtml(String(year))}</span>` : "";
+    const yearHtml = loading ? `<span class="lbp-fmp__year" aria-hidden="true">${skelBone$2("lbp-fmp__bone--year")}</span>` : year ? `<span class="lbp-fmp__year">${escapeHtml(String(year))}</span>` : "";
     const runtimeLabel = !loading && settings2.fmpShowRuntime !== false && (profile == null ? void 0 : profile.runtimeMins) ? formatRuntime(profile.runtimeMins) : "";
-    const runtimeHtml = loading && settings2.fmpShowRuntime !== false ? `<span class="lbp-fmp__runtime" aria-hidden="true">${skelBone$1("lbp-fmp__bone--runtime")}</span>` : runtimeLabel ? `<span class="lbp-fmp__runtime">${yearHtml ? '<span class="lbp-fmp__sep" aria-hidden="true">·</span>' : ""}${escapeHtml(runtimeLabel)}</span>` : "";
+    const runtimeHtml = loading && settings2.fmpShowRuntime !== false ? `<span class="lbp-fmp__runtime" aria-hidden="true">${skelBone$2("lbp-fmp__bone--runtime")}</span>` : runtimeLabel ? `<span class="lbp-fmp__runtime">${yearHtml ? '<span class="lbp-fmp__sep" aria-hidden="true">·</span>' : ""}${escapeHtml(runtimeLabel)}</span>` : "";
     const rating = !loading && settings2.fmpShowCommunityRating !== false ? profile == null ? void 0 : profile.rating : null;
     const ratingTitle = rating != null && (profile == null ? void 0 : profile.ratingCount) != null ? `${t("miniFilmRating")} · ${t("miniFilmRatingCount", {
     count: formatNumber(profile.ratingCount)
   })}` : t("miniFilmRating");
-    const ratingHtml = loading && settings2.fmpShowCommunityRating !== false ? `<span class="lbp-fmp__rating" aria-hidden="true">${skelBone$1("lbp-fmp__bone--rating")}</span>` : rating != null ? `<span class="lbp-fmp__rating" title="${escapeAttr(ratingTitle)}">${escapeHtml(formatStars$1(rating))}</span>` : "";
+    const ratingHtml = loading && settings2.fmpShowCommunityRating !== false ? `<span class="lbp-fmp__rating" aria-hidden="true">${skelBone$2("lbp-fmp__bone--rating")}</span>` : rating != null ? `<span class="lbp-fmp__rating" title="${escapeAttr(ratingTitle)}">${escapeHtml(formatStars$1(rating))}</span>` : "";
     const myRating = settings2.fmpShowUserStatus !== false && ((_a = ctx.user) == null ? void 0 : _a.rating) != null ? Number(ctx.user.rating) : null;
     const myRatingHtml = myRating != null && myRating > 0 ? `<span class="lbp-fmp__user-rating" title="${escapeAttr(t("miniFilmMyRating"))}">${escapeHtml(formatStars$1(myRating))}</span>` : "";
     const headerScores = renderHeaderScores(ctx);
@@ -11250,15 +11630,15 @@
   `;
   }
   function renderUserStatus(ctx) {
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (settings2.fmpShowUserStatus === false) return "";
     const user = ctx.user;
     if (!user && ctx.loadingUser) {
       return `
       <div class="lbp-fmp__section lbp-fmp__user lbp-fmp__skel-row" aria-hidden="true">
-        ${skelBone$1("lbp-fmp__bone--chip")}
-        ${skelBone$1("lbp-fmp__bone--chip")}
-        ${skelBone$1("lbp-fmp__bone--chip")}
+        ${skelBone$2("lbp-fmp__bone--chip")}
+        ${skelBone$2("lbp-fmp__bone--chip")}
+        ${skelBone$2("lbp-fmp__bone--chip")}
       </div>
     `;
     }
@@ -11283,16 +11663,16 @@
     return `<div class="lbp-fmp__section lbp-fmp__user">${bits.join("")}</div>`;
   }
   function renderCast(ctx) {
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (settings2.fmpShowCast === false) return "";
     const profile = ctx.profile;
     if (!profile && ctx.loadingProfile) {
       return `
       <div class="lbp-fmp__section lbp-fmp__cast" aria-hidden="true">
-        <div class="lbp-fmp__section-label">${skelBone$1("lbp-fmp__bone--label")}</div>
-        ${skelBone$1("lbp-fmp__bone--line")}
-        ${skelBone$1("lbp-fmp__bone--line")}
-        ${skelBone$1("lbp-fmp__bone--line lbp-fmp__bone--line-short")}
+        <div class="lbp-fmp__section-label">${skelBone$2("lbp-fmp__bone--label")}</div>
+        ${skelBone$2("lbp-fmp__bone--line")}
+        ${skelBone$2("lbp-fmp__bone--line")}
+        ${skelBone$2("lbp-fmp__bone--line lbp-fmp__bone--line-short")}
       </div>
     `;
     }
@@ -11311,7 +11691,7 @@
   `;
   }
   function renderMeta(ctx) {
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     const showDirectors = settings2.fmpShowDirectors !== false;
     const showGenres = settings2.fmpShowGenres !== false;
     if (!showDirectors && !showGenres) return "";
@@ -11319,11 +11699,11 @@
     if (!profile && ctx.loadingProfile) {
       return `
       <div class="lbp-fmp__section" aria-hidden="true">
-        ${showDirectors ? skelBone$1("lbp-fmp__bone--line") : ""}
+        ${showDirectors ? skelBone$2("lbp-fmp__bone--line") : ""}
         ${showGenres ? `<div class="lbp-fmp__chips lbp-fmp__skel-row">
-          ${skelBone$1("lbp-fmp__bone--chip")}
-          ${skelBone$1("lbp-fmp__bone--chip")}
-          ${skelBone$1("lbp-fmp__bone--chip")}
+          ${skelBone$2("lbp-fmp__bone--chip")}
+          ${skelBone$2("lbp-fmp__bone--chip")}
+          ${skelBone$2("lbp-fmp__bone--chip")}
         </div>` : ""}
       </div>
     `;
@@ -11346,13 +11726,13 @@
   }
   function renderTagline(ctx) {
     var _a;
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (settings2.fmpShowTagline === false) return "";
     const tagline = (_a = ctx.profile) == null ? void 0 : _a.tagline;
     if (!tagline && ctx.loadingProfile) {
       return `
       <div class="lbp-fmp__section" aria-hidden="true">
-        ${skelBone$1("lbp-fmp__bone--desc-short")}
+        ${skelBone$2("lbp-fmp__bone--desc-short")}
       </div>
     `;
     }
@@ -11390,15 +11770,15 @@
   }
   function renderStats$1(ctx) {
     var _a, _b;
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (settings2.fmpShowStats === false) return "";
     const stats = (_a = ctx.profile) == null ? void 0 : _a.stats;
     if (!stats && ctx.loadingProfile) {
       return `
       <div class="lbp-fmp__section lbp-fmp__stats" aria-hidden="true">
-        ${skelBone$1("lbp-fmp__bone--chip")}
-        ${skelBone$1("lbp-fmp__bone--chip")}
-        ${skelBone$1("lbp-fmp__bone--chip")}
+        ${skelBone$2("lbp-fmp__bone--chip")}
+        ${skelBone$2("lbp-fmp__bone--chip")}
+        ${skelBone$2("lbp-fmp__bone--chip")}
       </div>
     `;
     }
@@ -11453,14 +11833,14 @@
   }
   function renderDescription(ctx) {
     var _a;
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (settings2.fmpShowDescription === false) return "";
     const desc = (_a = ctx.profile) == null ? void 0 : _a.description;
     if (!desc && ctx.loadingProfile) {
       return `
       <div class="lbp-fmp__section" aria-hidden="true">
-        ${skelBone$1("lbp-fmp__bone--desc")}
-        ${skelBone$1("lbp-fmp__bone--desc-short")}
+        ${skelBone$2("lbp-fmp__bone--desc")}
+        ${skelBone$2("lbp-fmp__bone--desc-short")}
       </div>
     `;
     }
@@ -11469,7 +11849,7 @@
   }
   function renderQuickLinks(ctx) {
     var _a;
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (settings2.fmpShowQuickLinks === false) return "";
     const activityUrl = (_a = ctx.user) == null ? void 0 : _a.activityUrl;
     if (!activityUrl) return "";
@@ -11479,7 +11859,7 @@
     </div>
   `;
   }
-  function renderFooter$1(ctx) {
+  function renderFooter$2(ctx) {
     var _a;
     const filmUrl = ((_a = ctx.profile) == null ? void 0 : _a.filmUrl) || filmUrlForSlug$1(ctx.slug);
     return `
@@ -11489,7 +11869,7 @@
   `;
   }
   const BODY_SECTIONS$1 = [
-    { id: "hero", render: (ctx) => renderHero$1(ctx) },
+    { id: "hero", render: (ctx) => renderHero$2(ctx) },
     { id: "userStatus", render: (ctx) => renderUserStatus(ctx) },
     { id: "cast", render: (ctx) => renderCast(ctx) },
     { id: "meta", render: (ctx) => renderMeta(ctx) },
@@ -11500,12 +11880,12 @@
   ];
   function cardTierClass$1(ctx) {
     var _a;
-    const settings2 = currentSettings$1();
+    const settings2 = currentSettings$2();
     if (settings2.fmpShowLevels === false) return "";
     const level = resolveFilmLevel((_a = ctx.profile) == null ? void 0 : _a.rating);
     return level ? ` lbp-fmp__card--tier-${level.tier}` : "";
   }
-  function renderCard$1(ctx) {
+  function renderCard$2(ctx) {
     const parts = [];
     for (const section of BODY_SECTIONS$1) {
       const html = section.render(ctx);
@@ -11515,11 +11895,11 @@
     return `
     <div class="lbp-fmp__card${loadingClass}${cardTierClass$1(ctx)}">
       <div class="lbp-fmp__body">${parts.join("")}</div>
-      ${renderFooter$1(ctx)}
+      ${renderFooter$2(ctx)}
     </div>
   `;
   }
-  function renderError$1(slug, titleHint) {
+  function renderError$2(slug, titleHint) {
     const filmUrl = filmUrlForSlug$1(slug);
     return `
     <div class="lbp-fmp__card">
@@ -12259,12 +12639,12 @@
     if (!root || settings().showTranslate === false) return;
     syncFmpDescriptionButtons(root);
   }
-  const HOVER_ATTR = "data-lbp-ump-hover";
+  const HOVER_ATTR$1 = "data-lbp-ump-hover";
   const MARK_ATTR = "data-lbp-ump";
   const PRELOAD_ATTR = "data-lbp-ump-preload";
-  const POPOVER_ID = "lbp-user-mini-profile";
-  const UMP_SKIP = `#${POPOVER_ID}, .lbp-ump, .lbp-settings-dock, #lbp-film-mini-profile, .lbp-fmp`;
-  const DEFAULT_SETTINGS_FALLBACK = {
+  const POPOVER_ID$1 = "lbp-user-mini-profile";
+  const UMP_SKIP = `#${POPOVER_ID$1}, .lbp-ump, .lbp-settings-dock, #lbp-film-mini-profile, .lbp-fmp`;
+  const DEFAULT_SETTINGS_FALLBACK$1 = {
     showUserMiniProfile: true,
     fmpOpenMode: "hover",
     preloadUserMiniProfile: false,
@@ -12277,7 +12657,7 @@
     cacheHours: 24,
     cacheUserMiniProfile: true
   };
-  const state$1 = {
+  const state$2 = {
     settingsRef: null,
     bound: false,
     openTimer: 0,
@@ -12294,29 +12674,620 @@
     preloadQueued: /* @__PURE__ */ new Set(),
     profileFetches: /* @__PURE__ */ new Map()
   };
+  function currentSettings$1() {
+    return state$2.settingsRef || DEFAULT_SETTINGS_FALLBACK$1;
+  }
+  function setSettingsRef$1(settings2) {
+    state$2.settingsRef = settings2 || currentSettings$1();
+  }
+  let onPopoverLeave$1 = null;
+  function setPopoverLeaveHandler$1(handler) {
+    onPopoverLeave$1 = handler;
+  }
+  function cancelCloseTimer() {
+    window.clearTimeout(state$2.closeTimer);
+    window.clearTimeout(state$2.openTimer);
+  }
+  function requestCloseIfIdle() {
+    var _a;
+    const el = state$2.popoverEl;
+    if (!(el == null ? void 0 : el.classList.contains("is-open"))) return;
+    if ((_a = el.matches) == null ? void 0 : _a.call(el, ":hover")) {
+      cancelCloseTimer();
+      return;
+    }
+    onPopoverLeave$1 == null ? void 0 : onPopoverLeave$1();
+  }
+  function ensurePopover$1() {
+    if (state$2.popoverEl && document.body.contains(state$2.popoverEl)) {
+      return state$2.popoverEl;
+    }
+    state$2.popoverEl = document.createElement("div");
+    state$2.popoverEl.id = POPOVER_ID$1;
+    state$2.popoverEl.className = "lbp-ump";
+    state$2.popoverEl.setAttribute("role", "dialog");
+    state$2.popoverEl.setAttribute("aria-hidden", "true");
+    state$2.popoverEl.addEventListener("pointerenter", () => {
+      window.clearTimeout(state$2.closeTimer);
+    });
+    state$2.popoverEl.addEventListener("pointerleave", (event) => {
+      var _a;
+      const related = event.relatedTarget;
+      const fmp = document.getElementById("lbp-film-mini-profile");
+      if (related && ((_a = fmp == null ? void 0 : fmp.contains) == null ? void 0 : _a.call(fmp, related))) {
+        window.clearTimeout(state$2.closeTimer);
+        return;
+      }
+      if (isOpenFromUserCard()) {
+        window.clearTimeout(state$2.closeTimer);
+        return;
+      }
+      onPopoverLeave$1 == null ? void 0 : onPopoverLeave$1();
+    });
+    document.body.appendChild(state$2.popoverEl);
+    return state$2.popoverEl;
+  }
+  function finishHidePopover$1() {
+    var _a, _b;
+    window.clearTimeout(state$2.leaveTimer);
+    if (state$2.popoverEl && state$2.leaveHandler) {
+      state$2.popoverEl.removeEventListener("transitionend", state$2.leaveHandler);
+      state$2.leaveHandler = null;
+    }
+    if (!state$2.popoverEl) return;
+    state$2.popoverEl.classList.remove(
+      "is-open",
+      "is-leaving",
+      "is-loading",
+      "is-ready"
+    );
+    state$2.popoverEl.setAttribute("aria-hidden", "true");
+    state$2.popoverEl.innerHTML = "";
+    (_b = (_a = state$2.activeTarget) == null ? void 0 : _a.removeAttribute) == null ? void 0 : _b.call(_a, HOVER_ATTR$1);
+    state$2.activeTarget = null;
+    state$2.activeUsername = "";
+  }
+  function hidePopover$1({ immediate = false } = {}) {
+    if (!state$2.popoverEl) return;
+    window.clearTimeout(state$2.leaveTimer);
+    if (state$2.leaveHandler) {
+      state$2.popoverEl.removeEventListener("transitionend", state$2.leaveHandler);
+      state$2.leaveHandler = null;
+    }
+    const wasOpen = state$2.popoverEl.classList.contains("is-open");
+    if (immediate || !wasOpen) {
+      finishHidePopover$1();
+      return;
+    }
+    state$2.popoverEl.classList.add("is-leaving");
+    state$2.popoverEl.classList.remove("is-open", "is-loading", "is-ready");
+    state$2.popoverEl.setAttribute("aria-hidden", "true");
+    state$2.leaveHandler = (event) => {
+      if (event.target !== state$2.popoverEl) return;
+      if (event.propertyName !== "opacity" && event.propertyName !== "transform") {
+        return;
+      }
+      finishHidePopover$1();
+    };
+    state$2.popoverEl.addEventListener("transitionend", state$2.leaveHandler);
+    state$2.leaveTimer = window.setTimeout(finishHidePopover$1, FILM_LEAVE_MS);
+  }
+  function openPopover$1(el) {
+    window.clearTimeout(state$2.leaveTimer);
+    if (state$2.leaveHandler) {
+      el.removeEventListener("transitionend", state$2.leaveHandler);
+      state$2.leaveHandler = null;
+    }
+    el.classList.remove("is-leaving");
+    if (!el.classList.contains("is-open")) {
+      void el.offsetWidth;
+    }
+    el.classList.add("is-open");
+    el.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => {
+      el.classList.add("is-ready");
+    });
+  }
+  function positionPopover$1(anchor) {
+    const el = ensurePopover$1();
+    const rect = anchor.getBoundingClientRect();
+    const pad = 10;
+    const cardW = el.offsetWidth || 340;
+    const cardH = el.offsetHeight || 420;
+    let left = rect.right + pad;
+    let top = rect.top + rect.height / 2 - cardH / 2;
+    if (left + cardW > window.innerWidth - 12) {
+      left = rect.left - cardW - pad;
+    }
+    if (left < 12) {
+      left = Math.max(
+        12,
+        Math.min(
+          window.innerWidth - cardW - 12,
+          rect.left + rect.width / 2 - cardW / 2
+        )
+      );
+      top = rect.bottom + pad;
+      if (top + cardH > window.innerHeight - 12) {
+        top = rect.top - cardH - pad;
+      }
+    }
+    top = Math.max(12, Math.min(window.innerHeight - cardH - 12, top));
+    el.style.left = `${Math.round(left)}px`;
+    el.style.top = `${Math.round(top)}px`;
+  }
+  function decoratePosters(root = document) {
+    if (currentSettings$2().showFilmMiniProfile === false) {
+      clearAllPosterMarks();
+      stopFilmPreload();
+      return;
+    }
+    const scope = root.querySelectorAll ? root : document;
+    scope.querySelectorAll(POSTER_SELECTOR$1).forEach((poster) => {
+      markPoster(poster);
+    });
+    scheduleFilmPreload();
+  }
+  const decoratePostersSoon = debounce(() => decoratePosters(), 120);
+  function mergeBool(fetched, hint) {
+    if (fetched === true || hint === true) return true;
+    if (fetched != null) return fetched;
+    if (hint != null) return hint;
+    return null;
+  }
+  function mergeUser(hint, fetched) {
+    var _a, _b;
+    if (!fetched && !hint) return null;
+    return {
+      watched: mergeBool(fetched == null ? void 0 : fetched.watched, hint == null ? void 0 : hint.watched),
+      liked: mergeBool(fetched == null ? void 0 : fetched.liked, hint == null ? void 0 : hint.liked),
+      inWatchlist: mergeBool(fetched == null ? void 0 : fetched.inWatchlist, hint == null ? void 0 : hint.inWatchlist),
+      rating: (_b = (_a = fetched == null ? void 0 : fetched.rating) != null ? _a : hint == null ? void 0 : hint.rating) != null ? _b : null,
+      activityUrl: (fetched == null ? void 0 : fetched.activityUrl) || "",
+      username: (fetched == null ? void 0 : fetched.username) || "",
+      logUrl: (fetched == null ? void 0 : fetched.logUrl) || ""
+    };
+  }
+  function hasUsefulUserHint(hint) {
+    return Boolean(
+      hint && (hint.watched != null || hint.liked != null || hint.inWatchlist != null || hint.rating != null)
+    );
+  }
+  async function paintCard$2(poster, ctx, { soft = false } = {}) {
+    const el = ensurePopover$2();
+    el.classList.toggle("is-loading", Boolean(ctx.loadingProfile && !ctx.profile));
+    if (soft) el.classList.remove("is-ready");
+    el.innerHTML = renderCard$2(ctx);
+    syncFilmMiniProfileTranslate(el, currentSettings$2());
+    openPopover$2(el);
+    if (soft) {
+      void el.offsetWidth;
+      requestAnimationFrame(() => {
+        el.classList.add("is-ready");
+        positionPopover$2(poster);
+      });
+    } else {
+      positionPopover$2(poster);
+      requestAnimationFrame(() => positionPopover$2(poster));
+    }
+  }
+  async function showForPoster(poster, { slug, title, year, posterHint, userHint }) {
+    var _a;
+    const nestedInUserCard = Boolean((_a = poster.closest) == null ? void 0 : _a.call(poster, UMP_POPOVER_SELECTOR));
+    if (nestedInUserCard) {
+      cancelCloseTimer();
+    } else {
+      hidePopover$1({ immediate: true });
+    }
+    const el = ensurePopover$2();
+    el.classList.toggle("lbp-fmp--nested", nestedInUserCard);
+    state$3.activePoster = poster;
+    state$3.activeSlug = slug;
+    const seq = ++state$3.fetchSeq;
+    const settings2 = currentSettings$2();
+    const wantsUser = settings2.fmpShowUserStatus !== false;
+    let profile = peekCachedFilmMiniProfile(slug, settings2.cacheHours);
+    let user = wantsUser ? mergeUser(userHint, peekCachedUserState(slug)) : null;
+    let enrichState = { rt: null, mc: null };
+    let scoresDone = false;
+    let userDone = !wantsUser || Boolean(peekCachedUserState(slug)) || hasUsefulUserHint(userHint);
+    const ctx = (extra = {}) => ({
+      slug,
+      titleHint: title,
+      yearHint: year,
+      posterHint,
+      profile,
+      user,
+      loadingProfile: !profile,
+      loadingUser: wantsUser && !userDone,
+      loadingScores: !scoresDone,
+      ...enrichState,
+      ...extra
+    });
+    await paintCard$2(poster, ctx());
+    const profilePromise = ensureProfileFetch$1(slug);
+    const userPromise = wantsUser ? profilePromise.then(() => ensureUserStateFetch(slug)) : Promise.resolve(null);
+    const enrichPromise = profilePromise.then(
+      (loaded) => ensureScoreEnrich({
+        slug,
+        title: (loaded == null ? void 0 : loaded.title) || title,
+        year: (loaded == null ? void 0 : loaded.year) ? Number(loaded.year) : year,
+        tmdbId: (loaded == null ? void 0 : loaded.tmdbId) || null
+      })
+    );
+    const maybeRepaint = async () => {
+      if (seq !== state$3.fetchSeq || state$3.activeSlug !== slug) return;
+      await paintCard$2(poster, ctx({ loadingProfile: !profile }), { soft: true });
+    };
+    enrichPromise.then(async (result) => {
+      if (seq !== state$3.fetchSeq || state$3.activeSlug !== slug) return;
+      enrichState = result;
+      scoresDone = true;
+      await maybeRepaint();
+    });
+    userPromise.then(async (fetchedUser) => {
+      if (seq !== state$3.fetchSeq || state$3.activeSlug !== slug) return;
+      userDone = true;
+      user = mergeUser(userHint, fetchedUser);
+      await maybeRepaint();
+    });
+    profile = await profilePromise;
+    if (seq !== state$3.fetchSeq || state$3.activeSlug !== slug) return;
+    el.classList.remove("is-loading");
+    if (!profile) {
+      el.classList.remove("is-ready");
+      el.innerHTML = renderError$2(slug, title);
+      void el.offsetWidth;
+      requestAnimationFrame(() => {
+        el.classList.add("is-ready");
+        positionPopover$2(poster);
+      });
+      const result = await enrichPromise;
+      if (seq !== state$3.fetchSeq || state$3.activeSlug !== slug) return;
+      enrichState = result;
+      scoresDone = true;
+      if ((result == null ? void 0 : result.rt) || (result == null ? void 0 : result.mc)) {
+        await paintCard$2(
+          poster,
+          {
+            slug,
+            titleHint: title,
+            yearHint: year,
+            posterHint,
+            profile: null,
+            user,
+            loadingProfile: false,
+            loadingUser: false,
+            loadingScores: false,
+            ...enrichState
+          },
+          { soft: true }
+        );
+      }
+      return;
+    }
+    if (wantsUser && !peekCachedUserState(slug)) ;
+    else if (wantsUser) {
+      user = mergeUser(userHint, peekCachedUserState(slug));
+      userDone = true;
+    }
+    await maybeRepaint();
+  }
+  function isContextMenuMode$2() {
+    return currentSettings$2().fmpOpenMode === "contextmenu";
+  }
+  function scheduleOpen$2(poster, hit) {
+    var _a;
+    window.clearTimeout(state$3.closeTimer);
+    window.clearTimeout(state$3.openTimer);
+    if ((_a = state$3.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
+      state$3.popoverEl.classList.remove("is-leaving");
+    }
+    state$3.openTimer = window.setTimeout(() => {
+      showForPoster(poster, hit);
+    }, FILM_HOVER_OPEN_MS);
+  }
+  function scheduleClose$2() {
+    if (isContextMenuMode$2()) return;
+    window.clearTimeout(state$3.openTimer);
+    window.clearTimeout(state$3.closeTimer);
+    const wasNested = isOpenFromUserCard();
+    state$3.closeTimer = window.setTimeout(() => {
+      hidePopover$2();
+      if (wasNested) requestCloseIfIdle();
+    }, FILM_HOVER_CLOSE_MS);
+  }
+  setPopoverLeaveHandler$2(scheduleClose$2);
+  setPopoverEnterHandler$1(() => {
+    cancelCloseTimer();
+  });
+  function resolvePoster(target) {
+    var _a, _b, _c;
+    if (!target || target.nodeType !== 1) return null;
+    const umpPoster = umpPosterRoot(target);
+    if (umpPoster) {
+      if (!isEligiblePoster(umpPoster)) return null;
+      return markPoster(umpPoster);
+    }
+    if ((_a = target.closest) == null ? void 0 : _a.call(target, FMP_SKIP)) return null;
+    if ((_b = target.closest) == null ? void 0 : _b.call(target, UMP_POPOVER_SELECTOR)) return null;
+    const poster = (_c = target.closest) == null ? void 0 : _c.call(target, POSTER_SELECTOR$1);
+    if (!poster || !isEligiblePoster(poster)) return null;
+    return markPoster(poster);
+  }
+  function warmPoster(hit) {
+    if (!peekCachedFilmMiniProfile(hit.slug, currentSettings$2().cacheHours)) {
+      ensureProfileFetch$1(hit.slug);
+    }
+  }
+  function onPointerOver$2(event) {
+    var _a, _b, _c;
+    if (currentSettings$2().showFilmMiniProfile === false) return;
+    const hit = resolvePoster(event.target);
+    if (!hit) return;
+    if ((_b = (_a = hit.poster).closest) == null ? void 0 : _b.call(_a, UMP_POPOVER_SELECTOR)) {
+      cancelCloseTimer();
+    }
+    warmPoster(hit);
+    if (isContextMenuMode$2()) return;
+    if (hit.poster === state$3.activePoster && ((_c = state$3.popoverEl) == null ? void 0 : _c.classList.contains("is-open"))) {
+      window.clearTimeout(state$3.closeTimer);
+      return;
+    }
+    hit.poster.setAttribute(HOVER_ATTR$2, "1");
+    scheduleOpen$2(hit.poster, hit);
+  }
+  function onPointerOut$2(event) {
+    var _a;
+    if (isContextMenuMode$2()) return;
+    const hit = resolvePoster(event.target);
+    if (!hit) return;
+    const related = event.relatedTarget;
+    if (related && (hit.poster.contains(related) || ((_a = state$3.popoverEl) == null ? void 0 : _a.contains(related)))) {
+      return;
+    }
+    hit.poster.removeAttribute(HOVER_ATTR$2);
+    scheduleClose$2();
+  }
+  function onContextMenu$2(event) {
+    var _a, _b;
+    if (currentSettings$2().showFilmMiniProfile === false) return;
+    if (!isContextMenuMode$2()) return;
+    const hit = resolvePoster(event.target);
+    if (!hit) return;
+    event.preventDefault();
+    event.stopPropagation();
+    warmPoster(hit);
+    window.clearTimeout(state$3.openTimer);
+    window.clearTimeout(state$3.closeTimer);
+    if ((_a = state$3.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
+      state$3.popoverEl.classList.remove("is-leaving");
+    }
+    if (state$3.activePoster && state$3.activePoster !== hit.poster) {
+      state$3.activePoster.removeAttribute(HOVER_ATTR$2);
+    }
+    hit.poster.setAttribute(HOVER_ATTR$2, "1");
+    if (hit.poster === state$3.activePoster && ((_b = state$3.popoverEl) == null ? void 0 : _b.classList.contains("is-open"))) {
+      return;
+    }
+    showForPoster(hit.poster, hit);
+  }
+  function onDocumentPointerDown$2(event) {
+    var _a;
+    if (!isContextMenuMode$2()) return;
+    if (!((_a = state$3.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
+    if (state$3.popoverEl.contains(event.target)) return;
+    if (event.button === 2 && resolvePoster(event.target)) return;
+    hidePopover$2();
+  }
+  function onDocumentKeydown$2(event) {
+    var _a;
+    if (!isContextMenuMode$2()) return;
+    if (event.key !== "Escape") return;
+    if (!((_a = state$3.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
+    event.preventDefault();
+    hidePopover$2();
+  }
+  function onScrollOrResize$2() {
+    var _a;
+    if (!((_a = state$3.popoverEl) == null ? void 0 : _a.classList.contains("is-open")) || !state$3.activePoster) {
+      return;
+    }
+    if (!document.contains(state$3.activePoster)) {
+      hidePopover$2({ immediate: true });
+      return;
+    }
+    positionPopover$2(state$3.activePoster);
+  }
+  function bindFilmMiniProfiles() {
+    if (currentSettings$2().showFilmMiniProfile === false) {
+      hidePopover$2({ immediate: true });
+      clearAllPosterMarks();
+      stopFilmPreload();
+      return;
+    }
+    if (state$3.bound) return;
+    state$3.bound = true;
+    document.addEventListener("pointerover", onPointerOver$2, true);
+    document.addEventListener("pointerout", onPointerOut$2, true);
+    document.addEventListener("contextmenu", onContextMenu$2, true);
+    document.addEventListener("pointerdown", onDocumentPointerDown$2, true);
+    document.addEventListener("keydown", onDocumentKeydown$2, true);
+    window.addEventListener("scroll", onScrollOrResize$2, true);
+    window.addEventListener("resize", onScrollOrResize$2);
+  }
+  function scheduleFilmMiniProfiles(settings2) {
+    setSettingsRef$2(settings2 || currentSettings$2());
+    bindFilmMiniProfiles();
+    decoratePostersSoon();
+  }
+  const RECENT_LIMIT = 4;
+  const TOP_RATED_LIMIT = 4;
+  const inFlight$1 = /* @__PURE__ */ new Map();
+  function personMiniCacheKey(personPath) {
+    const parsed = parsePersonPath(personPath);
+    const key = parsed ? `${parsed.role.toLowerCase()}:${parsed.slug.toLowerCase()}` : String(personPath || "").trim().toLowerCase();
+    return `person:mini:v1:${key}`;
+  }
+  function peekCachedPersonMiniProfile(personPath, cacheHours) {
+    const parsed = parsePersonPath(personPath);
+    if (!parsed) return null;
+    const cached = readCache(
+      personMiniCacheKey(parsed.path),
+      Math.max(0, Number(cacheHours) || 0) * 60 * 60 * 1e3
+    );
+    if (!cached || typeof cached !== "object") return null;
+    if (!cached.path || !Array.isArray(cached.recent)) return null;
+    return cached;
+  }
+  function dedupeFilms(films) {
+    const out = [];
+    const seen = /* @__PURE__ */ new Set();
+    for (const film of Array.isArray(films) ? films : []) {
+      const slug = String((film == null ? void 0 : film.slug) || "").trim().toLowerCase();
+      if (!slug || seen.has(slug)) continue;
+      const year = Number(film.year);
+      seen.add(slug);
+      out.push({
+        ...film,
+        slug,
+        year: Number.isFinite(year) && year > 0 ? Math.floor(year) : null
+      });
+    }
+    return out;
+  }
+  function byYearDesc(a, b) {
+    const ay = a.film.year == null ? -Infinity : a.film.year;
+    const by = b.film.year == null ? -Infinity : b.film.year;
+    if (ay !== by) return by - ay;
+    return a.index - b.index;
+  }
+  function deriveRecentFilms(films, currentYear = (/* @__PURE__ */ new Date()).getFullYear(), limit = RECENT_LIMIT) {
+    const unique = dedupeFilms(films);
+    const indexed = unique.map((film, index) => ({ film, index }));
+    const released = indexed.filter(
+      ({ film }) => film.year != null && film.year <= currentYear
+    );
+    const withYear = indexed.filter(({ film }) => film.year != null);
+    const pool = released.length ? released : withYear.length ? withYear : indexed;
+    return pool.slice().sort(byYearDesc).slice(0, limit).map(({ film }) => film);
+  }
+  function parseRatingPageFilms(html) {
+    const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
+    return parsePersonFilms(doc, TOP_RATED_LIMIT);
+  }
+  async function fetchPersonMiniProfile(personPath, cacheHours, { persistCache = true } = {}) {
+    const parsed = parsePersonPath(personPath);
+    if (!parsed) return null;
+    const path = parsed.path;
+    if (persistCache) {
+      const cached = peekCachedPersonMiniProfile(path, cacheHours);
+      if (cached) return cached;
+    }
+    if (inFlight$1.has(path)) return inFlight$1.get(path);
+    const task = (async () => {
+      const base = await loadPersonBaseSummary(path);
+      if (!base) return null;
+      const recent = deriveRecentFilms(base.films);
+      let topRated = null;
+      try {
+        const html = await loadPersonPageHtml(`${path}by/rating/`);
+        topRated = parseRatingPageFilms(html);
+      } catch (error) {
+        console.warn("[Letterboxd Plus] Failed to load person rating order.", {
+          person: path,
+          error
+        });
+        topRated = null;
+      }
+      const profile = {
+        path: base.path,
+        role: base.role,
+        slug: base.slug,
+        name: base.name,
+        portraitUrl: base.portraitUrl,
+        bio: base.bio,
+        watched: base.watched,
+        totalFilms: base.totalFilms,
+        recent,
+        topRated
+      };
+      if (persistCache && topRated !== null) {
+        writeCache(personMiniCacheKey(path), profile);
+      }
+      return profile;
+    })().catch((error) => {
+      console.warn("[Letterboxd Plus] Failed to load person mini-profile.", {
+        person: path,
+        error
+      });
+      return null;
+    }).finally(() => {
+      inFlight$1.delete(path);
+    });
+    inFlight$1.set(path, task);
+    return task;
+  }
+  const POPOVER_ID = "lbp-person-mini-profile";
+  const HOVER_ATTR = "data-lbp-pmp-hover";
+  const PMP_SKIP = `#${POPOVER_ID}, .lbp-pmp, .lbp-settings-dock`;
+  const TRIGGER_SELECTOR = "a.lbp-cast-card[href], a.lbp-crew-card[href]";
+  const DEFAULT_SETTINGS_FALLBACK = {
+    showPersonMiniProfile: true,
+    fmpOpenMode: "hover",
+    pmpShowBio: true,
+    pmpShowProgress: true,
+    pmpShowRecent: true,
+    pmpShowBest: true,
+    cacheHours: 24,
+    cachePersonMiniProfile: true
+  };
+  const state$1 = {
+    settingsRef: null,
+    bound: false,
+    openTimer: 0,
+    closeTimer: 0,
+    leaveTimer: 0,
+    leaveHandler: null,
+    activeTrigger: null,
+    activePath: "",
+    popoverEl: null,
+    fetchSeq: 0,
+    personFetches: /* @__PURE__ */ new Map()
+  };
   function currentSettings() {
     return state$1.settingsRef || DEFAULT_SETTINGS_FALLBACK;
   }
   function setSettingsRef(settings2) {
     state$1.settingsRef = settings2 || currentSettings();
   }
+  function ensurePersonFetch(personPath) {
+    const parsed = parsePersonPath(personPath);
+    if (!parsed) return Promise.resolve(null);
+    const key = parsed.path;
+    const settings2 = currentSettings();
+    const persistCache = settings2.cachePersonMiniProfile !== false;
+    if (persistCache) {
+      const cached = peekCachedPersonMiniProfile(key, settings2.cacheHours);
+      if (cached) return Promise.resolve(cached);
+    }
+    let pending = state$1.personFetches.get(key);
+    if (pending) return pending;
+    pending = fetchPersonMiniProfile(key, settings2.cacheHours, {
+      persistCache
+    }).finally(() => {
+      state$1.personFetches.delete(key);
+    });
+    state$1.personFetches.set(key, pending);
+    return pending;
+  }
   let onPopoverLeave = null;
+  let onPopoverEnter = null;
   function setPopoverLeaveHandler(handler) {
     onPopoverLeave = handler;
   }
-  function cancelCloseTimer() {
-    window.clearTimeout(state$1.closeTimer);
-    window.clearTimeout(state$1.openTimer);
-  }
-  function requestCloseIfIdle() {
-    var _a;
-    const el = state$1.popoverEl;
-    if (!(el == null ? void 0 : el.classList.contains("is-open"))) return;
-    if ((_a = el.matches) == null ? void 0 : _a.call(el, ":hover")) {
-      cancelCloseTimer();
-      return;
-    }
-    onPopoverLeave == null ? void 0 : onPopoverLeave();
+  function setPopoverEnterHandler(handler) {
+    onPopoverEnter = handler;
   }
   function ensurePopover() {
     if (state$1.popoverEl && document.body.contains(state$1.popoverEl)) {
@@ -12324,22 +13295,17 @@
     }
     state$1.popoverEl = document.createElement("div");
     state$1.popoverEl.id = POPOVER_ID;
-    state$1.popoverEl.className = "lbp-ump";
+    state$1.popoverEl.className = "lbp-pmp";
     state$1.popoverEl.setAttribute("role", "dialog");
     state$1.popoverEl.setAttribute("aria-hidden", "true");
     state$1.popoverEl.addEventListener("pointerenter", () => {
       window.clearTimeout(state$1.closeTimer);
+      onPopoverEnter == null ? void 0 : onPopoverEnter();
     });
     state$1.popoverEl.addEventListener("pointerleave", (event) => {
-      var _a;
+      var _a, _b;
       const related = event.relatedTarget;
-      const fmp = document.getElementById("lbp-film-mini-profile");
-      if (related && ((_a = fmp == null ? void 0 : fmp.contains) == null ? void 0 : _a.call(fmp, related))) {
-        window.clearTimeout(state$1.closeTimer);
-        return;
-      }
-      if (isOpenFromUserCard()) {
-        window.clearTimeout(state$1.closeTimer);
+      if (related && (state$1.popoverEl.contains(related) || ((_b = (_a = state$1.activeTrigger) == null ? void 0 : _a.contains) == null ? void 0 : _b.call(_a, related)))) {
         return;
       }
       onPopoverLeave == null ? void 0 : onPopoverLeave();
@@ -12363,9 +13329,9 @@
     );
     state$1.popoverEl.setAttribute("aria-hidden", "true");
     state$1.popoverEl.innerHTML = "";
-    (_b = (_a = state$1.activeTarget) == null ? void 0 : _a.removeAttribute) == null ? void 0 : _b.call(_a, HOVER_ATTR);
-    state$1.activeTarget = null;
-    state$1.activeUsername = "";
+    (_b = (_a = state$1.activeTrigger) == null ? void 0 : _a.removeAttribute) == null ? void 0 : _b.call(_a, HOVER_ATTR);
+    state$1.activeTrigger = null;
+    state$1.activePath = "";
   }
   function hidePopover({ immediate = false } = {}) {
     if (!state$1.popoverEl) return;
@@ -12436,298 +13402,437 @@
     el.style.left = `${Math.round(left)}px`;
     el.style.top = `${Math.round(top)}px`;
   }
-  function decoratePosters(root = document) {
-    if (currentSettings$1().showFilmMiniProfile === false) {
-      clearAllPosterMarks();
-      stopFilmPreload();
-      return;
+  const POSTER_LIMIT = 4;
+  function skelBone$1(extraClass = "") {
+    return `<span class="lbp-pmp__bone ${extraClass}" aria-hidden="true"></span>`;
+  }
+  function personPathOf(ctx) {
+    var _a;
+    return ((_a = ctx.profile) == null ? void 0 : _a.path) || ctx.path || "/";
+  }
+  function personNameOf(ctx) {
+    var _a;
+    return ((_a = ctx.profile) == null ? void 0 : _a.name) || ctx.nameHint || "";
+  }
+  function filmDisplayName(film) {
+    const title = String((film == null ? void 0 : film.title) || (film == null ? void 0 : film.slug) || "").trim();
+    const year = Number(film == null ? void 0 : film.year);
+    return Number.isFinite(year) && year > 0 ? `${title} (${Math.floor(year)})` : title;
+  }
+  function safeFilmHref(film) {
+    const slug = String((film == null ? void 0 : film.slug) || "").trim().toLowerCase();
+    const fallback = `/film/${encodeURIComponent(slug)}/`;
+    const raw = String((film == null ? void 0 : film.link) || "");
+    return /^\/film\/[^/\s?#]+\/$/.test(raw) ? raw : fallback;
+  }
+  function renderPortrait(ctx) {
+    const profile = ctx.profile;
+    const loading = Boolean(ctx.loadingProfile && !profile);
+    if (profile == null ? void 0 : profile.portraitUrl) {
+      return `<span class="lbp-pmp__portrait"><img src="${escapeAttr(profile.portraitUrl)}" alt="" loading="lazy" decoding="async"></span>`;
     }
-    const scope = root.querySelectorAll ? root : document;
-    scope.querySelectorAll(POSTER_SELECTOR$1).forEach((poster) => {
-      markPoster(poster);
+    if (loading) {
+      return `<span class="lbp-pmp__portrait">${skelBone$1("lbp-pmp__bone--portrait")}</span>`;
+    }
+    return `<span class="lbp-pmp__portrait"><span class="lbp-pmp__portrait-ph" aria-hidden="true"></span></span>`;
+  }
+  function renderHero$1(ctx) {
+    const profile = ctx.profile;
+    const loading = Boolean(ctx.loadingProfile && !profile);
+    const path = personPathOf(ctx);
+    const name = personNameOf(ctx);
+    const nameHtml = loading ? `<div class="lbp-pmp__name lbp-pmp__name--skel" aria-hidden="true">
+        ${skelBone$1("lbp-pmp__bone--title")}
+        ${skelBone$1("lbp-pmp__bone--title-2")}
+      </div>` : `<a class="lbp-pmp__name" href="${escapeAttr(path)}">${escapeHtml(name || ctx.nameHint || path)}</a>`;
+    return `
+    <div class="lbp-pmp__hero">
+      <a class="lbp-pmp__portrait-link" href="${escapeAttr(path)}" tabindex="-1">
+        ${renderPortrait(ctx)}
+      </a>
+      <div class="lbp-pmp__hero-meta">${nameHtml}</div>
+    </div>
+  `;
+  }
+  function renderBio$1(ctx) {
+    if (currentSettings().pmpShowBio === false) return "";
+    const profile = ctx.profile;
+    const loading = Boolean(ctx.loadingProfile && !profile);
+    if (loading) {
+      return `
+      <div class="lbp-pmp__section" aria-hidden="true">
+        ${skelBone$1("lbp-pmp__bone--bio")}
+        ${skelBone$1("lbp-pmp__bone--bio-2")}
+      </div>
+    `;
+    }
+    const bio = String((profile == null ? void 0 : profile.bio) || "").trim();
+    if (!bio) return "";
+    return `<p class="lbp-pmp__bio">${escapeHtml(bio)}</p>`;
+  }
+  function renderProgress(ctx) {
+    if (currentSettings().pmpShowProgress === false) return "";
+    const profile = ctx.profile;
+    const loading = Boolean(ctx.loadingProfile && !profile);
+    if (loading) {
+      return `
+      <section class="lbp-pmp__section lbp-pmp__progress" aria-hidden="true">
+        <div class="lbp-pmp__progress-head">
+          ${skelBone$1("lbp-pmp__bone--progress-label")}
+        </div>
+        <div class="lbp-pmp__progress-bar">
+          ${skelBone$1("lbp-pmp__bone--progress-fill")}
+        </div>
+      </section>
+    `;
+    }
+    const watched = profile == null ? void 0 : profile.watched;
+    const count = Number(watched == null ? void 0 : watched.count);
+    const total = Number(watched == null ? void 0 : watched.total);
+    if (!Number.isFinite(count) || !Number.isFinite(total) || total <= 0 || count < 0) {
+      return "";
+    }
+    const safeCount = Math.min(Math.floor(count), Math.floor(total));
+    const safeTotal = Math.floor(total);
+    const pct = Math.max(
+      0,
+      Math.min(100, Math.round(safeCount / safeTotal * 100))
+    );
+    const label = t("miniPersonWatched", {
+      count: formatNumber(safeCount),
+      total: formatNumber(safeTotal)
     });
-    scheduleFilmPreload();
+    return `
+    <section class="lbp-pmp__section lbp-pmp__progress" aria-label="${escapeAttr(label)}">
+      <div class="lbp-pmp__progress-head">
+        <span class="lbp-pmp__progress-label">${escapeHtml(label)}</span>
+        <span class="lbp-pmp__progress-percent">${pct}%</span>
+      </div>
+      <div
+        class="lbp-pmp__progress-bar"
+        role="progressbar"
+        aria-valuemin="0"
+        aria-valuemax="${safeTotal}"
+        aria-valuenow="${safeCount}"
+        aria-label="${escapeAttr(label)}"
+      >
+        <span class="lbp-pmp__progress-fill" style="width: ${pct}%"></span>
+      </div>
+    </section>
+  `;
   }
-  const decoratePostersSoon = debounce(() => decoratePosters(), 120);
-  function mergeBool(fetched, hint) {
-    if (fetched === true || hint === true) return true;
-    if (fetched != null) return fetched;
-    if (hint != null) return hint;
-    return null;
+  function renderPosterThumb$1(film) {
+    const slug = String((film == null ? void 0 : film.slug) || "").trim().toLowerCase();
+    if (!slug) return "";
+    const displayName = filmDisplayName(film);
+    const href = safeFilmHref(film);
+    const img = film.posterUrl ? `<img src="${escapeAttr(film.posterUrl)}" alt="" loading="lazy" decoding="async">` : `<span class="lbp-pmp__poster-ph" aria-hidden="true"></span>`;
+    return `
+    <a
+      class="lbp-pmp__poster"
+      href="${escapeAttr(href)}"
+      title="${escapeAttr(displayName)}"
+      aria-label="${escapeAttr(displayName)}"
+      data-item-slug="${escapeAttr(slug)}"
+      data-item-full-display-name="${escapeAttr(displayName)}"
+    >
+      <span class="lbp-pmp__poster-frame">${img}</span>
+    </a>
+  `;
   }
-  function mergeUser(hint, fetched) {
-    var _a, _b;
-    if (!fetched && !hint) return null;
+  function renderPosterSkeleton$1() {
+    return `
+    <span class="lbp-pmp__poster is-skeleton" aria-hidden="true">
+      <span class="lbp-pmp__poster-frame">${skelBone$1("lbp-pmp__bone--poster")}</span>
+    </span>
+  `;
+  }
+  function renderPosterSection$1({ title, films, loading, href }) {
+    if (loading) {
+      const bones = Array.from({ length: POSTER_LIMIT }, renderPosterSkeleton$1).join("");
+      return `
+      <section class="lbp-pmp__section" aria-hidden="true">
+        ${skelBone$1("lbp-pmp__bone--section-title")}
+        <div class="lbp-pmp__poster-row">${bones}</div>
+      </section>
+    `;
+    }
+    const list = (Array.isArray(films) ? films : []).slice(0, POSTER_LIMIT);
+    if (!list.length) return "";
+    const heading = href ? `<a class="lbp-pmp__section-title" href="${escapeAttr(href)}">${escapeHtml(title)}</a>` : `<h3 class="lbp-pmp__section-title">${escapeHtml(title)}</h3>`;
+    return `
+    <section class="lbp-pmp__section" aria-label="${escapeAttr(title)}">
+      ${heading}
+      <div class="lbp-pmp__poster-row">
+        ${list.map(renderPosterThumb$1).join("")}
+      </div>
+    </section>
+  `;
+  }
+  function renderRecent$1(ctx) {
+    if (currentSettings().pmpShowRecent === false) return "";
+    const profile = ctx.profile;
+    const loading = Boolean(ctx.loadingProfile && !profile);
+    const films = (profile == null ? void 0 : profile.recent) || [];
+    return renderPosterSection$1({
+      title: t("miniPersonRecent"),
+      films,
+      loading,
+      href: personPathOf(ctx)
+    });
+  }
+  function renderBest(ctx) {
+    if (currentSettings().pmpShowBest === false) return "";
+    const profile = ctx.profile;
+    const loading = Boolean(ctx.loadingProfile && !profile);
+    const films = Array.isArray(profile == null ? void 0 : profile.topRated) ? profile.topRated : [];
+    return renderPosterSection$1({
+      title: t("miniPersonBest"),
+      films,
+      loading,
+      href: personPathOf(ctx)
+    });
+  }
+  function renderFooter$1(ctx) {
+    const path = personPathOf(ctx);
+    return `
+    <footer class="lbp-pmp__footer">
+      <a class="button -action lbp-pmp__cta" href="${escapeAttr(path)}">${escapeHtml(t("miniPersonOpen"))}</a>
+    </footer>
+  `;
+  }
+  function renderCard$1(ctx) {
+    const loading = Boolean(ctx.loadingProfile && !ctx.profile);
+    const parts = [
+      renderHero$1(ctx),
+      renderBio$1(ctx),
+      renderProgress(ctx),
+      renderRecent$1(ctx),
+      renderBest(ctx)
+    ].filter(Boolean);
+    return `
+    <div class="lbp-pmp__card${loading ? " is-skeleton-loading" : ""}">
+      <div class="lbp-pmp__body">${parts.join("")}</div>
+      ${renderFooter$1(ctx)}
+    </div>
+  `;
+  }
+  function renderError$1(ctx) {
+    const path = personPathOf(ctx);
+    const name = String(ctx.nameHint || "").trim() || path;
+    return `
+    <div class="lbp-pmp__card">
+      <div class="lbp-pmp__body">
+        <div class="lbp-pmp__hero">
+          <a class="lbp-pmp__portrait-link" href="${escapeAttr(path)}" tabindex="-1">
+            <span class="lbp-pmp__portrait"><span class="lbp-pmp__portrait-ph" aria-hidden="true"></span></span>
+          </a>
+          <div class="lbp-pmp__hero-meta">
+            <a class="lbp-pmp__name" href="${escapeAttr(path)}">${escapeHtml(name)}</a>
+          </div>
+        </div>
+        <div class="lbp-pmp__status">${escapeHtml(t("miniPersonError"))}</div>
+      </div>
+      ${renderFooter$1(ctx)}
+    </div>
+  `;
+  }
+  function resolveTrigger(target) {
+    var _a, _b, _c, _d;
+    if (!target || target.nodeType !== 1) return null;
+    const el = (
+      /** @type {Element} */
+      target
+    );
+    if ((_a = el.closest) == null ? void 0 : _a.call(el, PMP_SKIP)) return null;
+    const trigger = (_b = el.closest) == null ? void 0 : _b.call(el, TRIGGER_SELECTOR);
+    if (!trigger || ((_c = trigger.closest) == null ? void 0 : _c.call(trigger, PMP_SKIP))) return null;
+    const parsed = parsePersonPath(trigger.getAttribute("href") || "");
+    if (!parsed) return null;
+    const nameHint = String(
+      trigger.dataset.lbpCastName || trigger.dataset.lbpCrewName || ((_d = trigger.querySelector("strong")) == null ? void 0 : _d.textContent) || parsed.slug
+    ).replace(/\s+/g, " ").trim();
     return {
-      watched: mergeBool(fetched == null ? void 0 : fetched.watched, hint == null ? void 0 : hint.watched),
-      liked: mergeBool(fetched == null ? void 0 : fetched.liked, hint == null ? void 0 : hint.liked),
-      inWatchlist: mergeBool(fetched == null ? void 0 : fetched.inWatchlist, hint == null ? void 0 : hint.inWatchlist),
-      rating: (_b = (_a = fetched == null ? void 0 : fetched.rating) != null ? _a : hint == null ? void 0 : hint.rating) != null ? _b : null,
-      activityUrl: (fetched == null ? void 0 : fetched.activityUrl) || "",
-      username: (fetched == null ? void 0 : fetched.username) || "",
-      logUrl: (fetched == null ? void 0 : fetched.logUrl) || ""
+      trigger,
+      ...parsed,
+      nameHint: nameHint || parsed.slug
     };
   }
-  function hasUsefulUserHint(hint) {
-    return Boolean(
-      hint && (hint.watched != null || hint.liked != null || hint.inWatchlist != null || hint.rating != null)
-    );
+  function peekCachedProfile(personPath, settings2) {
+    if (settings2.cachePersonMiniProfile === false) return null;
+    return peekCachedPersonMiniProfile(personPath, settings2.cacheHours);
   }
-  async function paintCard$1(poster, ctx, { soft = false } = {}) {
-    const el = ensurePopover$1();
-    el.classList.toggle("is-loading", Boolean(ctx.loadingProfile && !ctx.profile));
+  async function paintCard$1(anchor, ctx, { soft = false } = {}) {
+    const el = ensurePopover();
+    el.classList.toggle(
+      "is-loading",
+      Boolean(ctx.loadingProfile && !ctx.profile)
+    );
     if (soft) el.classList.remove("is-ready");
     el.innerHTML = renderCard$1(ctx);
-    syncFilmMiniProfileTranslate(el, currentSettings$1());
-    openPopover$1(el);
+    openPopover(el);
     if (soft) {
       void el.offsetWidth;
       requestAnimationFrame(() => {
         el.classList.add("is-ready");
-        positionPopover$1(poster);
+        positionPopover(anchor);
       });
     } else {
-      positionPopover$1(poster);
-      requestAnimationFrame(() => positionPopover$1(poster));
+      positionPopover(anchor);
+      requestAnimationFrame(() => positionPopover(anchor));
     }
   }
-  async function showForPoster(poster, { slug, title, year, posterHint, userHint }) {
-    var _a;
-    const nestedInUserCard = Boolean((_a = poster.closest) == null ? void 0 : _a.call(poster, UMP_POPOVER_SELECTOR));
-    if (nestedInUserCard) {
-      cancelCloseTimer();
-    } else {
-      hidePopover({ immediate: true });
-    }
-    const el = ensurePopover$1();
-    el.classList.toggle("lbp-fmp--nested", nestedInUserCard);
-    state$2.activePoster = poster;
-    state$2.activeSlug = slug;
-    const seq = ++state$2.fetchSeq;
-    const settings2 = currentSettings$1();
-    const wantsUser = settings2.fmpShowUserStatus !== false;
-    let profile = peekCachedFilmMiniProfile(slug, settings2.cacheHours);
-    let user = wantsUser ? mergeUser(userHint, peekCachedUserState(slug)) : null;
-    let enrichState = { rt: null, mc: null };
-    let scoresDone = false;
-    let userDone = !wantsUser || Boolean(peekCachedUserState(slug)) || hasUsefulUserHint(userHint);
+  function paintError(anchor, hit) {
+    const el = ensurePopover();
+    el.classList.remove("is-loading", "is-ready");
+    el.innerHTML = renderError$1({ path: hit.path, nameHint: hit.nameHint });
+    openPopover(el);
+    void el.offsetWidth;
+    requestAnimationFrame(() => {
+      el.classList.add("is-ready");
+      positionPopover(anchor);
+    });
+  }
+  async function showForTrigger(trigger, hit) {
+    if (currentSettings().showPersonMiniProfile === false) return;
+    hidePopover$2({ immediate: true });
+    hidePopover$1({ immediate: true });
+    ensurePopover();
+    state$1.activeTrigger = trigger;
+    state$1.activePath = hit.path;
+    const seq = ++state$1.fetchSeq;
+    const settings2 = currentSettings();
+    let profile = peekCachedProfile(hit.path, settings2);
     const ctx = (extra = {}) => ({
-      slug,
-      titleHint: title,
-      yearHint: year,
-      posterHint,
+      trigger,
+      path: hit.path,
+      nameHint: hit.nameHint,
       profile,
-      user,
       loadingProfile: !profile,
-      loadingUser: wantsUser && !userDone,
-      loadingScores: !scoresDone,
-      ...enrichState,
       ...extra
     });
-    await paintCard$1(poster, ctx());
-    const profilePromise = ensureProfileFetch$1(slug);
-    const userPromise = wantsUser ? profilePromise.then(() => ensureUserStateFetch(slug)) : Promise.resolve(null);
-    const enrichPromise = profilePromise.then(
-      (loaded) => ensureScoreEnrich({
-        slug,
-        title: (loaded == null ? void 0 : loaded.title) || title,
-        year: (loaded == null ? void 0 : loaded.year) ? Number(loaded.year) : year,
-        tmdbId: (loaded == null ? void 0 : loaded.tmdbId) || null
-      })
-    );
-    const maybeRepaint = async () => {
-      if (seq !== state$2.fetchSeq || state$2.activeSlug !== slug) return;
-      await paintCard$1(poster, ctx({ loadingProfile: !profile }), { soft: true });
-    };
-    enrichPromise.then(async (result) => {
-      if (seq !== state$2.fetchSeq || state$2.activeSlug !== slug) return;
-      enrichState = result;
-      scoresDone = true;
-      await maybeRepaint();
-    });
-    userPromise.then(async (fetchedUser) => {
-      if (seq !== state$2.fetchSeq || state$2.activeSlug !== slug) return;
-      userDone = true;
-      user = mergeUser(userHint, fetchedUser);
-      await maybeRepaint();
-    });
-    profile = await profilePromise;
-    if (seq !== state$2.fetchSeq || state$2.activeSlug !== slug) return;
-    el.classList.remove("is-loading");
+    await paintCard$1(trigger, ctx());
+    if (seq !== state$1.fetchSeq || state$1.activePath !== hit.path) return;
     if (!profile) {
-      el.classList.remove("is-ready");
-      el.innerHTML = renderError$1(slug, title);
-      void el.offsetWidth;
-      requestAnimationFrame(() => {
-        el.classList.add("is-ready");
-        positionPopover$1(poster);
-      });
-      const result = await enrichPromise;
-      if (seq !== state$2.fetchSeq || state$2.activeSlug !== slug) return;
-      enrichState = result;
-      scoresDone = true;
-      if ((result == null ? void 0 : result.rt) || (result == null ? void 0 : result.mc)) {
-        await paintCard$1(
-          poster,
-          {
-            slug,
-            titleHint: title,
-            yearHint: year,
-            posterHint,
-            profile: null,
-            user,
-            loadingProfile: false,
-            loadingUser: false,
-            loadingScores: false,
-            ...enrichState
-          },
-          { soft: true }
-        );
+      profile = await ensurePersonFetch(hit.path);
+      if (seq !== state$1.fetchSeq || state$1.activePath !== hit.path) return;
+      if (!profile) {
+        paintError(trigger, hit);
+        return;
       }
-      return;
+      await paintCard$1(trigger, ctx({ loadingProfile: false }), { soft: true });
     }
-    if (wantsUser && !peekCachedUserState(slug)) ;
-    else if (wantsUser) {
-      user = mergeUser(userHint, peekCachedUserState(slug));
-      userDone = true;
-    }
-    await maybeRepaint();
   }
   function isContextMenuMode$1() {
-    return currentSettings$1().fmpOpenMode === "contextmenu";
+    return currentSettings().fmpOpenMode === "contextmenu";
   }
-  function scheduleOpen$1(poster, hit) {
+  function scheduleOpen$1(trigger, hit) {
     var _a;
-    window.clearTimeout(state$2.closeTimer);
-    window.clearTimeout(state$2.openTimer);
-    if ((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
-      state$2.popoverEl.classList.remove("is-leaving");
+    window.clearTimeout(state$1.closeTimer);
+    window.clearTimeout(state$1.openTimer);
+    if ((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
+      state$1.popoverEl.classList.remove("is-leaving");
     }
-    state$2.openTimer = window.setTimeout(() => {
-      showForPoster(poster, hit);
+    state$1.openTimer = window.setTimeout(() => {
+      void showForTrigger(trigger, hit);
     }, FILM_HOVER_OPEN_MS);
   }
   function scheduleClose$1() {
     if (isContextMenuMode$1()) return;
-    window.clearTimeout(state$2.openTimer);
-    window.clearTimeout(state$2.closeTimer);
-    const wasNested = isOpenFromUserCard();
-    state$2.closeTimer = window.setTimeout(() => {
-      hidePopover$1();
-      if (wasNested) requestCloseIfIdle();
+    window.clearTimeout(state$1.openTimer);
+    window.clearTimeout(state$1.closeTimer);
+    state$1.closeTimer = window.setTimeout(() => {
+      hidePopover();
     }, FILM_HOVER_CLOSE_MS);
   }
-  setPopoverLeaveHandler$1(scheduleClose$1);
+  setPopoverLeaveHandler(scheduleClose$1);
   setPopoverEnterHandler(() => {
-    cancelCloseTimer();
+    window.clearTimeout(state$1.closeTimer);
   });
-  function resolvePoster(target) {
-    var _a, _b, _c;
-    if (!target || target.nodeType !== 1) return null;
-    const umpPoster = umpPosterRoot(target);
-    if (umpPoster) {
-      if (!isEligiblePoster(umpPoster)) return null;
-      return markPoster(umpPoster);
-    }
-    if ((_a = target.closest) == null ? void 0 : _a.call(target, FMP_SKIP)) return null;
-    if ((_b = target.closest) == null ? void 0 : _b.call(target, UMP_POPOVER_SELECTOR)) return null;
-    const poster = (_c = target.closest) == null ? void 0 : _c.call(target, POSTER_SELECTOR$1);
-    if (!poster || !isEligiblePoster(poster)) return null;
-    return markPoster(poster);
-  }
-  function warmPoster(hit) {
-    if (!peekCachedFilmMiniProfile(hit.slug, currentSettings$1().cacheHours)) {
-      ensureProfileFetch$1(hit.slug);
-    }
-  }
   function onPointerOver$1(event) {
     var _a, _b, _c;
-    if (currentSettings$1().showFilmMiniProfile === false) return;
-    const hit = resolvePoster(event.target);
+    if (currentSettings().showPersonMiniProfile === false) return;
+    if ((_b = (_a = event.target) == null ? void 0 : _a.closest) == null ? void 0 : _b.call(_a, PMP_SKIP)) return;
+    const hit = resolveTrigger(event.target);
     if (!hit) return;
-    if ((_b = (_a = hit.poster).closest) == null ? void 0 : _b.call(_a, UMP_POPOVER_SELECTOR)) {
-      cancelCloseTimer();
-    }
-    warmPoster(hit);
     if (isContextMenuMode$1()) return;
-    if (hit.poster === state$2.activePoster && ((_c = state$2.popoverEl) == null ? void 0 : _c.classList.contains("is-open"))) {
-      window.clearTimeout(state$2.closeTimer);
+    if (hit.trigger === state$1.activeTrigger && ((_c = state$1.popoverEl) == null ? void 0 : _c.classList.contains("is-open"))) {
+      window.clearTimeout(state$1.closeTimer);
       return;
     }
-    hit.poster.setAttribute(HOVER_ATTR$1, "1");
-    scheduleOpen$1(hit.poster, hit);
+    hit.trigger.setAttribute(HOVER_ATTR, "1");
+    scheduleOpen$1(hit.trigger, hit);
   }
   function onPointerOut$1(event) {
     var _a;
     if (isContextMenuMode$1()) return;
-    const hit = resolvePoster(event.target);
+    const hit = resolveTrigger(event.target);
     if (!hit) return;
     const related = event.relatedTarget;
-    if (related && (hit.poster.contains(related) || ((_a = state$2.popoverEl) == null ? void 0 : _a.contains(related)))) {
+    if (related && (hit.trigger.contains(related) || hit.trigger === related || ((_a = state$1.popoverEl) == null ? void 0 : _a.contains(related)))) {
       return;
     }
-    hit.poster.removeAttribute(HOVER_ATTR$1);
+    hit.trigger.removeAttribute(HOVER_ATTR);
     scheduleClose$1();
   }
   function onContextMenu$1(event) {
     var _a, _b;
-    if (currentSettings$1().showFilmMiniProfile === false) return;
+    if (currentSettings().showPersonMiniProfile === false) return;
     if (!isContextMenuMode$1()) return;
-    const hit = resolvePoster(event.target);
+    const hit = resolveTrigger(event.target);
     if (!hit) return;
     event.preventDefault();
     event.stopPropagation();
-    warmPoster(hit);
-    window.clearTimeout(state$2.openTimer);
-    window.clearTimeout(state$2.closeTimer);
-    if ((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
-      state$2.popoverEl.classList.remove("is-leaving");
+    window.clearTimeout(state$1.openTimer);
+    window.clearTimeout(state$1.closeTimer);
+    if ((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
+      state$1.popoverEl.classList.remove("is-leaving");
     }
-    if (state$2.activePoster && state$2.activePoster !== hit.poster) {
-      state$2.activePoster.removeAttribute(HOVER_ATTR$1);
+    if (state$1.activeTrigger && state$1.activeTrigger !== hit.trigger) {
+      state$1.activeTrigger.removeAttribute(HOVER_ATTR);
     }
-    hit.poster.setAttribute(HOVER_ATTR$1, "1");
-    if (hit.poster === state$2.activePoster && ((_b = state$2.popoverEl) == null ? void 0 : _b.classList.contains("is-open"))) {
+    hit.trigger.setAttribute(HOVER_ATTR, "1");
+    if (hit.trigger === state$1.activeTrigger && ((_b = state$1.popoverEl) == null ? void 0 : _b.classList.contains("is-open"))) {
       return;
     }
-    showForPoster(hit.poster, hit);
+    void showForTrigger(hit.trigger, hit);
   }
   function onDocumentPointerDown$1(event) {
     var _a;
     if (!isContextMenuMode$1()) return;
-    if (!((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
-    if (state$2.popoverEl.contains(event.target)) return;
-    if (event.button === 2 && resolvePoster(event.target)) return;
-    hidePopover$1();
+    if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
+    if (state$1.popoverEl.contains(event.target)) return;
+    if (event.button === 2 && resolveTrigger(event.target)) return;
+    hidePopover();
   }
   function onDocumentKeydown$1(event) {
     var _a;
     if (!isContextMenuMode$1()) return;
     if (event.key !== "Escape") return;
-    if (!((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
+    if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
     event.preventDefault();
-    hidePopover$1();
+    hidePopover();
   }
   function onScrollOrResize$1() {
     var _a;
-    if (!((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-open")) || !state$2.activePoster) {
+    if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open")) || !state$1.activeTrigger) {
       return;
     }
-    if (!document.contains(state$2.activePoster)) {
-      hidePopover$1({ immediate: true });
+    if (!document.contains(state$1.activeTrigger)) {
+      hidePopover({ immediate: true });
       return;
     }
-    positionPopover$1(state$2.activePoster);
+    positionPopover(state$1.activeTrigger);
   }
-  function bindFilmMiniProfiles() {
-    if (currentSettings$1().showFilmMiniProfile === false) {
-      hidePopover$1({ immediate: true });
-      clearAllPosterMarks();
-      stopFilmPreload();
+  function bindPersonMiniProfiles() {
+    if (currentSettings().showPersonMiniProfile === false) {
+      window.clearTimeout(state$1.openTimer);
+      window.clearTimeout(state$1.closeTimer);
+      hidePopover({ immediate: true });
       return;
     }
-    if (state$2.bound) return;
-    state$2.bound = true;
+    if (state$1.bound) return;
+    state$1.bound = true;
     document.addEventListener("pointerover", onPointerOver$1, true);
     document.addEventListener("pointerout", onPointerOut$1, true);
     document.addEventListener("contextmenu", onContextMenu$1, true);
@@ -12736,10 +13841,13 @@
     window.addEventListener("scroll", onScrollOrResize$1, true);
     window.addEventListener("resize", onScrollOrResize$1);
   }
-  function scheduleFilmMiniProfiles(settings2) {
-    setSettingsRef$1(settings2 || currentSettings$1());
-    bindFilmMiniProfiles();
-    decoratePostersSoon();
+  function schedulePersonMiniProfiles(settings2) {
+    var _a, _b, _c;
+    setSettingsRef(settings2 || currentSettings());
+    if (((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open")) && state$1.activeTrigger && !((_c = (_b = state$1.activeTrigger).matches) == null ? void 0 : _c.call(_b, TRIGGER_SELECTOR))) {
+      hidePopover({ immediate: true });
+    }
+    bindPersonMiniProfiles();
   }
   function getFilmContext() {
     var _a, _b, _c;
@@ -14172,42 +15280,42 @@
   function enqueueFetch(fn) {
     return new Promise((resolve) => {
       const run = async () => {
-        state$1.inFlightFetches += 1;
+        state$2.inFlightFetches += 1;
         try {
           resolve(await fn());
         } finally {
-          state$1.inFlightFetches -= 1;
-          const next = state$1.fetchQueue.shift();
+          state$2.inFlightFetches -= 1;
+          const next = state$2.fetchQueue.shift();
           if (next) next();
         }
       };
-      if (state$1.inFlightFetches < USER_FETCH_CONCURRENCY) run();
-      else state$1.fetchQueue.push(run);
+      if (state$2.inFlightFetches < USER_FETCH_CONCURRENCY) run();
+      else state$2.fetchQueue.push(run);
     });
   }
   function ensureProfileFetch(username) {
     const key = String(username || "").trim().toLowerCase();
     if (!key) return Promise.resolve(null);
-    const settings2 = currentSettings();
+    const settings2 = currentSettings$1();
     const persistCache = settings2.cacheUserMiniProfile !== false;
     if (persistCache) {
       const cached = peekCachedUserMiniProfile(key, settings2.cacheHours);
       if (cached) return Promise.resolve(cached);
     }
-    let pending = state$1.profileFetches.get(key);
+    let pending = state$2.profileFetches.get(key);
     if (pending) return pending;
     pending = enqueueFetch(
       () => fetchUserMiniProfile(key, settings2.cacheHours, { persistCache })
     ).finally(() => {
-      state$1.profileFetches.delete(key);
+      state$2.profileFetches.delete(key);
     });
-    state$1.profileFetches.set(key, pending);
+    state$2.profileFetches.set(key, pending);
     return pending;
   }
   function stopUserPreload() {
     var _a;
-    (_a = state$1.preloadObserver) == null ? void 0 : _a.disconnect();
-    state$1.preloadObserver = null;
+    (_a = state$2.preloadObserver) == null ? void 0 : _a.disconnect();
+    state$2.preloadObserver = null;
   }
   function resolveMarkedUsername(el) {
     return usernameFromProfileHref(el.getAttribute("href") || "") || usernameFromDataAttrs(el);
@@ -14215,21 +15323,21 @@
   function preloadUsername(username) {
     const key = String(username || "").trim().toLowerCase();
     if (!key) return;
-    const settings2 = currentSettings();
-    if (peekCachedUserMiniProfile(key, settings2.cacheHours) || state$1.preloadQueued.has(key)) {
+    const settings2 = currentSettings$1();
+    if (peekCachedUserMiniProfile(key, settings2.cacheHours) || state$2.preloadQueued.has(key)) {
       return;
     }
-    state$1.preloadQueued.add(key);
+    state$2.preloadQueued.add(key);
     ensureProfileFetch(key);
   }
   function ensurePreloadObserver() {
-    if (state$1.preloadObserver) return state$1.preloadObserver;
-    state$1.preloadObserver = new IntersectionObserver(
+    if (state$2.preloadObserver) return state$2.preloadObserver;
+    state$2.preloadObserver = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
           if (!entry.isIntersecting) continue;
           const el = entry.target;
-          state$1.preloadObserver.unobserve(el);
+          state$2.preloadObserver.unobserve(el);
           const username = resolveMarkedUsername(el);
           if (!username) continue;
           preloadUsername(username);
@@ -14237,10 +15345,10 @@
       },
       { rootMargin: USER_PRELOAD_ROOT_MARGIN, threshold: 0.01 }
     );
-    return state$1.preloadObserver;
+    return state$2.preloadObserver;
   }
   function scheduleUserPreload() {
-    const settings2 = currentSettings();
+    const settings2 = currentSettings$1();
     if (settings2.showUserMiniProfile === false || settings2.preloadUserMiniProfile !== true) {
       stopUserPreload();
       return;
@@ -14369,7 +15477,7 @@
   }
   function renderLevel(ctx) {
     var _a, _b;
-    const settings2 = currentSettings();
+    const settings2 = currentSettings$1();
     if (settings2.umpShowLevels === false) return "";
     const films = (_b = (_a = ctx.profile) == null ? void 0 : _a.stats) == null ? void 0 : _b.films;
     const level = resolveLevel(films);
@@ -14430,7 +15538,7 @@
   }
   function renderLocation(ctx) {
     var _a;
-    const settings2 = currentSettings();
+    const settings2 = currentSettings$1();
     if (settings2.umpShowLocation === false) return "";
     const location2 = (_a = ctx.profile) == null ? void 0 : _a.location;
     if (!location2 && ctx.loadingProfile) {
@@ -14441,7 +15549,7 @@
   }
   function renderBio(ctx) {
     var _a;
-    const settings2 = currentSettings();
+    const settings2 = currentSettings$1();
     if (settings2.umpShowBio === false) return "";
     const bio = (_a = ctx.profile) == null ? void 0 : _a.bio;
     if (!bio && ctx.loadingProfile) {
@@ -14466,7 +15574,7 @@
   }
   function renderStats(ctx) {
     var _a;
-    const settings2 = currentSettings();
+    const settings2 = currentSettings$1();
     if (settings2.umpShowStats === false) return "";
     const stats = (_a = ctx.profile) == null ? void 0 : _a.stats;
     if (!stats && ctx.loadingProfile) {
@@ -14586,7 +15694,7 @@
   `;
   }
   function renderFavorites(ctx) {
-    const settings2 = currentSettings();
+    const settings2 = currentSettings$1();
     if (settings2.umpShowFavorites === false) return "";
     const profile = ctx.profile;
     const loading = Boolean(ctx.loadingProfile && !profile);
@@ -14600,7 +15708,7 @@
     });
   }
   function renderRecent(ctx) {
-    const settings2 = currentSettings();
+    const settings2 = currentSettings$1();
     if (settings2.umpShowRecent === false) return "";
     const profile = ctx.profile;
     const loading = Boolean(ctx.loadingProfile && !profile);
@@ -14635,7 +15743,7 @@
   ];
   function cardTierClass(ctx) {
     var _a, _b;
-    const settings2 = currentSettings();
+    const settings2 = currentSettings$1();
     if (settings2.umpShowLevels === false) return "";
     const level = resolveLevel((_b = (_a = ctx.profile) == null ? void 0 : _a.stats) == null ? void 0 : _b.films);
     return level ? ` lbp-ump__card--tier-${level.tier}` : "";
@@ -14770,7 +15878,7 @@
   function clearTargetMark(anchor) {
     if (!(anchor == null ? void 0 : anchor.removeAttribute)) return;
     anchor.removeAttribute(MARK_ATTR);
-    anchor.removeAttribute(HOVER_ATTR);
+    anchor.removeAttribute(HOVER_ATTR$1);
     anchor.removeAttribute(PRELOAD_ATTR);
   }
   function markTarget(anchor, usernameHint = "") {
@@ -14797,8 +15905,8 @@
     return markTarget(hit.anchor, hit.username);
   }
   function clearAllTargetMarks() {
-    state$1.profileFetches.clear();
-    document.querySelectorAll(`[${MARK_ATTR}], [${HOVER_ATTR}], [${PRELOAD_ATTR}]`).forEach((el) => clearTargetMark(el));
+    state$2.profileFetches.clear();
+    document.querySelectorAll(`[${MARK_ATTR}], [${HOVER_ATTR$1}], [${PRELOAD_ATTR}]`).forEach((el) => clearTargetMark(el));
   }
   function decorateTargets(root = document) {
     const scope = root.querySelectorAll ? root : document;
@@ -14819,7 +15927,7 @@
     });
   }
   function decorateSoonRoot(root = document) {
-    if (currentSettings().showUserMiniProfile === false) {
+    if (currentSettings$1().showUserMiniProfile === false) {
       clearAllTargetMarks();
       stopUserPreload();
       return;
@@ -14829,29 +15937,29 @@
   }
   const decorateTargetsSoon = debounce(() => decorateSoonRoot(), 120);
   async function paintCard(anchor, ctx, { soft = false } = {}) {
-    const el = ensurePopover();
+    const el = ensurePopover$1();
     el.classList.toggle("is-loading", Boolean(ctx.loadingProfile && !ctx.profile));
     if (soft) el.classList.remove("is-ready");
     el.innerHTML = renderCard(ctx);
-    openPopover(el);
+    openPopover$1(el);
     if (soft) {
       void el.offsetWidth;
       requestAnimationFrame(() => {
         el.classList.add("is-ready");
-        positionPopover(anchor);
+        positionPopover$1(anchor);
       });
     } else {
-      positionPopover(anchor);
-      requestAnimationFrame(() => positionPopover(anchor));
+      positionPopover$1(anchor);
+      requestAnimationFrame(() => positionPopover$1(anchor));
     }
   }
   async function showForTarget(anchor, { username, displayNameHint, avatarHint }) {
-    hidePopover$1({ immediate: true });
-    const el = ensurePopover();
-    state$1.activeTarget = anchor;
-    state$1.activeUsername = username;
-    const seq = ++state$1.fetchSeq;
-    const settings2 = currentSettings();
+    hidePopover$2({ immediate: true });
+    const el = ensurePopover$1();
+    state$2.activeTarget = anchor;
+    state$2.activeUsername = username;
+    const seq = ++state$2.fetchSeq;
+    const settings2 = currentSettings$1();
     let profile = peekCachedUserMiniProfile(username, settings2.cacheHours);
     const ctx = (extra = {}) => ({
       username,
@@ -14864,11 +15972,11 @@
     await paintCard(anchor, ctx());
     const profilePromise = ensureProfileFetch(username);
     const maybeRepaint = async () => {
-      if (seq !== state$1.fetchSeq || state$1.activeUsername !== username) return;
+      if (seq !== state$2.fetchSeq || state$2.activeUsername !== username) return;
       await paintCard(anchor, ctx({ loadingProfile: !profile }), { soft: true });
     };
     profile = await profilePromise;
-    if (seq !== state$1.fetchSeq || state$1.activeUsername !== username) return;
+    if (seq !== state$2.fetchSeq || state$2.activeUsername !== username) return;
     el.classList.remove("is-loading");
     if (!profile) {
       el.classList.remove("is-ready");
@@ -14876,54 +15984,54 @@
       void el.offsetWidth;
       requestAnimationFrame(() => {
         el.classList.add("is-ready");
-        positionPopover(anchor);
+        positionPopover$1(anchor);
       });
       return;
     }
     await maybeRepaint();
   }
   function isContextMenuMode() {
-    return currentSettings().fmpOpenMode === "contextmenu";
+    return currentSettings$1().fmpOpenMode === "contextmenu";
   }
   function scheduleOpen(anchor, hit) {
     var _a;
-    window.clearTimeout(state$1.closeTimer);
-    window.clearTimeout(state$1.openTimer);
-    if ((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
-      state$1.popoverEl.classList.remove("is-leaving");
+    window.clearTimeout(state$2.closeTimer);
+    window.clearTimeout(state$2.openTimer);
+    if ((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
+      state$2.popoverEl.classList.remove("is-leaving");
     }
-    state$1.openTimer = window.setTimeout(() => {
+    state$2.openTimer = window.setTimeout(() => {
       showForTarget(anchor, hit);
     }, FILM_HOVER_OPEN_MS);
   }
   function scheduleClose() {
     if (isContextMenuMode()) return;
     if (isOpenFromUserCard()) return;
-    window.clearTimeout(state$1.openTimer);
-    window.clearTimeout(state$1.closeTimer);
-    state$1.closeTimer = window.setTimeout(() => {
-      hidePopover();
+    window.clearTimeout(state$2.openTimer);
+    window.clearTimeout(state$2.closeTimer);
+    state$2.closeTimer = window.setTimeout(() => {
+      hidePopover$1();
     }, FILM_HOVER_CLOSE_MS);
   }
-  setPopoverLeaveHandler(scheduleClose);
+  setPopoverLeaveHandler$1(scheduleClose);
   function warmTarget(hit) {
-    if (!peekCachedUserMiniProfile(hit.username, currentSettings().cacheHours)) {
+    if (!peekCachedUserMiniProfile(hit.username, currentSettings$1().cacheHours)) {
       ensureProfileFetch(hit.username);
     }
   }
   function onPointerOver(event) {
     var _a, _b, _c;
-    if (currentSettings().showUserMiniProfile === false) return;
+    if (currentSettings$1().showUserMiniProfile === false) return;
     if ((_b = (_a = event.target) == null ? void 0 : _a.closest) == null ? void 0 : _b.call(_a, UMP_SKIP)) return;
     const hit = resolveTarget(event.target);
     if (!hit) return;
     warmTarget(hit);
     if (isContextMenuMode()) return;
-    if (hit.target === state$1.activeTarget && ((_c = state$1.popoverEl) == null ? void 0 : _c.classList.contains("is-open"))) {
-      window.clearTimeout(state$1.closeTimer);
+    if (hit.target === state$2.activeTarget && ((_c = state$2.popoverEl) == null ? void 0 : _c.classList.contains("is-open"))) {
+      window.clearTimeout(state$2.closeTimer);
       return;
     }
-    hit.target.setAttribute(HOVER_ATTR, "1");
+    hit.target.setAttribute(HOVER_ATTR$1, "1");
     scheduleOpen(hit.target, hit);
   }
   function onPointerOut(event) {
@@ -14932,31 +16040,31 @@
     const hit = resolveTarget(event.target);
     if (!hit) return;
     const related = event.relatedTarget;
-    if (related && (hit.target.contains(related) || hit.target === related || ((_a = state$1.popoverEl) == null ? void 0 : _a.contains(related)))) {
+    if (related && (hit.target.contains(related) || hit.target === related || ((_a = state$2.popoverEl) == null ? void 0 : _a.contains(related)))) {
       return;
     }
-    hit.target.removeAttribute(HOVER_ATTR);
+    hit.target.removeAttribute(HOVER_ATTR$1);
     scheduleClose();
   }
   function onContextMenu(event) {
     var _a, _b;
-    if (currentSettings().showUserMiniProfile === false) return;
+    if (currentSettings$1().showUserMiniProfile === false) return;
     if (!isContextMenuMode()) return;
     const hit = resolveTarget(event.target);
     if (!hit) return;
     event.preventDefault();
     event.stopPropagation();
     warmTarget(hit);
-    window.clearTimeout(state$1.openTimer);
-    window.clearTimeout(state$1.closeTimer);
-    if ((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
-      state$1.popoverEl.classList.remove("is-leaving");
+    window.clearTimeout(state$2.openTimer);
+    window.clearTimeout(state$2.closeTimer);
+    if ((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-leaving")) {
+      state$2.popoverEl.classList.remove("is-leaving");
     }
-    if (state$1.activeTarget && state$1.activeTarget !== hit.target) {
-      state$1.activeTarget.removeAttribute(HOVER_ATTR);
+    if (state$2.activeTarget && state$2.activeTarget !== hit.target) {
+      state$2.activeTarget.removeAttribute(HOVER_ATTR$1);
     }
-    hit.target.setAttribute(HOVER_ATTR, "1");
-    if (hit.target === state$1.activeTarget && ((_b = state$1.popoverEl) == null ? void 0 : _b.classList.contains("is-open"))) {
+    hit.target.setAttribute(HOVER_ATTR$1, "1");
+    if (hit.target === state$2.activeTarget && ((_b = state$2.popoverEl) == null ? void 0 : _b.classList.contains("is-open"))) {
       return;
     }
     showForTarget(hit.target, hit);
@@ -14964,39 +16072,39 @@
   function onDocumentPointerDown(event) {
     var _a;
     if (!isContextMenuMode()) return;
-    if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
-    if (state$1.popoverEl.contains(event.target)) return;
+    if (!((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
+    if (state$2.popoverEl.contains(event.target)) return;
     if (event.button === 2 && resolveTarget(event.target)) return;
-    hidePopover();
+    hidePopover$1();
   }
   function onDocumentKeydown(event) {
     var _a;
     if (!isContextMenuMode()) return;
     if (event.key !== "Escape") return;
-    if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
+    if (!((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
     event.preventDefault();
-    hidePopover();
+    hidePopover$1();
   }
   function onScrollOrResize() {
     var _a;
-    if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open")) || !state$1.activeTarget) {
+    if (!((_a = state$2.popoverEl) == null ? void 0 : _a.classList.contains("is-open")) || !state$2.activeTarget) {
       return;
     }
-    if (!document.contains(state$1.activeTarget)) {
-      hidePopover({ immediate: true });
+    if (!document.contains(state$2.activeTarget)) {
+      hidePopover$1({ immediate: true });
       return;
     }
-    positionPopover(state$1.activeTarget);
+    positionPopover$1(state$2.activeTarget);
   }
   function bindUserMiniProfiles() {
-    if (currentSettings().showUserMiniProfile === false) {
-      hidePopover({ immediate: true });
+    if (currentSettings$1().showUserMiniProfile === false) {
+      hidePopover$1({ immediate: true });
       clearAllTargetMarks();
       stopUserPreload();
       return;
     }
-    if (state$1.bound) return;
-    state$1.bound = true;
+    if (state$2.bound) return;
+    state$2.bound = true;
     document.addEventListener("pointerover", onPointerOver, true);
     document.addEventListener("pointerout", onPointerOut, true);
     document.addEventListener("contextmenu", onContextMenu, true);
@@ -15006,7 +16114,7 @@
     window.addEventListener("resize", onScrollOrResize);
   }
   function scheduleUserMiniProfiles(settings2) {
-    setSettingsRef(settings2 || currentSettings());
+    setSettingsRef$1(settings2 || currentSettings$1());
     bindUserMiniProfiles();
     decorateTargetsSoon();
   }
@@ -15020,15 +16128,19 @@
     configureToastPosition(next.toastPosition);
     refreshSettingsNav();
     if (next.showFilmMiniProfile === false) {
-      hidePopover$1({ immediate: true });
+      hidePopover$2({ immediate: true });
     }
     if (next.showUserMiniProfile === false) {
+      hidePopover$1({ immediate: true });
+    }
+    if (next.showPersonMiniProfile === false || next.enhanceCast === false && next.enhanceCrew === false) {
       hidePopover({ immediate: true });
     }
     ensureEnhancedCast(next);
     ensureEnhancedCrew(next);
     scheduleFilmMiniProfiles(next);
     scheduleUserMiniProfiles(next);
+    schedulePersonMiniProfiles(next);
     void ensureFilmRating(next);
     void ensureMetacriticRating(next);
     ensureAverageRating();
@@ -18177,12 +19289,13 @@
     { scan: (settings2) => ensureEnhancedCrew(settings2) },
     { scan: (settings2) => scheduleFilmMiniProfiles(settings2) },
     { scan: (settings2) => scheduleUserMiniProfiles(settings2) },
+    { scan: (settings2) => schedulePersonMiniProfiles(settings2) },
     { scan: (settings2) => void ensureFilmRating(settings2) },
     { scan: (settings2) => void ensureMetacriticRating(settings2) },
     { scan: () => ensureAverageRating() },
     { scan: (settings2) => syncTranslateUi(settings2) }
   ];
-  const IGNORE_MUTATION_SELECTOR = "#lbp-film-mini-profile, .lbp-fmp, #lbp-user-mini-profile, .lbp-ump, .lbp-settings-dock, .lbp-toast-host, .lbp-translate-btn, .lbp-translate-result, .lbp-translate-desc-slot, .lbp-translate-review-slot";
+  const IGNORE_MUTATION_SELECTOR = "#lbp-film-mini-profile, .lbp-fmp, #lbp-user-mini-profile, .lbp-ump, #lbp-person-mini-profile, .lbp-pmp, .lbp-settings-dock, .lbp-toast-host, .lbp-translate-btn, .lbp-translate-result, .lbp-translate-desc-slot, .lbp-translate-review-slot";
   let scanTimer = 0;
   function shouldIgnoreMutation(mutation) {
     const nodes = [
@@ -18191,12 +19304,12 @@
       ...mutation.removedNodes
     ];
     return nodes.some((node) => {
-      var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l;
+      var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j, _k, _l, _m;
       if (!node || node.nodeType !== 1) {
         return (_b = (_a = node == null ? void 0 : node.parentElement) == null ? void 0 : _a.closest) == null ? void 0 : _b.call(_a, IGNORE_MUTATION_SELECTOR);
       }
       return Boolean(
-        ((_c = node.closest) == null ? void 0 : _c.call(node, IGNORE_MUTATION_SELECTOR)) || node.id === "lbp-film-mini-profile" || node.id === "lbp-user-mini-profile" || ((_d = node.classList) == null ? void 0 : _d.contains("lbp-fmp")) || ((_e = node.classList) == null ? void 0 : _e.contains("lbp-ump")) || ((_f = node.classList) == null ? void 0 : _f.contains("lbp-settings-dock")) || ((_g = node.classList) == null ? void 0 : _g.contains("lbp-toast-host")) || ((_h = node.classList) == null ? void 0 : _h.contains("lbp-toast")) || ((_i = node.classList) == null ? void 0 : _i.contains("lbp-translate-btn")) || ((_j = node.classList) == null ? void 0 : _j.contains("lbp-translate-result")) || ((_k = node.classList) == null ? void 0 : _k.contains("lbp-translate-desc-slot")) || ((_l = node.classList) == null ? void 0 : _l.contains("lbp-translate-review-slot"))
+        ((_c = node.closest) == null ? void 0 : _c.call(node, IGNORE_MUTATION_SELECTOR)) || node.id === "lbp-film-mini-profile" || node.id === "lbp-user-mini-profile" || node.id === "lbp-person-mini-profile" || ((_d = node.classList) == null ? void 0 : _d.contains("lbp-fmp")) || ((_e = node.classList) == null ? void 0 : _e.contains("lbp-ump")) || ((_f = node.classList) == null ? void 0 : _f.contains("lbp-pmp")) || ((_g = node.classList) == null ? void 0 : _g.contains("lbp-settings-dock")) || ((_h = node.classList) == null ? void 0 : _h.contains("lbp-toast-host")) || ((_i = node.classList) == null ? void 0 : _i.contains("lbp-toast")) || ((_j = node.classList) == null ? void 0 : _j.contains("lbp-translate-btn")) || ((_k = node.classList) == null ? void 0 : _k.contains("lbp-translate-result")) || ((_l = node.classList) == null ? void 0 : _l.contains("lbp-translate-desc-slot")) || ((_m = node.classList) == null ? void 0 : _m.contains("lbp-translate-review-slot"))
       );
     });
   }
