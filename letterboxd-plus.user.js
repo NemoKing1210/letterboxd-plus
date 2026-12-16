@@ -3071,6 +3071,10 @@
   "  background: #9ab;\n",
   "}\n",
   "\n",
+  ".lbp-cache-meter__segment.is-person {\n",
+  "  background: #f0d060;\n",
+  "}\n",
+  "\n",
   ".lbp-cache-meter__legend {\n",
   "  display: grid;\n",
   "  gap: 6px;\n",
@@ -3113,6 +3117,10 @@
   "\n",
   ".lbp-cache-meter__legend i.is-gtx {\n",
   "  background: #9ab;\n",
+  "}\n",
+  "\n",
+  ".lbp-cache-meter__legend i.is-person {\n",
+  "  background: #f0d060;\n",
   "}\n",
   "\n",
   ".lbp-cache-meter > p {\n",
@@ -16515,6 +16523,14 @@
       enableHintKey: "cacheUserMiniProfileHint",
       clearKey: "cacheClearUser"
     },
+    person: {
+      settingKey: "cachePersonMiniProfile",
+      titleKey: "cacheEntityPersonTitle",
+      descKey: "cacheEntityPersonDesc",
+      enableKey: "cachePersonMiniProfile",
+      enableHintKey: "cachePersonMiniProfileHint",
+      clearKey: "cacheClearPerson"
+    },
     rt: {
       settingKey: "cacheRottenTomatoes",
       titleKey: "cacheEntityRtTitle",
@@ -16620,7 +16636,7 @@
     return Math.min(100, Math.max(0, bytes) / limitBytes * 100);
   }
   function cacheMeterHtml(typed) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e, _f;
     const filmPct = typeSegmentPercent(
       typed.byType.film.bytes,
       typed.limitBytes
@@ -16632,6 +16648,10 @@
     );
     const gtxPct = typeSegmentPercent(
       ((_a = typed.byType.gtx) == null ? void 0 : _a.bytes) || 0,
+      typed.limitBytes
+    );
+    const personPct = typeSegmentPercent(
+      ((_b = typed.byType.person) == null ? void 0 : _b.bytes) || 0,
       typed.limitBytes
     );
     return `
@@ -16652,12 +16672,14 @@
         <span class="lbp-cache-meter__segment is-rt" style="width:${rtPct}%"></span>
         <span class="lbp-cache-meter__segment is-mc" style="width:${mcPct}%"></span>
         <span class="lbp-cache-meter__segment is-gtx" style="width:${gtxPct}%"></span>
+        <span class="lbp-cache-meter__segment is-person" style="width:${personPct}%"></span>
       </div>
       <div class="lbp-cache-meter__legend lbp-cache-meter__legend--types">
         <span><i class="is-film"></i>${t("cacheEntityFilmTitle")} · ${typed.byType.film.count} · ${formatCacheBytes(typed.byType.film.bytes)}</span>
         <span><i class="is-rt"></i>${t("cacheEntityRtTitle")} · ${typed.byType.rt.count} · ${formatCacheBytes(typed.byType.rt.bytes)}</span>
         <span><i class="is-mc"></i>${t("cacheEntityMcTitle")} · ${typed.byType.metacritic.count} · ${formatCacheBytes(typed.byType.metacritic.bytes)}</span>
-        <span><i class="is-gtx"></i>${t("cacheEntityGtxTitle")} · ${((_b = typed.byType.gtx) == null ? void 0 : _b.count) || 0} · ${formatCacheBytes(((_c = typed.byType.gtx) == null ? void 0 : _c.bytes) || 0)}</span>
+        <span><i class="is-gtx"></i>${t("cacheEntityGtxTitle")} · ${((_c = typed.byType.gtx) == null ? void 0 : _c.count) || 0} · ${formatCacheBytes(((_d = typed.byType.gtx) == null ? void 0 : _d.bytes) || 0)}</span>
+        <span><i class="is-person"></i>${t("cacheEntityPersonTitle")} · ${((_e = typed.byType.person) == null ? void 0 : _e.count) || 0} · ${formatCacheBytes(((_f = typed.byType.person) == null ? void 0 : _f.bytes) || 0)}</span>
       </div>
       <p>${t("cacheSoftLimitHint")}</p>
     </div>

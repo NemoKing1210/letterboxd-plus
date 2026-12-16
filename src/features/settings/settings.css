@@ -1068,6 +1068,10 @@ html.lbp-settings-full body {
   background: #9ab;
 }
 
+.lbp-cache-meter__segment.is-person {
+  background: #f0d060;
+}
+
 .lbp-cache-meter__legend {
   display: grid;
   gap: 6px;
@@ -1110,6 +1114,10 @@ html.lbp-settings-full body {
 
 .lbp-cache-meter__legend i.is-gtx {
   background: #9ab;
+}
+
+.lbp-cache-meter__legend i.is-person {
+  background: #f0d060;
 }
 
 .lbp-cache-meter > p {
