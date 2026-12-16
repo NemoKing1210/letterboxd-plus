@@ -11,6 +11,7 @@ import { debounce } from '../../utils/debounce.js';
 import {
   FMP_SKIP,
   HOVER_ATTR,
+  PMP_POPOVER_SELECTOR,
   POSTER_SELECTOR,
   UMP_POPOVER_SELECTOR,
 } from './constants.js';
@@ -22,7 +23,6 @@ import {
 import {
   ensurePopover,
   hidePopover,
-  isOpenFromUserCard,
   openPopover,
   positionPopover,
   setPopoverEnterHandler,
@@ -32,6 +32,7 @@ import {
   clearAllPosterMarks,
   isEligiblePoster,
   markPoster,
+  pmpPosterRoot,
   umpPosterRoot,
 } from './posters.js';
 import { scheduleFilmPreload, stopFilmPreload } from './preload.js';
@@ -43,6 +44,11 @@ import {
   hidePopover as hideUserPopover,
   requestCloseIfIdle as requestUserCloseIfIdle,
 } from '../user-mini-profile/popover.js';
+import {
+  cancelCloseTimer as cancelPersonCloseTimer,
+  hidePopover as hidePersonPopover,
+  requestCloseIfIdle as requestPersonCloseIfIdle,
+} from '../person-mini-profile/popover.js';
 
 function decoratePosters(root = document) {
   if (currentSettings().showFilmMiniProfile === false) {
@@ -114,13 +120,19 @@ async function showForPoster(
   { slug, title, year, posterHint, userHint },
 ) {
   const nestedInUserCard = Boolean(poster.closest?.(UMP_POPOVER_SELECTOR));
+  const nestedInPersonCard = Boolean(poster.closest?.(PMP_POPOVER_SELECTOR));
   if (nestedInUserCard) {
     cancelUserCloseTimer();
+    hidePersonPopover({ immediate: true });
+  } else if (nestedInPersonCard) {
+    cancelPersonCloseTimer();
+    hideUserPopover({ immediate: true });
   } else {
     hideUserPopover({ immediate: true });
+    hidePersonPopover({ immediate: true });
   }
   const el = ensurePopover();
-  el.classList.toggle('lbp-fmp--nested', nestedInUserCard);
+  el.classList.toggle('lbp-fmp--nested', nestedInUserCard || nestedInPersonCard);
   state.activePoster = poster;
   state.activeSlug = slug;
   const seq = ++state.fetchSeq;
@@ -250,25 +262,39 @@ function scheduleOpen(poster, hit) {
   }, FILM_HOVER_OPEN_MS);
 }
 
+function nestedParentOf(poster) {
+  if (!poster) return '';
+  if (poster.closest?.(UMP_POPOVER_SELECTOR)) return 'user';
+  if (poster.closest?.(PMP_POPOVER_SELECTOR)) return 'person';
+  return '';
+}
+
 function scheduleClose() {
   if (isContextMenuMode()) return;
   window.clearTimeout(state.openTimer);
   window.clearTimeout(state.closeTimer);
-  const wasNested = isOpenFromUserCard();
+  const nestedParent = nestedParentOf(state.activePoster);
   state.closeTimer = window.setTimeout(() => {
     hidePopover();
-    if (wasNested) requestUserCloseIfIdle();
+    if (nestedParent === 'user') requestUserCloseIfIdle();
+    else if (nestedParent === 'person') requestPersonCloseIfIdle();
   }, FILM_HOVER_CLOSE_MS);
 }
 
 setPopoverLeaveHandler(scheduleClose);
 setPopoverEnterHandler(() => {
   cancelUserCloseTimer();
+  cancelPersonCloseTimer();
 });
 
 function resolvePoster(target) {
   if (!target || target.nodeType !== 1) return null;
-  // Prefer an explicit UMP thumb even when nested under the user card.
+  // Prefer explicit mini-card thumbs even when nested under parent cards.
+  const pmpPoster = pmpPosterRoot(target);
+  if (pmpPoster) {
+    if (!isEligiblePoster(pmpPoster)) return null;
+    return markPoster(pmpPoster);
+  }
   const umpPoster = umpPosterRoot(target);
   if (umpPoster) {
     if (!isEligiblePoster(umpPoster)) return null;
@@ -276,6 +302,7 @@ function resolvePoster(target) {
   }
   if (target.closest?.(FMP_SKIP)) return null;
   if (target.closest?.(UMP_POPOVER_SELECTOR)) return null;
+  if (target.closest?.(PMP_POPOVER_SELECTOR)) return null;
   const poster = target.closest?.(POSTER_SELECTOR);
   if (!poster || !isEligiblePoster(poster)) return null;
   return markPoster(poster);
@@ -293,6 +320,9 @@ function onPointerOver(event) {
   if (!hit) return;
   if (hit.poster.closest?.(UMP_POPOVER_SELECTOR)) {
     cancelUserCloseTimer();
+  }
+  if (hit.poster.closest?.(PMP_POPOVER_SELECTOR)) {
+    cancelPersonCloseTimer();
   }
   warmPoster(hit);
   if (isContextMenuMode()) return;

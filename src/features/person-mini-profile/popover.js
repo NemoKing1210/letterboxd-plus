@@ -1,4 +1,5 @@
 import { FILM_LEAVE_MS } from '../../core/constants.js';
+import { isOpenFromPersonCard } from '../film-mini-profile/popover.js';
 import { HOVER_ATTR, POPOVER_ID } from './constants.js';
 import { state } from './state.js';
 
@@ -59,6 +60,11 @@ export function ensurePopover() {
     ) {
       return;
     }
+    const filmEl = document.getElementById('lbp-film-mini-profile');
+    if (isOpenFromPersonCard() || (related && filmEl?.contains?.(related))) {
+      window.clearTimeout(state.closeTimer);
+      return;
+    }
     onPopoverLeave?.();
   });
   document.body.appendChild(state.popoverEl);
@@ -83,6 +89,7 @@ function finishHidePopover() {
   state.activeTrigger?.removeAttribute?.(HOVER_ATTR);
   state.activeTrigger = null;
   state.activePath = '';
+  state.openedByKeyboard = false;
 }
 
 export function hidePopover({ immediate = false } = {}) {

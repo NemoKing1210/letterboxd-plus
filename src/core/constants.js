@@ -19,7 +19,7 @@ export const FILM_PRELOAD_ROOT_MARGIN = '160px 0px';
 export const FILM_POSTER_SKIP_ANCESTOR =
   '#js-poster-col, .modal-dialog, .lbp-settings-dock';
 export const USER_MINI_SKIP_ANCESTOR =
-  '#header, .main-nav, .modal-dialog, .lbp-settings-dock, #lbp-film-mini-profile, .lbp-fmp';
+  '#header, .main-nav, .modal-dialog, .lbp-settings-dock, #lbp-film-mini-profile, .lbp-fmp, #lbp-person-mini-profile, .lbp-pmp';
 export const USER_FETCH_CONCURRENCY = 2;
 export const USER_PRELOAD_ROOT_MARGIN = '160px 0px';
 export const REPO_URL = 'https://github.com/NemoKing1210/letterboxd-plus';

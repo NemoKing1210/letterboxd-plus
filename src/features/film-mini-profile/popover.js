@@ -15,15 +15,26 @@ export function setPopoverEnterHandler(handler) {
   onPopoverEnter = handler;
 }
 
+function activePosterParent() {
+  if (!state.popoverEl?.classList.contains('is-open')) return '';
+  const poster = state.activePoster;
+  if (!poster || !document.contains(poster)) return '';
+  if (poster.closest?.('#lbp-user-mini-profile, .lbp-ump')) return 'user';
+  if (poster.closest?.('#lbp-person-mini-profile, .lbp-pmp')) return 'person';
+  return '';
+}
+
 /**
  * True when the film mini-profile is open for a poster inside the user card.
  * Used so the parent user card stays mounted under a nested film card.
  */
 export function isOpenFromUserCard() {
-  if (!state.popoverEl?.classList.contains('is-open')) return false;
-  const poster = state.activePoster;
-  if (!poster || !document.contains(poster)) return false;
-  return Boolean(poster.closest?.('#lbp-user-mini-profile, .lbp-ump'));
+  return activePosterParent() === 'user';
+}
+
+/** True when the film mini-profile is open from a person card poster. */
+export function isOpenFromPersonCard() {
+  return activePosterParent() === 'person';
 }
 
 export function ensurePopover() {

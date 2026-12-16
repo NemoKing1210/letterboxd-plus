@@ -21,6 +21,8 @@ export const state = {
   popoverEl: null,
   fetchSeq: 0,
   personFetches: new Map(),
+  openedByKeyboard: false,
+  suppressFocusOpenFor: null,
 };
 
 export function currentSettings() {

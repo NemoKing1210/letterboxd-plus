@@ -108,12 +108,28 @@ function scheduleOpen(trigger, hit) {
     state.popoverEl.classList.remove('is-leaving');
   }
   state.openTimer = window.setTimeout(() => {
+    state.openedByKeyboard = false;
     void showForTrigger(trigger, hit);
   }, FILM_HOVER_OPEN_MS);
 }
 
 function scheduleClose() {
   if (isContextMenuMode()) return;
+  if (
+    state.openedByKeyboard &&
+    (state.activeTrigger?.contains?.(document.activeElement) ||
+      state.popoverEl?.contains(document.activeElement))
+  ) {
+    return;
+  }
+  window.clearTimeout(state.openTimer);
+  window.clearTimeout(state.closeTimer);
+  state.closeTimer = window.setTimeout(() => {
+    hidePopover();
+  }, FILM_HOVER_CLOSE_MS);
+}
+
+function scheduleFocusClose() {
   window.clearTimeout(state.openTimer);
   window.clearTimeout(state.closeTimer);
   state.closeTimer = window.setTimeout(() => {
@@ -182,6 +198,7 @@ function onContextMenu(event) {
   ) {
     return;
   }
+  state.openedByKeyboard = false;
   void showForTrigger(hit.trigger, hit);
 }
 
@@ -193,12 +210,132 @@ function onDocumentPointerDown(event) {
   hidePopover();
 }
 
-function onDocumentKeydown(event) {
-  if (!isContextMenuMode()) return;
-  if (event.key !== 'Escape') return;
+function onFocusIn(event) {
+  if (currentSettings().showPersonMiniProfile === false) return;
+  const target = event.target;
+  if (!target || target.nodeType !== 1) return;
+  if (state.popoverEl?.contains(target)) {
+    window.clearTimeout(state.closeTimer);
+    state.openedByKeyboard = true;
+    return;
+  }
+  if (target.closest?.(PMP_SKIP)) return;
+  const hit = resolveTrigger(target);
+  if (!hit) return;
+  if (state.suppressFocusOpenFor === hit.trigger) {
+    state.suppressFocusOpenFor = null;
+    return;
+  }
+  if (
+    hit.trigger === state.activeTrigger &&
+    state.popoverEl?.classList.contains('is-open')
+  ) {
+    window.clearTimeout(state.closeTimer);
+    return;
+  }
+  window.clearTimeout(state.closeTimer);
+  window.clearTimeout(state.openTimer);
+  state.openedByKeyboard = true;
+  void showForTrigger(hit.trigger, hit);
+}
+
+function onFocusOut(event) {
+  if (currentSettings().showPersonMiniProfile === false) return;
   if (!state.popoverEl?.classList.contains('is-open')) return;
-  event.preventDefault();
-  hidePopover();
+  const trigger = state.activeTrigger;
+  const related = event.relatedTarget;
+  if (
+    related &&
+    (trigger?.contains?.(related) ||
+      trigger === related ||
+      state.popoverEl?.contains(related))
+  ) {
+    return;
+  }
+  scheduleFocusClose();
+}
+
+function focusablesInPopover() {
+  if (!state.popoverEl) return [];
+  return [
+    ...state.popoverEl.querySelectorAll(
+      'a[href], button, input, select, textarea, [tabindex]',
+    ),
+  ].filter(
+    (el) =>
+      !el.disabled &&
+      el.tabIndex >= 0 &&
+      el.getClientRects().length > 0,
+  );
+}
+
+function moveFocusOutsideTrigger(trigger, direction) {
+  if (!trigger?.isConnected) return;
+  const selector =
+    'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const items = [...document.querySelectorAll(selector)].filter(
+    (el) =>
+      el.tabIndex >= 0 &&
+      el.getClientRects().length > 0 &&
+      !state.popoverEl?.contains(el),
+  );
+  const index = items.indexOf(trigger);
+  if (index < 0) return;
+  const next = items[index + direction];
+  next?.focus({ preventScroll: true });
+}
+
+function onDocumentKeydown(event) {
+  if (currentSettings().showPersonMiniProfile === false) return;
+  if (!state.popoverEl?.classList.contains('is-open')) return;
+  const key = event.key;
+  if (key === 'Escape') {
+    event.preventDefault();
+    const trigger = state.activeTrigger;
+    const shouldRestore =
+      state.openedByKeyboard ||
+      Boolean(state.popoverEl.contains(document.activeElement));
+    hidePopover({ immediate: true });
+    if (shouldRestore && trigger?.isConnected) {
+      const needsFocus = document.activeElement !== trigger;
+      if (needsFocus) state.suppressFocusOpenFor = trigger;
+      trigger.focus({ preventScroll: true });
+    }
+    return;
+  }
+  if (key !== 'Tab') return;
+  const trigger = state.activeTrigger;
+  if (!trigger) return;
+  const active = document.activeElement;
+  const insidePopover = state.popoverEl.contains(active);
+  if (active === trigger || trigger.contains(active)) {
+    if (event.shiftKey) {
+      hidePopover({ immediate: true });
+      return;
+    }
+    const links = focusablesInPopover();
+    if (links.length) {
+      event.preventDefault();
+      links[0].focus({ preventScroll: true });
+    }
+    return;
+  }
+  if (!insidePopover) return;
+  const links = focusablesInPopover();
+  const index = links.indexOf(active);
+  if (index < 0) return;
+  if (event.shiftKey && index === 0) {
+    event.preventDefault();
+    const triggerEl = trigger;
+    hidePopover({ immediate: true });
+    moveFocusOutsideTrigger(triggerEl, -1);
+    return;
+  }
+  if (!event.shiftKey && index === links.length - 1) {
+    event.preventDefault();
+    hidePopover({ immediate: true });
+    moveFocusOutsideTrigger(trigger, 1);
+  }
 }
 
 function onScrollOrResize() {
@@ -225,6 +362,8 @@ function bindPersonMiniProfiles() {
   document.addEventListener('pointerout', onPointerOut, true);
   document.addEventListener('contextmenu', onContextMenu, true);
   document.addEventListener('pointerdown', onDocumentPointerDown, true);
+  document.addEventListener('focusin', onFocusIn, true);
+  document.addEventListener('focusout', onFocusOut, true);
   document.addEventListener('keydown', onDocumentKeydown, true);
   window.addEventListener('scroll', onScrollOrResize, true);
   window.addEventListener('resize', onScrollOrResize);

@@ -6181,7 +6181,7 @@
   const FILM_FETCH_CONCURRENCY = 2;
   const FILM_PRELOAD_ROOT_MARGIN = "160px 0px";
   const FILM_POSTER_SKIP_ANCESTOR = "#js-poster-col, .modal-dialog, .lbp-settings-dock";
-  const USER_MINI_SKIP_ANCESTOR = "#header, .main-nav, .modal-dialog, .lbp-settings-dock, #lbp-film-mini-profile, .lbp-fmp";
+  const USER_MINI_SKIP_ANCESTOR = "#header, .main-nav, .modal-dialog, .lbp-settings-dock, #lbp-film-mini-profile, .lbp-fmp, #lbp-person-mini-profile, .lbp-pmp";
   const USER_FETCH_CONCURRENCY = 2;
   const USER_PRELOAD_ROOT_MARGIN = "160px 0px";
   const REPO_URL = "https://github.com/NemoKing1210/letterboxd-plus";
@@ -10644,9 +10644,11 @@
   const POPOVER_ID$2 = "lbp-film-mini-profile";
   const PAGE_POSTER_SELECTOR = '.react-component[data-component-class="LazyPoster"][data-item-slug], .film-poster';
   const UMP_POSTER_SELECTOR = "a.lbp-ump__poster:not(.is-skeleton)";
-  const POSTER_SELECTOR$1 = `${PAGE_POSTER_SELECTOR}, ${UMP_POSTER_SELECTOR}`;
-  const FMP_SKIP = `#${POPOVER_ID$2}, .lbp-fmp, .lbp-settings-dock`;
+  const PMP_POSTER_SELECTOR = "a.lbp-pmp__poster:not(.is-skeleton)";
+  const POSTER_SELECTOR$1 = `${PAGE_POSTER_SELECTOR}, ${UMP_POSTER_SELECTOR}, ${PMP_POSTER_SELECTOR}`;
+  const FMP_SKIP = `#${POPOVER_ID$2}, .lbp-fmp, .lbp-settings-dock, #lbp-person-mini-profile, .lbp-pmp`;
   const UMP_POPOVER_SELECTOR = "#lbp-user-mini-profile, .lbp-ump";
+  const PMP_POPOVER_SELECTOR = "#lbp-person-mini-profile, .lbp-pmp";
   function normalizeTitle(value) {
     return String(value || "").normalize("NFKD").replace(/[^\p{L}\p{N}]+/gu, " ").trim().toLowerCase();
   }
@@ -11022,12 +11024,20 @@
   function setPopoverEnterHandler$1(handler) {
     onPopoverEnter$1 = handler;
   }
-  function isOpenFromUserCard() {
-    var _a, _b;
-    if (!((_a = state$3.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return false;
+  function activePosterParent() {
+    var _a, _b, _c;
+    if (!((_a = state$3.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return "";
     const poster = state$3.activePoster;
-    if (!poster || !document.contains(poster)) return false;
-    return Boolean((_b = poster.closest) == null ? void 0 : _b.call(poster, "#lbp-user-mini-profile, .lbp-ump"));
+    if (!poster || !document.contains(poster)) return "";
+    if ((_b = poster.closest) == null ? void 0 : _b.call(poster, "#lbp-user-mini-profile, .lbp-ump")) return "user";
+    if ((_c = poster.closest) == null ? void 0 : _c.call(poster, "#lbp-person-mini-profile, .lbp-pmp")) return "person";
+    return "";
+  }
+  function isOpenFromUserCard() {
+    return activePosterParent() === "user";
+  }
+  function isOpenFromPersonCard() {
+    return activePosterParent() === "person";
   }
   function ensurePopover$2() {
     if (state$3.popoverEl && document.body.contains(state$3.popoverEl)) {
@@ -11142,6 +11152,12 @@
     if ((_a = el.matches) == null ? void 0 : _a.call(el, UMP_POSTER_SELECTOR)) return el;
     return ((_b = el.closest) == null ? void 0 : _b.call(el, UMP_POSTER_SELECTOR)) || null;
   }
+  function pmpPosterRoot(el) {
+    var _a, _b;
+    if (!el) return null;
+    if ((_a = el.matches) == null ? void 0 : _a.call(el, PMP_POSTER_SELECTOR)) return el;
+    return ((_b = el.closest) == null ? void 0 : _b.call(el, PMP_POSTER_SELECTOR)) || null;
+  }
   function parsePosterSlug(poster) {
     var _a, _b, _c, _d, _e, _f, _g, _h, _i, _j;
     const roots = [
@@ -11149,7 +11165,8 @@
       (_a = poster.closest) == null ? void 0 : _a.call(poster, '.react-component[data-component-class="LazyPoster"]'),
       (_b = poster.closest) == null ? void 0 : _b.call(poster, "[data-item-slug], [data-film-slug], [data-item-link]"),
       (_c = poster.querySelector) == null ? void 0 : _c.call(poster, "[data-item-slug], [data-film-slug], [data-item-link]"),
-      umpPosterRoot(poster)
+      umpPosterRoot(poster),
+      pmpPosterRoot(poster)
     ].filter(Boolean);
     for (const root of roots) {
       const slug = ((_d = root.getAttribute) == null ? void 0 : _d.call(root, "data-item-slug")) || ((_e = root.getAttribute) == null ? void 0 : _e.call(root, "data-film-slug")) || "";
@@ -11169,7 +11186,8 @@
       poster,
       (_a = poster.closest) == null ? void 0 : _a.call(poster, '.react-component[data-component-class="LazyPoster"]'),
       (_b = poster.querySelector) == null ? void 0 : _b.call(poster, "[data-item-name], [data-item-full-display-name]"),
-      umpPosterRoot(poster)
+      umpPosterRoot(poster),
+      pmpPosterRoot(poster)
     ].filter(Boolean);
     for (const root of roots) {
       const name = ((_c = root.getAttribute) == null ? void 0 : _c.call(root, "data-item-full-display-name")) || ((_d = root.getAttribute) == null ? void 0 : _d.call(root, "data-item-name")) || ((_e = root.getAttribute) == null ? void 0 : _e.call(root, "title")) || "";
@@ -11187,7 +11205,8 @@
       poster,
       (_a = poster.closest) == null ? void 0 : _a.call(poster, '.react-component[data-component-class="LazyPoster"]'),
       (_b = poster.querySelector) == null ? void 0 : _b.call(poster, "[data-item-name], [data-item-full-display-name]"),
-      umpPosterRoot(poster)
+      umpPosterRoot(poster),
+      pmpPosterRoot(poster)
     ].filter(Boolean);
     for (const root of roots) {
       const name = ((_c = root.getAttribute) == null ? void 0 : _c.call(root, "data-item-full-display-name")) || ((_d = root.getAttribute) == null ? void 0 : _d.call(root, "data-item-name")) || ((_e = root.getAttribute) == null ? void 0 : _e.call(root, "title")) || "";
@@ -11259,7 +11278,8 @@
     );
     const filmPoster = ((_b = poster.matches) == null ? void 0 : _b.call(poster, ".poster.film-poster, .film-poster")) ? poster : ((_c = poster.querySelector) == null ? void 0 : _c.call(poster, ".poster.film-poster, .film-poster")) || ((_d = poster.closest) == null ? void 0 : _d.call(poster, ".poster.film-poster, .film-poster"));
     const ump = umpPosterRoot(poster);
-    return [...new Set([poster, lazy, filmPoster, ump].filter(Boolean))];
+    const pmp = pmpPosterRoot(poster);
+    return [...new Set([poster, lazy, filmPoster, ump, pmp].filter(Boolean))];
   }
   function parsePosterLiked(root) {
     var _a, _b, _c, _d, _e, _f;
@@ -11345,9 +11365,10 @@
   function isEligiblePoster(poster) {
     var _a, _b;
     if (!poster || poster.nodeType !== 1) return false;
-    if (poster.closest(FMP_SKIP)) return false;
+    const pmp = pmpPosterRoot(poster);
+    if (poster.closest(FMP_SKIP) && !pmp) return false;
     const ump = umpPosterRoot(poster);
-    if (!ump && poster.closest(FILM_POSTER_SKIP_ANCESTOR)) return false;
+    if (!ump && !pmp && poster.closest(FILM_POSTER_SKIP_ANCESTOR)) return false;
     if (!((_a = poster.matches) == null ? void 0 : _a.call(poster, POSTER_SELECTOR$1)) && !((_b = poster.classList) == null ? void 0 : _b.contains("film-poster"))) {
       return false;
     }
@@ -12643,7 +12664,7 @@
   const MARK_ATTR = "data-lbp-ump";
   const PRELOAD_ATTR = "data-lbp-ump-preload";
   const POPOVER_ID$1 = "lbp-user-mini-profile";
-  const UMP_SKIP = `#${POPOVER_ID$1}, .lbp-ump, .lbp-settings-dock, #lbp-film-mini-profile, .lbp-fmp`;
+  const UMP_SKIP = `#${POPOVER_ID$1}, .lbp-ump, .lbp-settings-dock, #lbp-film-mini-profile, .lbp-fmp, #lbp-person-mini-profile, .lbp-pmp`;
   const DEFAULT_SETTINGS_FALLBACK$1 = {
     showUserMiniProfile: true,
     fmpOpenMode: "hover",
@@ -12684,16 +12705,16 @@
   function setPopoverLeaveHandler$1(handler) {
     onPopoverLeave$1 = handler;
   }
-  function cancelCloseTimer() {
+  function cancelCloseTimer$1() {
     window.clearTimeout(state$2.closeTimer);
     window.clearTimeout(state$2.openTimer);
   }
-  function requestCloseIfIdle() {
+  function requestCloseIfIdle$1() {
     var _a;
     const el = state$2.popoverEl;
     if (!(el == null ? void 0 : el.classList.contains("is-open"))) return;
     if ((_a = el.matches) == null ? void 0 : _a.call(el, ":hover")) {
-      cancelCloseTimer();
+      cancelCloseTimer$1();
       return;
     }
     onPopoverLeave$1 == null ? void 0 : onPopoverLeave$1();
@@ -12816,6 +12837,182 @@
     el.style.left = `${Math.round(left)}px`;
     el.style.top = `${Math.round(top)}px`;
   }
+  const POPOVER_ID = "lbp-person-mini-profile";
+  const HOVER_ATTR = "data-lbp-pmp-hover";
+  const PMP_SKIP = `#${POPOVER_ID}, .lbp-pmp, .lbp-settings-dock`;
+  const TRIGGER_SELECTOR = "a.lbp-cast-card[href], a.lbp-crew-card[href]";
+  const DEFAULT_SETTINGS_FALLBACK = {
+    showPersonMiniProfile: true,
+    fmpOpenMode: "hover",
+    pmpShowBio: true,
+    pmpShowProgress: true,
+    pmpShowRecent: true,
+    pmpShowBest: true,
+    cacheHours: 24,
+    cachePersonMiniProfile: true
+  };
+  const state$1 = {
+    settingsRef: null,
+    bound: false,
+    openTimer: 0,
+    closeTimer: 0,
+    leaveTimer: 0,
+    leaveHandler: null,
+    activeTrigger: null,
+    activePath: "",
+    popoverEl: null,
+    fetchSeq: 0,
+    personFetches: /* @__PURE__ */ new Map(),
+    openedByKeyboard: false,
+    suppressFocusOpenFor: null
+  };
+  function currentSettings() {
+    return state$1.settingsRef || DEFAULT_SETTINGS_FALLBACK;
+  }
+  function setSettingsRef(settings2) {
+    state$1.settingsRef = settings2 || currentSettings();
+  }
+  let onPopoverLeave = null;
+  let onPopoverEnter = null;
+  function setPopoverLeaveHandler(handler) {
+    onPopoverLeave = handler;
+  }
+  function setPopoverEnterHandler(handler) {
+    onPopoverEnter = handler;
+  }
+  function cancelCloseTimer() {
+    window.clearTimeout(state$1.closeTimer);
+    window.clearTimeout(state$1.openTimer);
+  }
+  function requestCloseIfIdle() {
+    var _a;
+    const el = state$1.popoverEl;
+    if (!(el == null ? void 0 : el.classList.contains("is-open"))) return;
+    if (((_a = el.matches) == null ? void 0 : _a.call(el, ":hover")) || el.contains(document.activeElement)) {
+      cancelCloseTimer();
+      return;
+    }
+    onPopoverLeave == null ? void 0 : onPopoverLeave();
+  }
+  function ensurePopover() {
+    if (state$1.popoverEl && document.body.contains(state$1.popoverEl)) {
+      return state$1.popoverEl;
+    }
+    state$1.popoverEl = document.createElement("div");
+    state$1.popoverEl.id = POPOVER_ID;
+    state$1.popoverEl.className = "lbp-pmp";
+    state$1.popoverEl.setAttribute("role", "dialog");
+    state$1.popoverEl.setAttribute("aria-hidden", "true");
+    state$1.popoverEl.addEventListener("pointerenter", () => {
+      window.clearTimeout(state$1.closeTimer);
+      onPopoverEnter == null ? void 0 : onPopoverEnter();
+    });
+    state$1.popoverEl.addEventListener("pointerleave", (event) => {
+      var _a, _b, _c;
+      const related = event.relatedTarget;
+      if (related && (state$1.popoverEl.contains(related) || ((_b = (_a = state$1.activeTrigger) == null ? void 0 : _a.contains) == null ? void 0 : _b.call(_a, related)))) {
+        return;
+      }
+      const filmEl = document.getElementById("lbp-film-mini-profile");
+      if (isOpenFromPersonCard() || related && ((_c = filmEl == null ? void 0 : filmEl.contains) == null ? void 0 : _c.call(filmEl, related))) {
+        window.clearTimeout(state$1.closeTimer);
+        return;
+      }
+      onPopoverLeave == null ? void 0 : onPopoverLeave();
+    });
+    document.body.appendChild(state$1.popoverEl);
+    return state$1.popoverEl;
+  }
+  function finishHidePopover() {
+    var _a, _b;
+    window.clearTimeout(state$1.leaveTimer);
+    if (state$1.popoverEl && state$1.leaveHandler) {
+      state$1.popoverEl.removeEventListener("transitionend", state$1.leaveHandler);
+      state$1.leaveHandler = null;
+    }
+    if (!state$1.popoverEl) return;
+    state$1.popoverEl.classList.remove(
+      "is-open",
+      "is-leaving",
+      "is-loading",
+      "is-ready"
+    );
+    state$1.popoverEl.setAttribute("aria-hidden", "true");
+    state$1.popoverEl.innerHTML = "";
+    (_b = (_a = state$1.activeTrigger) == null ? void 0 : _a.removeAttribute) == null ? void 0 : _b.call(_a, HOVER_ATTR);
+    state$1.activeTrigger = null;
+    state$1.activePath = "";
+    state$1.openedByKeyboard = false;
+  }
+  function hidePopover({ immediate = false } = {}) {
+    if (!state$1.popoverEl) return;
+    window.clearTimeout(state$1.leaveTimer);
+    if (state$1.leaveHandler) {
+      state$1.popoverEl.removeEventListener("transitionend", state$1.leaveHandler);
+      state$1.leaveHandler = null;
+    }
+    const wasOpen = state$1.popoverEl.classList.contains("is-open");
+    if (immediate || !wasOpen) {
+      finishHidePopover();
+      return;
+    }
+    state$1.popoverEl.classList.add("is-leaving");
+    state$1.popoverEl.classList.remove("is-open", "is-loading", "is-ready");
+    state$1.popoverEl.setAttribute("aria-hidden", "true");
+    state$1.leaveHandler = (event) => {
+      if (event.target !== state$1.popoverEl) return;
+      if (event.propertyName !== "opacity" && event.propertyName !== "transform") {
+        return;
+      }
+      finishHidePopover();
+    };
+    state$1.popoverEl.addEventListener("transitionend", state$1.leaveHandler);
+    state$1.leaveTimer = window.setTimeout(finishHidePopover, FILM_LEAVE_MS);
+  }
+  function openPopover(el) {
+    window.clearTimeout(state$1.leaveTimer);
+    if (state$1.leaveHandler) {
+      el.removeEventListener("transitionend", state$1.leaveHandler);
+      state$1.leaveHandler = null;
+    }
+    el.classList.remove("is-leaving");
+    if (!el.classList.contains("is-open")) {
+      void el.offsetWidth;
+    }
+    el.classList.add("is-open");
+    el.setAttribute("aria-hidden", "false");
+    requestAnimationFrame(() => {
+      el.classList.add("is-ready");
+    });
+  }
+  function positionPopover(anchor) {
+    const el = ensurePopover();
+    const rect = anchor.getBoundingClientRect();
+    const pad = 10;
+    const cardW = el.offsetWidth || 340;
+    const cardH = el.offsetHeight || 420;
+    let left = rect.right + pad;
+    let top = rect.top + rect.height / 2 - cardH / 2;
+    if (left + cardW > window.innerWidth - 12) {
+      left = rect.left - cardW - pad;
+    }
+    if (left < 12) {
+      left = Math.max(
+        12,
+        Math.min(
+          window.innerWidth - cardW - 12,
+          rect.left + rect.width / 2 - cardW / 2
+        )
+      );
+      top = rect.bottom + pad;
+      if (top + cardH > window.innerHeight - 12) {
+        top = rect.top - cardH - pad;
+      }
+    }
+    top = Math.max(12, Math.min(window.innerHeight - cardH - 12, top));
+    el.style.left = `${Math.round(left)}px`;
+    el.style.top = `${Math.round(top)}px`;
+  }
   function decoratePosters(root = document) {
     if (currentSettings$2().showFilmMiniProfile === false) {
       clearAllPosterMarks();
@@ -12872,15 +13069,21 @@
     }
   }
   async function showForPoster(poster, { slug, title, year, posterHint, userHint }) {
-    var _a;
+    var _a, _b;
     const nestedInUserCard = Boolean((_a = poster.closest) == null ? void 0 : _a.call(poster, UMP_POPOVER_SELECTOR));
+    const nestedInPersonCard = Boolean((_b = poster.closest) == null ? void 0 : _b.call(poster, PMP_POPOVER_SELECTOR));
     if (nestedInUserCard) {
+      cancelCloseTimer$1();
+      hidePopover({ immediate: true });
+    } else if (nestedInPersonCard) {
       cancelCloseTimer();
+      hidePopover$1({ immediate: true });
     } else {
       hidePopover$1({ immediate: true });
+      hidePopover({ immediate: true });
     }
     const el = ensurePopover$2();
-    el.classList.toggle("lbp-fmp--nested", nestedInUserCard);
+    el.classList.toggle("lbp-fmp--nested", nestedInUserCard || nestedInPersonCard);
     state$3.activePoster = poster;
     state$3.activeSlug = slug;
     const seq = ++state$3.fetchSeq;
@@ -12987,23 +13190,37 @@
       showForPoster(poster, hit);
     }, FILM_HOVER_OPEN_MS);
   }
+  function nestedParentOf(poster) {
+    var _a, _b;
+    if (!poster) return "";
+    if ((_a = poster.closest) == null ? void 0 : _a.call(poster, UMP_POPOVER_SELECTOR)) return "user";
+    if ((_b = poster.closest) == null ? void 0 : _b.call(poster, PMP_POPOVER_SELECTOR)) return "person";
+    return "";
+  }
   function scheduleClose$2() {
     if (isContextMenuMode$2()) return;
     window.clearTimeout(state$3.openTimer);
     window.clearTimeout(state$3.closeTimer);
-    const wasNested = isOpenFromUserCard();
+    const nestedParent = nestedParentOf(state$3.activePoster);
     state$3.closeTimer = window.setTimeout(() => {
       hidePopover$2();
-      if (wasNested) requestCloseIfIdle();
+      if (nestedParent === "user") requestCloseIfIdle$1();
+      else if (nestedParent === "person") requestCloseIfIdle();
     }, FILM_HOVER_CLOSE_MS);
   }
   setPopoverLeaveHandler$2(scheduleClose$2);
   setPopoverEnterHandler$1(() => {
+    cancelCloseTimer$1();
     cancelCloseTimer();
   });
   function resolvePoster(target) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d;
     if (!target || target.nodeType !== 1) return null;
+    const pmpPoster = pmpPosterRoot(target);
+    if (pmpPoster) {
+      if (!isEligiblePoster(pmpPoster)) return null;
+      return markPoster(pmpPoster);
+    }
     const umpPoster = umpPosterRoot(target);
     if (umpPoster) {
       if (!isEligiblePoster(umpPoster)) return null;
@@ -13011,7 +13228,8 @@
     }
     if ((_a = target.closest) == null ? void 0 : _a.call(target, FMP_SKIP)) return null;
     if ((_b = target.closest) == null ? void 0 : _b.call(target, UMP_POPOVER_SELECTOR)) return null;
-    const poster = (_c = target.closest) == null ? void 0 : _c.call(target, POSTER_SELECTOR$1);
+    if ((_c = target.closest) == null ? void 0 : _c.call(target, PMP_POPOVER_SELECTOR)) return null;
+    const poster = (_d = target.closest) == null ? void 0 : _d.call(target, POSTER_SELECTOR$1);
     if (!poster || !isEligiblePoster(poster)) return null;
     return markPoster(poster);
   }
@@ -13021,16 +13239,19 @@
     }
   }
   function onPointerOver$2(event) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e;
     if (currentSettings$2().showFilmMiniProfile === false) return;
     const hit = resolvePoster(event.target);
     if (!hit) return;
     if ((_b = (_a = hit.poster).closest) == null ? void 0 : _b.call(_a, UMP_POPOVER_SELECTOR)) {
+      cancelCloseTimer$1();
+    }
+    if ((_d = (_c = hit.poster).closest) == null ? void 0 : _d.call(_c, PMP_POPOVER_SELECTOR)) {
       cancelCloseTimer();
     }
     warmPoster(hit);
     if (isContextMenuMode$2()) return;
-    if (hit.poster === state$3.activePoster && ((_c = state$3.popoverEl) == null ? void 0 : _c.classList.contains("is-open"))) {
+    if (hit.poster === state$3.activePoster && ((_e = state$3.popoverEl) == null ? void 0 : _e.classList.contains("is-open"))) {
       window.clearTimeout(state$3.closeTimer);
       return;
     }
@@ -13228,39 +13449,6 @@
     inFlight$1.set(path, task);
     return task;
   }
-  const POPOVER_ID = "lbp-person-mini-profile";
-  const HOVER_ATTR = "data-lbp-pmp-hover";
-  const PMP_SKIP = `#${POPOVER_ID}, .lbp-pmp, .lbp-settings-dock`;
-  const TRIGGER_SELECTOR = "a.lbp-cast-card[href], a.lbp-crew-card[href]";
-  const DEFAULT_SETTINGS_FALLBACK = {
-    showPersonMiniProfile: true,
-    fmpOpenMode: "hover",
-    pmpShowBio: true,
-    pmpShowProgress: true,
-    pmpShowRecent: true,
-    pmpShowBest: true,
-    cacheHours: 24,
-    cachePersonMiniProfile: true
-  };
-  const state$1 = {
-    settingsRef: null,
-    bound: false,
-    openTimer: 0,
-    closeTimer: 0,
-    leaveTimer: 0,
-    leaveHandler: null,
-    activeTrigger: null,
-    activePath: "",
-    popoverEl: null,
-    fetchSeq: 0,
-    personFetches: /* @__PURE__ */ new Map()
-  };
-  function currentSettings() {
-    return state$1.settingsRef || DEFAULT_SETTINGS_FALLBACK;
-  }
-  function setSettingsRef(settings2) {
-    state$1.settingsRef = settings2 || currentSettings();
-  }
   function ensurePersonFetch(personPath) {
     const parsed = parsePersonPath(personPath);
     if (!parsed) return Promise.resolve(null);
@@ -13280,127 +13468,6 @@
     });
     state$1.personFetches.set(key, pending);
     return pending;
-  }
-  let onPopoverLeave = null;
-  let onPopoverEnter = null;
-  function setPopoverLeaveHandler(handler) {
-    onPopoverLeave = handler;
-  }
-  function setPopoverEnterHandler(handler) {
-    onPopoverEnter = handler;
-  }
-  function ensurePopover() {
-    if (state$1.popoverEl && document.body.contains(state$1.popoverEl)) {
-      return state$1.popoverEl;
-    }
-    state$1.popoverEl = document.createElement("div");
-    state$1.popoverEl.id = POPOVER_ID;
-    state$1.popoverEl.className = "lbp-pmp";
-    state$1.popoverEl.setAttribute("role", "dialog");
-    state$1.popoverEl.setAttribute("aria-hidden", "true");
-    state$1.popoverEl.addEventListener("pointerenter", () => {
-      window.clearTimeout(state$1.closeTimer);
-      onPopoverEnter == null ? void 0 : onPopoverEnter();
-    });
-    state$1.popoverEl.addEventListener("pointerleave", (event) => {
-      var _a, _b;
-      const related = event.relatedTarget;
-      if (related && (state$1.popoverEl.contains(related) || ((_b = (_a = state$1.activeTrigger) == null ? void 0 : _a.contains) == null ? void 0 : _b.call(_a, related)))) {
-        return;
-      }
-      onPopoverLeave == null ? void 0 : onPopoverLeave();
-    });
-    document.body.appendChild(state$1.popoverEl);
-    return state$1.popoverEl;
-  }
-  function finishHidePopover() {
-    var _a, _b;
-    window.clearTimeout(state$1.leaveTimer);
-    if (state$1.popoverEl && state$1.leaveHandler) {
-      state$1.popoverEl.removeEventListener("transitionend", state$1.leaveHandler);
-      state$1.leaveHandler = null;
-    }
-    if (!state$1.popoverEl) return;
-    state$1.popoverEl.classList.remove(
-      "is-open",
-      "is-leaving",
-      "is-loading",
-      "is-ready"
-    );
-    state$1.popoverEl.setAttribute("aria-hidden", "true");
-    state$1.popoverEl.innerHTML = "";
-    (_b = (_a = state$1.activeTrigger) == null ? void 0 : _a.removeAttribute) == null ? void 0 : _b.call(_a, HOVER_ATTR);
-    state$1.activeTrigger = null;
-    state$1.activePath = "";
-  }
-  function hidePopover({ immediate = false } = {}) {
-    if (!state$1.popoverEl) return;
-    window.clearTimeout(state$1.leaveTimer);
-    if (state$1.leaveHandler) {
-      state$1.popoverEl.removeEventListener("transitionend", state$1.leaveHandler);
-      state$1.leaveHandler = null;
-    }
-    const wasOpen = state$1.popoverEl.classList.contains("is-open");
-    if (immediate || !wasOpen) {
-      finishHidePopover();
-      return;
-    }
-    state$1.popoverEl.classList.add("is-leaving");
-    state$1.popoverEl.classList.remove("is-open", "is-loading", "is-ready");
-    state$1.popoverEl.setAttribute("aria-hidden", "true");
-    state$1.leaveHandler = (event) => {
-      if (event.target !== state$1.popoverEl) return;
-      if (event.propertyName !== "opacity" && event.propertyName !== "transform") {
-        return;
-      }
-      finishHidePopover();
-    };
-    state$1.popoverEl.addEventListener("transitionend", state$1.leaveHandler);
-    state$1.leaveTimer = window.setTimeout(finishHidePopover, FILM_LEAVE_MS);
-  }
-  function openPopover(el) {
-    window.clearTimeout(state$1.leaveTimer);
-    if (state$1.leaveHandler) {
-      el.removeEventListener("transitionend", state$1.leaveHandler);
-      state$1.leaveHandler = null;
-    }
-    el.classList.remove("is-leaving");
-    if (!el.classList.contains("is-open")) {
-      void el.offsetWidth;
-    }
-    el.classList.add("is-open");
-    el.setAttribute("aria-hidden", "false");
-    requestAnimationFrame(() => {
-      el.classList.add("is-ready");
-    });
-  }
-  function positionPopover(anchor) {
-    const el = ensurePopover();
-    const rect = anchor.getBoundingClientRect();
-    const pad = 10;
-    const cardW = el.offsetWidth || 340;
-    const cardH = el.offsetHeight || 420;
-    let left = rect.right + pad;
-    let top = rect.top + rect.height / 2 - cardH / 2;
-    if (left + cardW > window.innerWidth - 12) {
-      left = rect.left - cardW - pad;
-    }
-    if (left < 12) {
-      left = Math.max(
-        12,
-        Math.min(
-          window.innerWidth - cardW - 12,
-          rect.left + rect.width / 2 - cardW / 2
-        )
-      );
-      top = rect.bottom + pad;
-      if (top + cardH > window.innerHeight - 12) {
-        top = rect.top - cardH - pad;
-      }
-    }
-    top = Math.max(12, Math.min(window.innerHeight - cardH - 12, top));
-    el.style.left = `${Math.round(left)}px`;
-    el.style.top = `${Math.round(top)}px`;
   }
   const POSTER_LIMIT = 4;
   function skelBone$1(extraClass = "") {
@@ -13734,11 +13801,23 @@
       state$1.popoverEl.classList.remove("is-leaving");
     }
     state$1.openTimer = window.setTimeout(() => {
+      state$1.openedByKeyboard = false;
       void showForTrigger(trigger, hit);
     }, FILM_HOVER_OPEN_MS);
   }
   function scheduleClose$1() {
+    var _a, _b, _c;
     if (isContextMenuMode$1()) return;
+    if (state$1.openedByKeyboard && (((_b = (_a = state$1.activeTrigger) == null ? void 0 : _a.contains) == null ? void 0 : _b.call(_a, document.activeElement)) || ((_c = state$1.popoverEl) == null ? void 0 : _c.contains(document.activeElement)))) {
+      return;
+    }
+    window.clearTimeout(state$1.openTimer);
+    window.clearTimeout(state$1.closeTimer);
+    state$1.closeTimer = window.setTimeout(() => {
+      hidePopover();
+    }, FILM_HOVER_CLOSE_MS);
+  }
+  function scheduleFocusClose() {
     window.clearTimeout(state$1.openTimer);
     window.clearTimeout(state$1.closeTimer);
     state$1.closeTimer = window.setTimeout(() => {
@@ -13795,6 +13874,7 @@
     if (hit.trigger === state$1.activeTrigger && ((_b = state$1.popoverEl) == null ? void 0 : _b.classList.contains("is-open"))) {
       return;
     }
+    state$1.openedByKeyboard = false;
     void showForTrigger(hit.trigger, hit);
   }
   function onDocumentPointerDown$1(event) {
@@ -13805,13 +13885,117 @@
     if (event.button === 2 && resolveTrigger(event.target)) return;
     hidePopover();
   }
+  function onFocusIn(event) {
+    var _a, _b, _c;
+    if (currentSettings().showPersonMiniProfile === false) return;
+    const target = event.target;
+    if (!target || target.nodeType !== 1) return;
+    if ((_a = state$1.popoverEl) == null ? void 0 : _a.contains(target)) {
+      window.clearTimeout(state$1.closeTimer);
+      state$1.openedByKeyboard = true;
+      return;
+    }
+    if ((_b = target.closest) == null ? void 0 : _b.call(target, PMP_SKIP)) return;
+    const hit = resolveTrigger(target);
+    if (!hit) return;
+    if (state$1.suppressFocusOpenFor === hit.trigger) {
+      state$1.suppressFocusOpenFor = null;
+      return;
+    }
+    if (hit.trigger === state$1.activeTrigger && ((_c = state$1.popoverEl) == null ? void 0 : _c.classList.contains("is-open"))) {
+      window.clearTimeout(state$1.closeTimer);
+      return;
+    }
+    window.clearTimeout(state$1.closeTimer);
+    window.clearTimeout(state$1.openTimer);
+    state$1.openedByKeyboard = true;
+    void showForTrigger(hit.trigger, hit);
+  }
+  function onFocusOut(event) {
+    var _a, _b, _c;
+    if (currentSettings().showPersonMiniProfile === false) return;
+    if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
+    const trigger = state$1.activeTrigger;
+    const related = event.relatedTarget;
+    if (related && (((_b = trigger == null ? void 0 : trigger.contains) == null ? void 0 : _b.call(trigger, related)) || trigger === related || ((_c = state$1.popoverEl) == null ? void 0 : _c.contains(related)))) {
+      return;
+    }
+    scheduleFocusClose();
+  }
+  function focusablesInPopover() {
+    if (!state$1.popoverEl) return [];
+    return [
+      ...state$1.popoverEl.querySelectorAll(
+        "a[href], button, input, select, textarea, [tabindex]"
+      )
+    ].filter(
+      (el) => !el.disabled && el.tabIndex >= 0 && el.getClientRects().length > 0
+    );
+  }
+  function moveFocusOutsideTrigger(trigger, direction) {
+    if (!(trigger == null ? void 0 : trigger.isConnected)) return;
+    const selector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+    const items = [...document.querySelectorAll(selector)].filter(
+      (el) => {
+        var _a;
+        return el.tabIndex >= 0 && el.getClientRects().length > 0 && !((_a = state$1.popoverEl) == null ? void 0 : _a.contains(el));
+      }
+    );
+    const index = items.indexOf(trigger);
+    if (index < 0) return;
+    const next = items[index + direction];
+    next == null ? void 0 : next.focus({ preventScroll: true });
+  }
   function onDocumentKeydown$1(event) {
     var _a;
-    if (!isContextMenuMode$1()) return;
-    if (event.key !== "Escape") return;
+    if (currentSettings().showPersonMiniProfile === false) return;
     if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
-    event.preventDefault();
-    hidePopover();
+    const key = event.key;
+    if (key === "Escape") {
+      event.preventDefault();
+      const trigger2 = state$1.activeTrigger;
+      const shouldRestore = state$1.openedByKeyboard || Boolean(state$1.popoverEl.contains(document.activeElement));
+      hidePopover({ immediate: true });
+      if (shouldRestore && (trigger2 == null ? void 0 : trigger2.isConnected)) {
+        const needsFocus = document.activeElement !== trigger2;
+        if (needsFocus) state$1.suppressFocusOpenFor = trigger2;
+        trigger2.focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (key !== "Tab") return;
+    const trigger = state$1.activeTrigger;
+    if (!trigger) return;
+    const active2 = document.activeElement;
+    const insidePopover = state$1.popoverEl.contains(active2);
+    if (active2 === trigger || trigger.contains(active2)) {
+      if (event.shiftKey) {
+        hidePopover({ immediate: true });
+        return;
+      }
+      const links2 = focusablesInPopover();
+      if (links2.length) {
+        event.preventDefault();
+        links2[0].focus({ preventScroll: true });
+      }
+      return;
+    }
+    if (!insidePopover) return;
+    const links = focusablesInPopover();
+    const index = links.indexOf(active2);
+    if (index < 0) return;
+    if (event.shiftKey && index === 0) {
+      event.preventDefault();
+      const triggerEl = trigger;
+      hidePopover({ immediate: true });
+      moveFocusOutsideTrigger(triggerEl, -1);
+      return;
+    }
+    if (!event.shiftKey && index === links.length - 1) {
+      event.preventDefault();
+      hidePopover({ immediate: true });
+      moveFocusOutsideTrigger(trigger, 1);
+    }
   }
   function onScrollOrResize$1() {
     var _a;
@@ -13837,6 +14021,8 @@
     document.addEventListener("pointerout", onPointerOut$1, true);
     document.addEventListener("contextmenu", onContextMenu$1, true);
     document.addEventListener("pointerdown", onDocumentPointerDown$1, true);
+    document.addEventListener("focusin", onFocusIn, true);
+    document.addEventListener("focusout", onFocusOut, true);
     document.addEventListener("keydown", onDocumentKeydown$1, true);
     window.addEventListener("scroll", onScrollOrResize$1, true);
     window.addEventListener("resize", onScrollOrResize$1);
