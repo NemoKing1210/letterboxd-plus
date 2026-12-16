@@ -1,5 +1,6 @@
 import { readCache, writeCache } from '../core/cache.js';
 import {
+  loadFilmPosterUrl,
   loadPersonBaseSummary,
   loadPersonPageHtml,
   parsePersonFilms,
@@ -18,7 +19,7 @@ export function personMiniCacheKey(personPath) {
     : String(personPath || '')
         .trim()
         .toLowerCase();
-  return `person:mini:v1:${key}`;
+  return `person:mini:v2:${key}`;
 }
 
 export function peekCachedPersonMiniProfile(personPath, cacheHours) {
@@ -78,6 +79,42 @@ export function deriveRecentFilms(
     .map(({ film }) => film);
 }
 
+async function resolveFilmPosters(films) {
+  const bySlug = new Map();
+  for (const film of films) {
+    if (!film?.slug) continue;
+    const existing = bySlug.get(film.slug);
+    if (!existing) {
+      bySlug.set(film.slug, {
+        posterUrl: film.posterUrl || '',
+        posterKey: film.posterKey || '',
+      });
+    } else {
+      if (!existing.posterUrl && film.posterUrl) {
+        existing.posterUrl = film.posterUrl;
+      }
+      if (!existing.posterKey && film.posterKey) {
+        existing.posterKey = film.posterKey;
+      }
+    }
+  }
+  const entries = [...bySlug.entries()];
+  await Promise.all(
+    entries.map(async ([slug, entry]) => {
+      if (!entry.posterUrl) {
+        entry.posterUrl = await loadFilmPosterUrl(slug, entry.posterKey);
+      }
+    }),
+  );
+  const resolved = new Map(entries.map(([slug, entry]) => [slug, entry.posterUrl]));
+  for (const film of films) {
+    if (!film) continue;
+    const url = resolved.get(film.slug);
+    if (url) film.posterUrl = url;
+    delete film.posterKey;
+  }
+}
+
 function parseRatingPageFilms(html) {
   const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
   if (
@@ -121,6 +158,11 @@ export async function fetchPersonMiniProfile(
       });
       topRated = null;
     }
+
+    await resolveFilmPosters([
+      ...recent,
+      ...(Array.isArray(topRated) ? topRated : []),
+    ]);
 
     const profile = {
       path: base.path,

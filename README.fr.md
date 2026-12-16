@@ -30,7 +30,7 @@ Compatible avec [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) et les autres gestionnaires qui prennent en
 charge le bloc de métadonnées `// ==UserScript==`.
 
-> **Statut :** `0.27.0`. Inclut les notes, les distributions et équipes
+> **Statut :** `0.27.1`. Inclut les notes, les distributions et équipes
 > enrichies, les mini-fiches de films, de membres et de distribution et équipe,
 > la traduction, le contrôle du cache et une interface en sept langues. D'autres améliorations de
 > Letterboxd peuvent être ajoutées comme modules indépendants.

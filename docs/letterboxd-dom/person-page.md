@@ -61,7 +61,8 @@ logged-in viewers.
 | Full title | `data-item-full-display-name` / `data-item-name` | `.frame-title` text | high | Format `Title (Year)` |
 | Year | trailing `(YYYY)` in full title | — | high | Numeric release year; may be future for upcoming credits |
 | Role label | `li.griditem[data-original-title]` | — | medium | Actor pages include `Title (Year) as Character`; text is localized |
-| Poster URL | `img.image[src]` / `srcset` | `data-src` | medium | Ignore `empty-poster` placeholder URLs (`s.ltrbxd.com/static/img/empty-poster-…`) |
+| Poster URL | `img.image[src]` / `srcset` after hydration | `data-src` | medium | Raw HTML often only has the `empty-poster` placeholder; resolve selected films via the lazy-poster endpoint below |
+| Poster cache key | `data-resolvable-poster-path` JSON `cacheBustingKey` | `data-cache-busting-key` | medium | Query key for `/film/{slug}/poster/std/150/?k=…`, which returns JSON `{ url, url2x }` with real CDN poster URLs |
 | Detail endpoint | `data-details-endpoint` | `/film/{slug}/json/` | medium | Used by other film-card features, not the person card |
 
 ## 5. Sorting routes
@@ -96,3 +97,7 @@ best-rated list without scores.
 - Recent films are derived from the filmography years locally; `/by/rating/`
   is an extra request only used for the best-rated list. A failed sorted-page
   request must not be cached as an empty best-rated list.
+- Raw filmography HTML carries lazy poster placeholders, not final CDN poster
+  URLs. Resolve only the selected recent/best films through
+  `/film/{slug}/poster/std/150/?k={cacheBustingKey}` (JSON `url` / `url2x`)
+  and ignore `empty-poster` placeholder URLs.

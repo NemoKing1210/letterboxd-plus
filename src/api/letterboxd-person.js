@@ -4,6 +4,8 @@ const MAX_CONCURRENT_REQUESTS = 3;
 const ALLOWED_IMAGE_HOSTS = new Set(['a.ltrbxd.com', 'image.tmdb.org']);
 const BIO_MAX = 180;
 const BASE_CACHE_LIMIT = 40;
+const POSTER_REQUEST_TIMEOUT_MS = 6_000;
+const FILM_SLUG_RE = /^[a-z0-9-]+$/i;
 
 /**
  * First path segments that are never Letterboxd person credit pages
@@ -107,17 +109,18 @@ function parseLoadablePath(value) {
   return parsePersonPath(raw);
 }
 
-async function requestPersonHtml(path) {
+async function requestSameOriginText(
+  path,
+  accept = 'text/html,application/xhtml+xml',
+  timeoutMs = REQUEST_TIMEOUT_MS,
+) {
   const controller = new AbortController();
-  const timeoutId = window.setTimeout(
-    () => controller.abort(),
-    REQUEST_TIMEOUT_MS,
-  );
+  const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
   try {
     const response = await fetch(new URL(path, window.location.origin).href, {
       cache: 'default',
       credentials: 'same-origin',
-      headers: { Accept: 'text/html,application/xhtml+xml' },
+      headers: { Accept: accept },
       signal: controller.signal,
     });
     if (!response.ok) {
@@ -134,7 +137,37 @@ export function loadPersonPageHtml(path) {
   if (!parsed) {
     return Promise.reject(new Error('Invalid Letterboxd person URL.'));
   }
-  return enqueue(() => requestPersonHtml(parsed.path));
+  return enqueue(() =>
+    requestSameOriginText(parsed.path, 'text/html,application/xhtml+xml'),
+  );
+}
+
+/**
+ * Resolve a film poster URL from Letterboxd's lazy-poster JSON endpoint.
+ * Raw person HTML only carries the empty-poster placeholder; the browser
+ * hydrates real CDN URLs from this endpoint after boot.
+ */
+export function loadFilmPosterUrl(slug, posterKey = '') {
+  const cleanSlug = String(slug || '')
+    .trim()
+    .toLowerCase();
+  if (!FILM_SLUG_RE.test(cleanSlug)) return Promise.resolve('');
+  const key = String(posterKey || '').trim();
+  const query = key ? `?k=${encodeURIComponent(key)}` : '';
+  const path = `/film/${encodeURIComponent(cleanSlug)}/poster/std/150/${query}`;
+  return enqueue(() =>
+    requestSameOriginText(path, 'application/json', POSTER_REQUEST_TIMEOUT_MS),
+  )
+    .then((text) => {
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch {
+        return '';
+      }
+      return allowedPosterUrl(data?.url) || allowedPosterUrl(data?.url2x) || '';
+    })
+    .catch(() => '');
 }
 
 function textOf(el) {
@@ -287,6 +320,20 @@ function parseFilmPosterUrl(root) {
   return '';
 }
 
+function parseFilmPosterKey(root) {
+  const rawPath = root.getAttribute('data-resolvable-poster-path') || '';
+  if (rawPath) {
+    try {
+      const data = JSON.parse(rawPath);
+      const key = String(data?.cacheBustingKey || '').trim();
+      if (key) return key;
+    } catch {
+      /* ignore malformed poster metadata */
+    }
+  }
+  return String(root.getAttribute('data-cache-busting-key') || '').trim();
+}
+
 function parseFilmLink(raw, slug) {
   const fallback = `/film/${encodeURIComponent(slug)}/`;
   try {
@@ -338,7 +385,14 @@ export function parsePersonFilms(doc, limit = Infinity) {
       slug,
     );
     seen.add(slug);
-    out.push({ slug, title, year, posterUrl, link });
+    out.push({
+      slug,
+      title,
+      year,
+      posterUrl,
+      link,
+      posterKey: parseFilmPosterKey(root),
+    });
   }
   return out;
 }

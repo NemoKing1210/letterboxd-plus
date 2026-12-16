@@ -2,6 +2,17 @@
 
 All notable changes to Letterboxd Plus are documented in this file.
 
+## [0.27.1] - 2026-12-16
+
+### Fixed
+
+- Resolve real film poster URLs for Cast & crew mini-cards from Letterboxd's
+  lazy-poster JSON endpoint (`/film/{slug}/poster/std/150/`), because raw
+  person HTML only contains empty-poster placeholders.
+- Bump the person mini-card cache key to `person:mini:v2:` so profiles cached
+  with blank posters refresh automatically; legacy `v1` entries remain
+  classified under the Cache tab for cleanup.
+
 ## [0.27.0] - 2026-12-16
 
 ### Added

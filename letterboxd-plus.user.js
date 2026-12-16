@@ -7,7 +7,7 @@
 // @name:fr            Letterboxd Plus
 // @name:zh-CN         Letterboxd Plus
 // @namespace          https://github.com/NemoKing1210/letterboxd-plus
-// @version            0.27.0
+// @version            0.27.1
 // @author             NemoKing1210
 // @description        Adds external ratings, film hover mini-cards, and enhanced cast to Letterboxd
 // @description:ru     Добавляет в Letterboxd внешние рейтинги, мини-карточки фильмов и карточки актёров
@@ -6305,7 +6305,7 @@
   var _GM_registerMenuCommand = /* @__PURE__ */ (() => typeof GM_registerMenuCommand != "undefined" ? GM_registerMenuCommand : void 0)();
   var _GM_setValue = /* @__PURE__ */ (() => typeof GM_setValue != "undefined" ? GM_setValue : void 0)();
   var _GM_xmlhttpRequest = /* @__PURE__ */ (() => typeof GM_xmlhttpRequest != "undefined" ? GM_xmlhttpRequest : void 0)();
-  const version = "0.27.0";
+  const version = "0.27.1";
   const pkg = {
     version
   };
@@ -6534,6 +6534,8 @@
   const ALLOWED_IMAGE_HOSTS = /* @__PURE__ */ new Set(["a.ltrbxd.com", "image.tmdb.org"]);
   const BIO_MAX$1 = 180;
   const BASE_CACHE_LIMIT = 40;
+  const POSTER_REQUEST_TIMEOUT_MS = 6e3;
+  const FILM_SLUG_RE = /^[a-z0-9-]+$/i;
   const NON_PERSON_ROOTS = /* @__PURE__ */ new Set([
     "about",
     "activity",
@@ -6614,17 +6616,14 @@
     }
     return parsePersonPath(raw);
   }
-  async function requestPersonHtml(path) {
+  async function requestSameOriginText(path, accept = "text/html,application/xhtml+xml", timeoutMs = REQUEST_TIMEOUT_MS) {
     const controller = new AbortController();
-    const timeoutId = window.setTimeout(
-      () => controller.abort(),
-      REQUEST_TIMEOUT_MS
-    );
+    const timeoutId = window.setTimeout(() => controller.abort(), timeoutMs);
     try {
       const response = await fetch(new URL(path, window.location.origin).href, {
         cache: "default",
         credentials: "same-origin",
-        headers: { Accept: "text/html,application/xhtml+xml" },
+        headers: { Accept: accept },
         signal: controller.signal
       });
       if (!response.ok) {
@@ -6640,7 +6639,27 @@
     if (!parsed) {
       return Promise.reject(new Error("Invalid Letterboxd person URL."));
     }
-    return enqueue(() => requestPersonHtml(parsed.path));
+    return enqueue(
+      () => requestSameOriginText(parsed.path, "text/html,application/xhtml+xml")
+    );
+  }
+  function loadFilmPosterUrl(slug, posterKey = "") {
+    const cleanSlug = String(slug || "").trim().toLowerCase();
+    if (!FILM_SLUG_RE.test(cleanSlug)) return Promise.resolve("");
+    const key = String(posterKey || "").trim();
+    const query = key ? `?k=${encodeURIComponent(key)}` : "";
+    const path = `/film/${encodeURIComponent(cleanSlug)}/poster/std/150/${query}`;
+    return enqueue(
+      () => requestSameOriginText(path, "application/json", POSTER_REQUEST_TIMEOUT_MS)
+    ).then((text) => {
+      let data;
+      try {
+        data = JSON.parse(text);
+      } catch (e) {
+        return "";
+      }
+      return allowedPosterUrl(data == null ? void 0 : data.url) || allowedPosterUrl(data == null ? void 0 : data.url2x) || "";
+    }).catch(() => "");
   }
   function textOf$3(el) {
     return ((el == null ? void 0 : el.textContent) || "").replace(/\s+/g, " ").trim();
@@ -6768,6 +6787,18 @@
     }
     return "";
   }
+  function parseFilmPosterKey(root) {
+    const rawPath = root.getAttribute("data-resolvable-poster-path") || "";
+    if (rawPath) {
+      try {
+        const data = JSON.parse(rawPath);
+        const key = String((data == null ? void 0 : data.cacheBustingKey) || "").trim();
+        if (key) return key;
+      } catch (e) {
+      }
+    }
+    return String(root.getAttribute("data-cache-busting-key") || "").trim();
+  }
   function parseFilmLink(raw, slug) {
     const fallback = `/film/${encodeURIComponent(slug)}/`;
     try {
@@ -6801,7 +6832,14 @@
         slug
       );
       seen.add(slug);
-      out.push({ slug, title, year, posterUrl, link });
+      out.push({
+        slug,
+        title,
+        year,
+        posterUrl,
+        link,
+        posterKey: parseFilmPosterKey(root)
+      });
     }
     return out;
   }
@@ -9815,7 +9853,9 @@
     const key = String(logicalKey || "");
     if (key.startsWith("film:mini:v2:")) return "film";
     if (key.startsWith("user:mini:v1:")) return "user";
-    if (key.startsWith("person:mini:v1:")) return "person";
+    if (key.startsWith("person:mini:v1:") || key.startsWith("person:mini:v2:")) {
+      return "person";
+    }
     if (key.startsWith("rt:")) return "rt";
     if (key.startsWith("metacritic:")) return "metacritic";
     if (key.startsWith("gtx:")) return "gtx";
@@ -9865,7 +9905,7 @@
     }
     if (type === "person") {
       const name = String((value == null ? void 0 : value.name) || "").trim();
-      return name || logicalKey.replace(/^person:mini:v1:/, "");
+      return name || logicalKey.replace(/^person:mini:v\d+:/, "");
     }
     const idMatch = logicalKey.match(/^(?:rt|metacritic):tmdb:(\d+)$/i);
     if (idMatch) {
@@ -13496,7 +13536,7 @@
   function personMiniCacheKey(personPath) {
     const parsed = parsePersonPath(personPath);
     const key = parsed ? `${parsed.role.toLowerCase()}:${parsed.slug.toLowerCase()}` : String(personPath || "").trim().toLowerCase();
-    return `person:mini:v1:${key}`;
+    return `person:mini:v2:${key}`;
   }
   function peekCachedPersonMiniProfile(personPath, cacheHours) {
     const parsed = parsePersonPath(personPath);
@@ -13541,6 +13581,41 @@
     const pool = released.length ? released : withYear.length ? withYear : indexed;
     return pool.slice().sort(byYearDesc).slice(0, limit).map(({ film }) => film);
   }
+  async function resolveFilmPosters(films) {
+    const bySlug = /* @__PURE__ */ new Map();
+    for (const film of films) {
+      if (!(film == null ? void 0 : film.slug)) continue;
+      const existing = bySlug.get(film.slug);
+      if (!existing) {
+        bySlug.set(film.slug, {
+          posterUrl: film.posterUrl || "",
+          posterKey: film.posterKey || ""
+        });
+      } else {
+        if (!existing.posterUrl && film.posterUrl) {
+          existing.posterUrl = film.posterUrl;
+        }
+        if (!existing.posterKey && film.posterKey) {
+          existing.posterKey = film.posterKey;
+        }
+      }
+    }
+    const entries = [...bySlug.entries()];
+    await Promise.all(
+      entries.map(async ([slug, entry]) => {
+        if (!entry.posterUrl) {
+          entry.posterUrl = await loadFilmPosterUrl(slug, entry.posterKey);
+        }
+      })
+    );
+    const resolved = new Map(entries.map(([slug, entry]) => [slug, entry.posterUrl]));
+    for (const film of films) {
+      if (!film) continue;
+      const url = resolved.get(film.slug);
+      if (url) film.posterUrl = url;
+      delete film.posterKey;
+    }
+  }
   function parseRatingPageFilms(html) {
     const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
     if (!doc.querySelector(
@@ -13574,6 +13649,10 @@
         });
         topRated = null;
       }
+      await resolveFilmPosters([
+        ...recent,
+        ...Array.isArray(topRated) ? topRated : []
+      ]);
       const profile = {
         path: base.path,
         role: base.role,

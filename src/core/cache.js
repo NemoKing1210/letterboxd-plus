@@ -46,7 +46,9 @@ export function classifyCacheKey(logicalKey) {
   const key = String(logicalKey || '');
   if (key.startsWith('film:mini:v2:')) return 'film';
   if (key.startsWith('user:mini:v1:')) return 'user';
-  if (key.startsWith('person:mini:v1:')) return 'person';
+  if (key.startsWith('person:mini:v1:') || key.startsWith('person:mini:v2:')) {
+    return 'person';
+  }
   if (key.startsWith('rt:')) return 'rt';
   if (key.startsWith('metacritic:')) return 'metacritic';
   if (key.startsWith('gtx:')) return 'gtx';
@@ -102,7 +104,7 @@ function labelForEntry(type, logicalKey, value, titles) {
 
   if (type === 'person') {
     const name = String(value?.name || '').trim();
-    return name || logicalKey.replace(/^person:mini:v1:/, '');
+    return name || logicalKey.replace(/^person:mini:v\d+:/, '');
   }
 
   const idMatch = logicalKey.match(/^(?:rt|metacritic):tmdb:(\d+)$/i);
