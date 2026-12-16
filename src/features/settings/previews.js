@@ -255,6 +255,55 @@ export function previewFilmCardHtml(draft) {
   `;
 }
 
+export function previewPersonCardHtml(draft) {
+  const openMode = t(
+    FMP_OPEN_MODE_I18N[
+      draft.fmpOpenMode === 'contextmenu' ? 'contextmenu' : 'hover'
+    ],
+  );
+  const posterCells = ['is-a', 'is-b', 'is-c', 'is-d']
+    .map((cls) => `<span class="${cls}"></span>`)
+    .join('');
+  return `
+    <section class="lbp-preview lbp-preview--person-card" data-lbp-preview="person-card" aria-label="${escapeAttr(t('previewPersonCardTitle'))}">
+      ${previewHead(`<span>${escapeHtml(t('previewPersonCardTitle'))}</span>`)}
+      <div class="lbp-preview__stage lbp-preview__stage--card">
+        <div class="lbp-pmp-demo" data-lbp-preview-dim-when-off="showPersonMiniProfile" data-lbp-preview-sample="showPersonMiniProfile" aria-hidden="true">
+          <div class="lbp-pmp-demo__hero">
+            <span class="lbp-pmp-demo__portrait">TH</span>
+            <div class="lbp-pmp-demo__identity">
+              <strong>Tom Hanks</strong>
+              <small>Actor · Filmmaker</small>
+            </div>
+          </div>
+          <p class="lbp-pmp-demo__bio" data-lbp-preview-toggle="pmpShowBio">Thomas Jeffrey Hanks is an American actor and filmmaker known for both his comedic and dramatic roles.</p>
+          <div class="lbp-pmp-demo__progress" data-lbp-preview-toggle="pmpShowProgress">
+            <div class="lbp-pmp-demo__progress-head">
+              <span>${escapeHtml(t('miniPersonWatched', { count: formatNumber(8), total: formatNumber(193) }))}</span>
+              <b>4%</b>
+            </div>
+            <span class="lbp-pmp-demo__progress-bar"><i style="width: 4%"></i></span>
+          </div>
+          <div class="lbp-pmp-demo__section" data-lbp-preview-toggle="pmpShowRecent">
+            <span class="lbp-pmp-demo__section-title">${escapeHtml(t('miniPersonRecent'))}</span>
+            <div class="lbp-pmp-demo__posters">${posterCells}</div>
+          </div>
+          <div class="lbp-pmp-demo__section" data-lbp-preview-toggle="pmpShowBest">
+            <span class="lbp-pmp-demo__section-title">${escapeHtml(t('miniPersonBest'))}</span>
+            <div class="lbp-pmp-demo__posters">${posterCells}</div>
+          </div>
+          <div class="lbp-pmp-demo__foot">
+            <span>${escapeHtml(t('miniPersonOpen'))}</span>
+            <span data-lbp-preview-open-mode="person" data-lbp-preview-sample="fmpOpenMode">${escapeHtml(openMode)}</span>
+          </div>
+        </div>
+        ${offOverlay('showPersonMiniProfile')}
+      </div>
+      ${previewSpotHint()}
+    </section>
+  `;
+}
+
 export function previewUserCardHtml(draft) {
   return `
     <section class="lbp-preview lbp-preview--user-card" data-lbp-preview="user-card" aria-label="${escapeAttr(t('previewUserCardTitle'))}">

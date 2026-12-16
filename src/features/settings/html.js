@@ -25,6 +25,7 @@ const ABOUT_FEATURES = Object.freeze([
   { titleKey: 'filmGroupCast', hintKey: 'filmGroupCastHint' },
   { titleKey: 'showFilmMiniProfile', hintKey: 'showFilmMiniProfileHint' },
   { titleKey: 'showUserMiniProfile', hintKey: 'showUserMiniProfileHint' },
+  { titleKey: 'showPersonMiniProfile', hintKey: 'showPersonMiniProfileHint' },
   { titleKey: 'showTranslate', hintKey: 'showTranslateHint' },
   { titleKey: 'cacheGroupUsage', hintKey: 'cacheDescription' },
 ]);

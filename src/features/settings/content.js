@@ -27,6 +27,7 @@ import {
   previewFilmCardHtml,
   previewFilmPageHtml,
   previewGeneralHtml,
+  previewPersonCardHtml,
   previewTranslateHtml,
   previewUserCardHtml,
 } from './previews.js';
@@ -279,6 +280,52 @@ function filmPanel(draft) {
             draft.fmpShowQuickLinks,
             t('fmpShowQuickLinks'),
             t('fmpShowQuickLinksHint'),
+          ),
+        ),
+      ),
+    )}
+    ${sectionHtml(
+      'filmSectionPersonCard',
+      previewPersonCardHtml(draft),
+      groupHtml(
+        'personCardGroupBehavior',
+        'personCardGroupBehaviorHint',
+        listHtml(
+          switchHtml(
+            'showPersonMiniProfile',
+            draft.showPersonMiniProfile,
+            t('showPersonMiniProfile'),
+            t('showPersonMiniProfileHint'),
+          ),
+        ),
+      ),
+      groupHtml(
+        'personCardGroupContent',
+        'personCardGroupContentHint',
+        listHtml(
+          switchHtml(
+            'pmpShowBio',
+            draft.pmpShowBio,
+            t('pmpShowBio'),
+            t('pmpShowBioHint'),
+          ),
+          switchHtml(
+            'pmpShowProgress',
+            draft.pmpShowProgress,
+            t('pmpShowProgress'),
+            t('pmpShowProgressHint'),
+          ),
+          switchHtml(
+            'pmpShowRecent',
+            draft.pmpShowRecent,
+            t('pmpShowRecent'),
+            t('pmpShowRecentHint'),
+          ),
+          switchHtml(
+            'pmpShowBest',
+            draft.pmpShowBest,
+            t('pmpShowBest'),
+            t('pmpShowBestHint'),
           ),
         ),
       ),

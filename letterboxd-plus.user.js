@@ -5439,7 +5439,8 @@
   "}\n",
   "\n",
   ".lbp-fmp-demo,\n",
-  ".lbp-ump-demo {\n",
+  ".lbp-ump-demo,\n",
+  ".lbp-pmp-demo {\n",
   "  background: #242b33;\n",
   "  border: 1px solid #3d4854;\n",
   "  border-radius: 3px;\n",
@@ -5730,7 +5731,8 @@
   "}\n",
   "\n",
   ".lbp-fmp-demo__foot,\n",
-  ".lbp-ump-demo__foot {\n",
+  ".lbp-ump-demo__foot,\n",
+  ".lbp-pmp-demo__foot {\n",
   "  border-top: 1px solid #3d4854;\n",
   "  color: #40bcf4;\n",
   "  display: flex;\n",
@@ -5742,7 +5744,8 @@
   "  padding-top: 7px;\n",
   "}\n",
   "\n",
-  ".lbp-ump-demo__foot span:last-child {\n",
+  ".lbp-ump-demo__foot span:last-child,\n",
+  ".lbp-pmp-demo__foot span:last-child {\n",
   "  color: #789;\n",
   "  font-weight: 600;\n",
   "}\n",
@@ -6134,6 +6137,139 @@
   "  min-width: 0;\n",
   "}\n",
   "\n",
+  "/* Person card mock ------------------------------------------------------- */\n",
+  "\n",
+  ".lbp-pmp-demo__hero {\n",
+  "  align-items: center;\n",
+  "  display: flex;\n",
+  "  gap: 9px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__portrait {\n",
+  "  align-items: center;\n",
+  "  background: linear-gradient(145deg, #4f6b8a 0%, #2c3d52 100%);\n",
+  "  border: 1px solid #5b7896;\n",
+  "  border-radius: 3px;\n",
+  "  color: #fff;\n",
+  "  display: flex;\n",
+  "  flex: none;\n",
+  "  font-size: 10px;\n",
+  "  font-weight: 800;\n",
+  "  height: 38px;\n",
+  "  justify-content: center;\n",
+  "  width: 27px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__identity {\n",
+  "  min-width: 0;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__identity strong {\n",
+  "  color: #fff;\n",
+  "  display: block;\n",
+  "  font-size: 12.5px;\n",
+  "  font-weight: 700;\n",
+  "  letter-spacing: -0.015em;\n",
+  "  line-height: 1.2;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__identity small {\n",
+  "  color: #789;\n",
+  "  display: block;\n",
+  "  font-size: 9px;\n",
+  "  margin-top: 2px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__bio {\n",
+  "  color: #c8d4dc;\n",
+  "  display: -webkit-box;\n",
+  "  font-size: 9.5px;\n",
+  "  line-height: 1.4;\n",
+  "  margin: 7px 0 0;\n",
+  "  overflow: hidden;\n",
+  "  -webkit-box-orient: vertical;\n",
+  "  -webkit-line-clamp: 3;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__progress {\n",
+  "  margin-top: 7px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__progress-head {\n",
+  "  align-items: baseline;\n",
+  "  color: #9ab;\n",
+  "  display: flex;\n",
+  "  font-size: 9px;\n",
+  "  font-variant-numeric: tabular-nums;\n",
+  "  justify-content: space-between;\n",
+  "  gap: 8px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__progress-head b {\n",
+  "  color: #789;\n",
+  "  font-size: 8.5px;\n",
+  "  font-weight: 700;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__progress-bar {\n",
+  "  background: #14181c;\n",
+  "  border: 1px solid #3d4854;\n",
+  "  border-radius: 2px;\n",
+  "  display: block;\n",
+  "  height: 5px;\n",
+  "  margin-top: 4px;\n",
+  "  overflow: hidden;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__progress-bar i {\n",
+  "  background: var(--lbp-green);\n",
+  "  display: block;\n",
+  "  height: 100%;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__section {\n",
+  "  margin-top: 8px;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__section-title {\n",
+  "  border-bottom: 1px solid #3d4854;\n",
+  "  color: #789;\n",
+  "  display: block;\n",
+  "  font-size: 8px;\n",
+  "  font-weight: 800;\n",
+  "  letter-spacing: 0.08em;\n",
+  "  line-height: 1.2;\n",
+  "  margin-bottom: 5px;\n",
+  "  padding-bottom: 3px;\n",
+  "  text-transform: uppercase;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__posters {\n",
+  "  display: grid;\n",
+  "  gap: 5px;\n",
+  "  grid-template-columns: repeat(4, minmax(0, 1fr));\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__posters span {\n",
+  "  aspect-ratio: 2 / 3;\n",
+  "  background: linear-gradient(150deg, #5a6f88 0%, #26313d 72%);\n",
+  "  border: 1px solid #3d4854;\n",
+  "  border-radius: 2px;\n",
+  "  display: block;\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__posters .is-b {\n",
+  "  background: linear-gradient(150deg, #6d5a78 0%, #2d2537 72%);\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__posters .is-c {\n",
+  "  background: linear-gradient(150deg, #4e7a6f 0%, #1f302d 72%);\n",
+  "}\n",
+  "\n",
+  ".lbp-pmp-demo__posters .is-d {\n",
+  "  background: linear-gradient(150deg, #80684f 0%, #32291f 72%);\n",
+  "}\n",
+  "\n",
   "@media (max-width: 420px) {\n",
   "  .lbp-ump-demo__stats {\n",
   "    grid-template-columns: repeat(3, minmax(0, 1fr));\n",
@@ -6143,6 +6279,7 @@
   "@media (prefers-reduced-motion: reduce) {\n",
   "  .lbp-fmp-demo,\n",
   "  .lbp-ump-demo,\n",
+  "  .lbp-pmp-demo,\n",
   "  .lbp-preview .is-sample {\n",
   "    animation: none !important;\n",
   "    transition: none !important;\n",
@@ -16357,6 +16494,7 @@
     { titleKey: "filmGroupCast", hintKey: "filmGroupCastHint" },
     { titleKey: "showFilmMiniProfile", hintKey: "showFilmMiniProfileHint" },
     { titleKey: "showUserMiniProfile", hintKey: "showUserMiniProfileHint" },
+    { titleKey: "showPersonMiniProfile", hintKey: "showPersonMiniProfileHint" },
     { titleKey: "showTranslate", hintKey: "showTranslateHint" },
     { titleKey: "cacheGroupUsage", hintKey: "cacheDescription" }
   ]);
@@ -16936,6 +17074,50 @@
     </section>
   `;
   }
+  function previewPersonCardHtml(draft) {
+    const openMode = t(
+      FMP_OPEN_MODE_I18N[draft.fmpOpenMode === "contextmenu" ? "contextmenu" : "hover"]
+    );
+    const posterCells = ["is-a", "is-b", "is-c", "is-d"].map((cls) => `<span class="${cls}"></span>`).join("");
+    return `
+    <section class="lbp-preview lbp-preview--person-card" data-lbp-preview="person-card" aria-label="${escapeAttr(t("previewPersonCardTitle"))}">
+      ${previewHead(`<span>${escapeHtml(t("previewPersonCardTitle"))}</span>`)}
+      <div class="lbp-preview__stage lbp-preview__stage--card">
+        <div class="lbp-pmp-demo" data-lbp-preview-dim-when-off="showPersonMiniProfile" data-lbp-preview-sample="showPersonMiniProfile" aria-hidden="true">
+          <div class="lbp-pmp-demo__hero">
+            <span class="lbp-pmp-demo__portrait">TH</span>
+            <div class="lbp-pmp-demo__identity">
+              <strong>Tom Hanks</strong>
+              <small>Actor · Filmmaker</small>
+            </div>
+          </div>
+          <p class="lbp-pmp-demo__bio" data-lbp-preview-toggle="pmpShowBio">Thomas Jeffrey Hanks is an American actor and filmmaker known for both his comedic and dramatic roles.</p>
+          <div class="lbp-pmp-demo__progress" data-lbp-preview-toggle="pmpShowProgress">
+            <div class="lbp-pmp-demo__progress-head">
+              <span>${escapeHtml(t("miniPersonWatched", { count: formatNumber(8), total: formatNumber(193) }))}</span>
+              <b>4%</b>
+            </div>
+            <span class="lbp-pmp-demo__progress-bar"><i style="width: 4%"></i></span>
+          </div>
+          <div class="lbp-pmp-demo__section" data-lbp-preview-toggle="pmpShowRecent">
+            <span class="lbp-pmp-demo__section-title">${escapeHtml(t("miniPersonRecent"))}</span>
+            <div class="lbp-pmp-demo__posters">${posterCells}</div>
+          </div>
+          <div class="lbp-pmp-demo__section" data-lbp-preview-toggle="pmpShowBest">
+            <span class="lbp-pmp-demo__section-title">${escapeHtml(t("miniPersonBest"))}</span>
+            <div class="lbp-pmp-demo__posters">${posterCells}</div>
+          </div>
+          <div class="lbp-pmp-demo__foot">
+            <span>${escapeHtml(t("miniPersonOpen"))}</span>
+            <span data-lbp-preview-open-mode="person" data-lbp-preview-sample="fmpOpenMode">${escapeHtml(openMode)}</span>
+          </div>
+        </div>
+        ${offOverlay("showPersonMiniProfile")}
+      </div>
+      ${previewSpotHint()}
+    </section>
+  `;
+  }
   function previewUserCardHtml(draft) {
     return `
     <section class="lbp-preview lbp-preview--user-card" data-lbp-preview="user-card" aria-label="${escapeAttr(t("previewUserCardTitle"))}">
@@ -17378,6 +17560,52 @@
           )
         )
       )
+    )}
+    ${sectionHtml(
+      "filmSectionPersonCard",
+      previewPersonCardHtml(draft),
+      groupHtml(
+        "personCardGroupBehavior",
+        "personCardGroupBehaviorHint",
+        listHtml(
+          switchHtml(
+            "showPersonMiniProfile",
+            draft.showPersonMiniProfile,
+            t("showPersonMiniProfile"),
+            t("showPersonMiniProfileHint")
+          )
+        )
+      ),
+      groupHtml(
+        "personCardGroupContent",
+        "personCardGroupContentHint",
+        listHtml(
+          switchHtml(
+            "pmpShowBio",
+            draft.pmpShowBio,
+            t("pmpShowBio"),
+            t("pmpShowBioHint")
+          ),
+          switchHtml(
+            "pmpShowProgress",
+            draft.pmpShowProgress,
+            t("pmpShowProgress"),
+            t("pmpShowProgressHint")
+          ),
+          switchHtml(
+            "pmpShowRecent",
+            draft.pmpShowRecent,
+            t("pmpShowRecent"),
+            t("pmpShowRecentHint")
+          ),
+          switchHtml(
+            "pmpShowBest",
+            draft.pmpShowBest,
+            t("pmpShowBest"),
+            t("pmpShowBestHint")
+          )
+        )
+      )
     )}`
     );
   }
@@ -17745,6 +17973,17 @@
   const ANY = "any";
   const FMP_TARGET = '[data-lbp-fmp="1"]';
   const UMP_TARGET = '[data-lbp-ump="1"]';
+  const PERSON_CARD_TARGETS = [
+    "a.lbp-cast-card",
+    "a.lbp-crew-card",
+    "#tab-panel-cast .lbp-cast-list--enhanced",
+    "#tab-panel-crew .lbp-crew-list--enhanced"
+  ];
+  const PERSON_CARD_FORCE = {
+    showPersonMiniProfile: true,
+    enhanceCast: true,
+    enhanceCrew: true
+  };
   const TRANSLATE_BUTTONS = ".lbp-translate-btn";
   const REVIEW_BUTTON = '.lbp-translate-btn[data-lbp-translate-kind="review"]';
   const REVIEW_TARGETS = [
@@ -17817,6 +18056,42 @@
         force: { enhanceCrew: true }
       }
     ],
+    // Cast & crew mini-cards (person page)
+    showPersonMiniProfile: [
+      {
+        page: FILM,
+        selectors: PERSON_CARD_TARGETS,
+        force: PERSON_CARD_FORCE
+      }
+    ],
+    pmpShowBio: [
+      {
+        page: FILM,
+        selectors: PERSON_CARD_TARGETS,
+        force: PERSON_CARD_FORCE
+      }
+    ],
+    pmpShowProgress: [
+      {
+        page: FILM,
+        selectors: PERSON_CARD_TARGETS,
+        force: PERSON_CARD_FORCE
+      }
+    ],
+    pmpShowRecent: [
+      {
+        page: FILM,
+        selectors: PERSON_CARD_TARGETS,
+        force: PERSON_CARD_FORCE
+      }
+    ],
+    pmpShowBest: [
+      {
+        page: FILM,
+        selectors: PERSON_CARD_TARGETS,
+        force: PERSON_CARD_FORCE
+      }
+    ],
     // Film mini-profile / posters
     showFilmMiniProfile: [
       {
@@ -17842,6 +18117,11 @@
         page: USERS,
         selectors: [UMP_TARGET],
         force: { showUserMiniProfile: true }
+      },
+      {
+        page: FILM,
+        selectors: PERSON_CARD_TARGETS,
+        force: PERSON_CARD_FORCE
       }
     ],
     fmpShowCommunityRating: [
@@ -18344,6 +18624,12 @@
     "umpShowRecent",
     "umpShowLevels"
   ]);
+  const PMP_DEPENDENT_KEYS = Object.freeze([
+    "pmpShowBio",
+    "pmpShowProgress",
+    "pmpShowRecent",
+    "pmpShowBest"
+  ]);
   let state = null;
   let closing = null;
   let viewportFrame = 0;
@@ -18498,6 +18784,10 @@
     const userCardsOn = draft.showUserMiniProfile !== false;
     for (const key of UMP_DEPENDENT_KEYS) {
       setRowDisabled(row(key), !userCardsOn);
+    }
+    const personCardsOn = draft.showPersonMiniProfile !== false;
+    for (const key of PMP_DEPENDENT_KEYS) {
+      setRowDisabled(row(key), !personCardsOn);
     }
     setRowDisabled(
       (_a = root.querySelector("#lbp-fmp-open-mode")) == null ? void 0 : _a.closest(".lbp-field"),

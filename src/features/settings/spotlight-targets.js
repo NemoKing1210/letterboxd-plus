@@ -18,6 +18,7 @@ export const NO_SPOTLIGHT = Object.freeze([
   'cacheHours',
   'cacheFilmMiniProfile',
   'cacheUserMiniProfile',
+  'cachePersonMiniProfile',
   'cacheRottenTomatoes',
   'cacheMetacritic',
   'cacheTranslations',
@@ -31,6 +32,17 @@ const ANY = 'any';
 
 const FMP_TARGET = '[data-lbp-fmp="1"]';
 const UMP_TARGET = '[data-lbp-ump="1"]';
+const PERSON_CARD_TARGETS = [
+  'a.lbp-cast-card',
+  'a.lbp-crew-card',
+  '#tab-panel-cast .lbp-cast-list--enhanced',
+  '#tab-panel-crew .lbp-crew-list--enhanced',
+];
+const PERSON_CARD_FORCE = {
+  showPersonMiniProfile: true,
+  enhanceCast: true,
+  enhanceCrew: true,
+};
 const TRANSLATE_BUTTONS = '.lbp-translate-btn';
 const REVIEW_BUTTON =
   '.lbp-translate-btn[data-lbp-translate-kind="review"]';
@@ -108,6 +120,43 @@ export const SPOTLIGHT_TARGETS = Object.freeze({
     },
   ],
 
+  // Cast & crew mini-cards (person page)
+  showPersonMiniProfile: [
+    {
+      page: FILM,
+      selectors: PERSON_CARD_TARGETS,
+      force: PERSON_CARD_FORCE,
+    },
+  ],
+  pmpShowBio: [
+    {
+      page: FILM,
+      selectors: PERSON_CARD_TARGETS,
+      force: PERSON_CARD_FORCE,
+    },
+  ],
+  pmpShowProgress: [
+    {
+      page: FILM,
+      selectors: PERSON_CARD_TARGETS,
+      force: PERSON_CARD_FORCE,
+    },
+  ],
+  pmpShowRecent: [
+    {
+      page: FILM,
+      selectors: PERSON_CARD_TARGETS,
+      force: PERSON_CARD_FORCE,
+    },
+  ],
+  pmpShowBest: [
+    {
+      page: FILM,
+      selectors: PERSON_CARD_TARGETS,
+      force: PERSON_CARD_FORCE,
+    },
+  ],
+
   // Film mini-profile / posters
   showFilmMiniProfile: [
     {
@@ -133,6 +182,11 @@ export const SPOTLIGHT_TARGETS = Object.freeze({
       page: USERS,
       selectors: [UMP_TARGET],
       force: { showUserMiniProfile: true },
+    },
+    {
+      page: FILM,
+      selectors: PERSON_CARD_TARGETS,
+      force: PERSON_CARD_FORCE,
     },
   ],
   fmpShowCommunityRating: [

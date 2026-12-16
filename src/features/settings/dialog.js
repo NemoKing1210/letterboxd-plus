@@ -73,6 +73,13 @@ const UMP_DEPENDENT_KEYS = Object.freeze([
   'umpShowLevels',
 ]);
 
+const PMP_DEPENDENT_KEYS = Object.freeze([
+  'pmpShowBio',
+  'pmpShowProgress',
+  'pmpShowRecent',
+  'pmpShowBest',
+]);
+
 let state = null;
 let closing = null;
 let viewportFrame = 0;
@@ -254,6 +261,10 @@ function syncDependentControls(root, draft) {
   const userCardsOn = draft.showUserMiniProfile !== false;
   for (const key of UMP_DEPENDENT_KEYS) {
     setRowDisabled(row(key), !userCardsOn);
+  }
+  const personCardsOn = draft.showPersonMiniProfile !== false;
+  for (const key of PMP_DEPENDENT_KEYS) {
+    setRowDisabled(row(key), !personCardsOn);
   }
 
   setRowDisabled(
