@@ -29,6 +29,32 @@ function peekCachedProfile(personPath, settings) {
   return peekCachedPersonMiniProfile(personPath, settings.cacheHours);
 }
 
+function capturePopoverFocus(el) {
+  const active = document.activeElement;
+  if (!active || !el.contains(active)) return '';
+  return active.getAttribute?.('data-lbp-pmp-focus') || 'open';
+}
+
+function restorePopoverFocus(el, key) {
+  if (!key) return;
+  const target =
+    el.querySelector(`[data-lbp-pmp-focus="${key}"]`) ||
+    el.querySelector('[data-lbp-pmp-focus]');
+  target?.focus({ preventScroll: true });
+}
+
+function replacePopoverContent(el, html) {
+  const focusKey = capturePopoverFocus(el);
+  if (focusKey) state.repainting = true;
+  el.innerHTML = html;
+  if (focusKey) {
+    restorePopoverFocus(el, focusKey);
+    requestAnimationFrame(() => {
+      state.repainting = false;
+    });
+  }
+}
+
 async function paintCard(anchor, ctx, { soft = false } = {}) {
   const el = ensurePopover();
   el.classList.toggle(
@@ -36,7 +62,7 @@ async function paintCard(anchor, ctx, { soft = false } = {}) {
     Boolean(ctx.loadingProfile && !ctx.profile),
   );
   if (soft) el.classList.remove('is-ready');
-  el.innerHTML = renderCard(ctx);
+  replacePopoverContent(el, renderCard(ctx));
   openPopover(el);
   if (soft) {
     void el.offsetWidth;
@@ -53,7 +79,10 @@ async function paintCard(anchor, ctx, { soft = false } = {}) {
 function paintError(anchor, hit) {
   const el = ensurePopover();
   el.classList.remove('is-loading', 'is-ready');
-  el.innerHTML = renderError({ path: hit.path, nameHint: hit.nameHint });
+  replacePopoverContent(
+    el,
+    renderError({ path: hit.path, nameHint: hit.nameHint }),
+  );
   openPopover(el);
   void el.offsetWidth;
   requestAnimationFrame(() => {
@@ -241,6 +270,7 @@ function onFocusIn(event) {
 
 function onFocusOut(event) {
   if (currentSettings().showPersonMiniProfile === false) return;
+  if (state.repainting) return;
   if (!state.popoverEl?.classList.contains('is-open')) return;
   const trigger = state.activeTrigger;
   const related = event.relatedTarget;
@@ -372,9 +402,9 @@ function bindPersonMiniProfiles() {
 export function schedulePersonMiniProfiles(settings) {
   setSettingsRef(settings || currentSettings());
   if (
-    state.popoverEl?.classList.contains('is-open') &&
     state.activeTrigger &&
-    !state.activeTrigger.matches?.(TRIGGER_SELECTOR)
+    (!state.activeTrigger.isConnected ||
+      !state.activeTrigger.matches?.(TRIGGER_SELECTOR))
   ) {
     hidePopover({ immediate: true });
   }

@@ -225,7 +225,7 @@ function renderFooter(ctx) {
   const path = personPathOf(ctx);
   return `
     <footer class="lbp-pmp__footer">
-      <a class="button -action lbp-pmp__cta" href="${escapeAttr(path)}">${escapeHtml(t('miniPersonOpen'))}</a>
+      <a class="button -action lbp-pmp__cta" href="${escapeAttr(path)}" data-lbp-pmp-focus="open">${escapeHtml(t('miniPersonOpen'))}</a>
     </footer>
   `;
 }

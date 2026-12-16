@@ -23,6 +23,7 @@ export const state = {
   personFetches: new Map(),
   openedByKeyboard: false,
   suppressFocusOpenFor: null,
+  repainting: false,
 };
 
 export function currentSettings() {

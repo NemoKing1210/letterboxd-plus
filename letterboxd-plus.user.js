@@ -13009,7 +13009,8 @@
     fetchSeq: 0,
     personFetches: /* @__PURE__ */ new Map(),
     openedByKeyboard: false,
-    suppressFocusOpenFor: null
+    suppressFocusOpenFor: null,
+    repainting: false
   };
   function currentSettings() {
     return state$1.settingsRef || DEFAULT_SETTINGS_FALLBACK;
@@ -13091,6 +13092,8 @@
   }
   function hidePopover({ immediate = false } = {}) {
     if (!state$1.popoverEl) return;
+    state$1.fetchSeq += 1;
+    state$1.activePath = "";
     window.clearTimeout(state$1.leaveTimer);
     if (state$1.leaveHandler) {
       state$1.popoverEl.removeEventListener("transitionend", state$1.leaveHandler);
@@ -13540,6 +13543,11 @@
   }
   function parseRatingPageFilms(html) {
     const doc = new DOMParser().parseFromString(String(html || ""), "text/html");
+    if (!doc.querySelector(
+      "h1.contextual-title, .poster-grid, section.progress-panel, .contributor-image"
+    )) {
+      throw new Error("Unexpected Letterboxd person rating page.");
+    }
     return parsePersonFilms(doc, TOP_RATED_LIMIT);
   }
   async function fetchPersonMiniProfile(personPath, cacheHours, { persistCache = true } = {}) {
@@ -13809,7 +13817,7 @@
     const path = personPathOf(ctx);
     return `
     <footer class="lbp-pmp__footer">
-      <a class="button -action lbp-pmp__cta" href="${escapeAttr(path)}">${escapeHtml(t("miniPersonOpen"))}</a>
+      <a class="button -action lbp-pmp__cta" href="${escapeAttr(path)}" data-lbp-pmp-focus="open">${escapeHtml(t("miniPersonOpen"))}</a>
     </footer>
   `;
   }
@@ -13874,6 +13882,28 @@
     if (settings2.cachePersonMiniProfile === false) return null;
     return peekCachedPersonMiniProfile(personPath, settings2.cacheHours);
   }
+  function capturePopoverFocus(el) {
+    var _a;
+    const active2 = document.activeElement;
+    if (!active2 || !el.contains(active2)) return "";
+    return ((_a = active2.getAttribute) == null ? void 0 : _a.call(active2, "data-lbp-pmp-focus")) || "open";
+  }
+  function restorePopoverFocus(el, key) {
+    if (!key) return;
+    const target = el.querySelector(`[data-lbp-pmp-focus="${key}"]`) || el.querySelector("[data-lbp-pmp-focus]");
+    target == null ? void 0 : target.focus({ preventScroll: true });
+  }
+  function replacePopoverContent(el, html) {
+    const focusKey = capturePopoverFocus(el);
+    if (focusKey) state$1.repainting = true;
+    el.innerHTML = html;
+    if (focusKey) {
+      restorePopoverFocus(el, focusKey);
+      requestAnimationFrame(() => {
+        state$1.repainting = false;
+      });
+    }
+  }
   async function paintCard$1(anchor, ctx, { soft = false } = {}) {
     const el = ensurePopover();
     el.classList.toggle(
@@ -13881,7 +13911,7 @@
       Boolean(ctx.loadingProfile && !ctx.profile)
     );
     if (soft) el.classList.remove("is-ready");
-    el.innerHTML = renderCard$1(ctx);
+    replacePopoverContent(el, renderCard$1(ctx));
     openPopover(el);
     if (soft) {
       void el.offsetWidth;
@@ -13897,7 +13927,10 @@
   function paintError(anchor, hit) {
     const el = ensurePopover();
     el.classList.remove("is-loading", "is-ready");
-    el.innerHTML = renderError$1({ path: hit.path, nameHint: hit.nameHint });
+    replacePopoverContent(
+      el,
+      renderError$1({ path: hit.path, nameHint: hit.nameHint })
+    );
     openPopover(el);
     void el.offsetWidth;
     requestAnimationFrame(() => {
@@ -14059,6 +14092,7 @@
   function onFocusOut(event) {
     var _a, _b, _c;
     if (currentSettings().showPersonMiniProfile === false) return;
+    if (state$1.repainting) return;
     if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
     const trigger = state$1.activeTrigger;
     const related = event.relatedTarget;
@@ -14173,9 +14207,9 @@
     window.addEventListener("resize", onScrollOrResize$1);
   }
   function schedulePersonMiniProfiles(settings2) {
-    var _a, _b, _c;
+    var _a, _b;
     setSettingsRef(settings2 || currentSettings());
-    if (((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open")) && state$1.activeTrigger && !((_c = (_b = state$1.activeTrigger).matches) == null ? void 0 : _c.call(_b, TRIGGER_SELECTOR))) {
+    if (state$1.activeTrigger && (!state$1.activeTrigger.isConnected || !((_b = (_a = state$1.activeTrigger).matches) == null ? void 0 : _b.call(_a, TRIGGER_SELECTOR)))) {
       hidePopover({ immediate: true });
     }
     bindPersonMiniProfiles();

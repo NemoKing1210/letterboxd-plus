@@ -80,6 +80,13 @@ export function deriveRecentFilms(
 
 function parseRatingPageFilms(html) {
   const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+  if (
+    !doc.querySelector(
+      'h1.contextual-title, .poster-grid, section.progress-panel, .contributor-image',
+    )
+  ) {
+    throw new Error('Unexpected Letterboxd person rating page.');
+  }
   return parsePersonFilms(doc, TOP_RATED_LIMIT);
 }
 

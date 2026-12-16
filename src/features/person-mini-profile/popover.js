@@ -94,6 +94,8 @@ function finishHidePopover() {
 
 export function hidePopover({ immediate = false } = {}) {
   if (!state.popoverEl) return;
+  state.fetchSeq += 1;
+  state.activePath = '';
   window.clearTimeout(state.leaveTimer);
   if (state.leaveHandler) {
     state.popoverEl.removeEventListener('transitionend', state.leaveHandler);
