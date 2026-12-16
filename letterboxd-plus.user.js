@@ -7,7 +7,7 @@
 // @name:fr            Letterboxd Plus
 // @name:zh-CN         Letterboxd Plus
 // @namespace          https://github.com/NemoKing1210/letterboxd-plus
-// @version            0.27.1
+// @version            0.27.2
 // @author             NemoKing1210
 // @description        Adds external ratings, film hover mini-cards, and enhanced cast to Letterboxd
 // @description:ru     Добавляет в Letterboxd внешние рейтинги, мини-карточки фильмов и карточки актёров
@@ -6305,7 +6305,7 @@
   var _GM_registerMenuCommand = /* @__PURE__ */ (() => typeof GM_registerMenuCommand != "undefined" ? GM_registerMenuCommand : void 0)();
   var _GM_setValue = /* @__PURE__ */ (() => typeof GM_setValue != "undefined" ? GM_setValue : void 0)();
   var _GM_xmlhttpRequest = /* @__PURE__ */ (() => typeof GM_xmlhttpRequest != "undefined" ? GM_xmlhttpRequest : void 0)();
-  const version = "0.27.1";
+  const version = "0.27.2";
   const pkg = {
     version
   };
@@ -13050,7 +13050,8 @@
     personFetches: /* @__PURE__ */ new Map(),
     openedByKeyboard: false,
     suppressFocusOpenFor: null,
-    repainting: false
+    repainting: false,
+    pointerDownInsidePopover: false
   };
   function currentSettings() {
     return state$1.settingsRef || DEFAULT_SETTINGS_FALLBACK;
@@ -14135,12 +14136,19 @@
     void showForTrigger(hit.trigger, hit);
   }
   function onDocumentPointerDown$1(event) {
-    var _a;
+    var _a, _b;
+    const insidePopover = Boolean((_a = state$1.popoverEl) == null ? void 0 : _a.contains(event.target));
+    state$1.pointerDownInsidePopover = insidePopover;
     if (!isContextMenuMode$1()) return;
-    if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
-    if (state$1.popoverEl.contains(event.target)) return;
+    if (!((_b = state$1.popoverEl) == null ? void 0 : _b.classList.contains("is-open"))) return;
+    if (insidePopover) return;
     if (event.button === 2 && resolveTrigger(event.target)) return;
     hidePopover();
+  }
+  function clearPointerDownInsidePopover() {
+    window.setTimeout(() => {
+      state$1.pointerDownInsidePopover = false;
+    }, 0);
   }
   function onFocusIn(event) {
     var _a, _b, _c;
@@ -14169,13 +14177,21 @@
     void showForTrigger(hit.trigger, hit);
   }
   function onFocusOut(event) {
-    var _a, _b, _c;
+    var _a, _b, _c, _d, _e;
     if (currentSettings().showPersonMiniProfile === false) return;
     if (state$1.repainting) return;
     if (!((_a = state$1.popoverEl) == null ? void 0 : _a.classList.contains("is-open"))) return;
     const trigger = state$1.activeTrigger;
+    const target = event.target;
+    const focusWasInCard = Boolean(
+      trigger && (trigger === target || ((_b = trigger.contains) == null ? void 0 : _b.call(trigger, target))) || ((_c = state$1.popoverEl) == null ? void 0 : _c.contains(target))
+    );
+    if (!focusWasInCard) return;
+    const pointerWasInside = state$1.pointerDownInsidePopover;
+    state$1.pointerDownInsidePopover = false;
+    if (pointerWasInside) return;
     const related = event.relatedTarget;
-    if (related && (((_b = trigger == null ? void 0 : trigger.contains) == null ? void 0 : _b.call(trigger, related)) || trigger === related || ((_c = state$1.popoverEl) == null ? void 0 : _c.contains(related)))) {
+    if (related && (((_d = trigger == null ? void 0 : trigger.contains) == null ? void 0 : _d.call(trigger, related)) || trigger === related || ((_e = state$1.popoverEl) == null ? void 0 : _e.contains(related)))) {
       return;
     }
     scheduleFocusClose();
@@ -14279,6 +14295,12 @@
     document.addEventListener("pointerout", onPointerOut$1, true);
     document.addEventListener("contextmenu", onContextMenu$1, true);
     document.addEventListener("pointerdown", onDocumentPointerDown$1, true);
+    document.addEventListener("pointerup", clearPointerDownInsidePopover, true);
+    document.addEventListener(
+      "pointercancel",
+      clearPointerDownInsidePopover,
+      true
+    );
     document.addEventListener("focusin", onFocusIn, true);
     document.addEventListener("focusout", onFocusOut, true);
     document.addEventListener("keydown", onDocumentKeydown$1, true);

@@ -232,11 +232,19 @@ function onContextMenu(event) {
 }
 
 function onDocumentPointerDown(event) {
+  const insidePopover = Boolean(state.popoverEl?.contains(event.target));
+  state.pointerDownInsidePopover = insidePopover;
   if (!isContextMenuMode()) return;
   if (!state.popoverEl?.classList.contains('is-open')) return;
-  if (state.popoverEl.contains(event.target)) return;
+  if (insidePopover) return;
   if (event.button === 2 && resolveTrigger(event.target)) return;
   hidePopover();
+}
+
+function clearPointerDownInsidePopover() {
+  window.setTimeout(() => {
+    state.pointerDownInsidePopover = false;
+  }, 0);
 }
 
 function onFocusIn(event) {
@@ -273,6 +281,15 @@ function onFocusOut(event) {
   if (state.repainting) return;
   if (!state.popoverEl?.classList.contains('is-open')) return;
   const trigger = state.activeTrigger;
+  const target = event.target;
+  const focusWasInCard = Boolean(
+    (trigger && (trigger === target || trigger.contains?.(target))) ||
+      state.popoverEl?.contains(target),
+  );
+  if (!focusWasInCard) return;
+  const pointerWasInside = state.pointerDownInsidePopover;
+  state.pointerDownInsidePopover = false;
+  if (pointerWasInside) return;
   const related = event.relatedTarget;
   if (
     related &&
@@ -392,6 +409,12 @@ function bindPersonMiniProfiles() {
   document.addEventListener('pointerout', onPointerOut, true);
   document.addEventListener('contextmenu', onContextMenu, true);
   document.addEventListener('pointerdown', onDocumentPointerDown, true);
+  document.addEventListener('pointerup', clearPointerDownInsidePopover, true);
+  document.addEventListener(
+    'pointercancel',
+    clearPointerDownInsidePopover,
+    true,
+  );
   document.addEventListener('focusin', onFocusIn, true);
   document.addEventListener('focusout', onFocusOut, true);
   document.addEventListener('keydown', onDocumentKeydown, true);

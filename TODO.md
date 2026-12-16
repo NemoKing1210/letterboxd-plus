@@ -154,7 +154,7 @@ stop being useful.
 
 ### LBP-007 — Cast and crew person mini-cards
 
-- **Priority:** P1 · **Area:** cast / crew · **Status:** done in v0.27.1
+- **Priority:** P1 · **Area:** cast / crew · **Status:** done in v0.27.2
 - **Blocked by:** —
 - **Context:** Enhanced Cast and Crew cards already load portraits from public Letterboxd person pages, but hovering them did nothing while film and member mini-cards existed. Person pages expose a portrait, bio, watched progress, the full filmography in one response, and a rating-sorted route (`/by/rating/`), enabling a fast mini-card without extra scraping.
 - **Approach:** Add `src/api/person-profile.js` parsing base person pages and rating order through the shared queued loader in `letterboxd-person.js`, with in-memory base summaries and a `person:mini:v2:` cache under a new `person` cache type. Poster URLs for selected recent/best films are resolved from Letterboxd's `/film/{slug}/poster/std/150/` JSON endpoint because raw person HTML only has lazy placeholders. Add `src/features/person-mini-profile/` for skeleton/card rendering, hover/context/keyboard popovers, nested film mini-cards from poster links, and Film-tab settings with live preview and spotlight. Add strings to all seven locales.
@@ -169,7 +169,7 @@ stop being useful.
   - [x] `docs/letterboxd-dom/person-page.md` and all localized READMEs updated.
 - **Verify:** `npm run ci`, `cd site && npm test && npm run build`; live Letterboxd checks in the user's browser covered parser output, partial `/by/rating/` failure (not cached), hover/context/keyboard flows, nested cards, settings preview, and cache stats/clear.
 - **Risks / open questions:** Letterboxd DOM may change; the rating-sorted order can include low-vote titles and numeric scores are intentionally not shown. Person pages can be large, so requests are queued, cached, and never preloaded. Scores later would require per-film JSON requests.
-- **Release:** [v0.27.0 feature](CHANGELOG.md#0270---2026-12-16); [v0.27.1 poster fix](CHANGELOG.md#0271---2026-12-16).
+- **Release:** [v0.27.0 feature](CHANGELOG.md#0270---2026-12-16); [v0.27.1 poster fix](CHANGELOG.md#0271---2026-12-16); [v0.27.2 click fix](CHANGELOG.md#0272---2026-12-16).
 
 ### LBP-006 — Refresh the project favicon
 

@@ -24,6 +24,7 @@ export const state = {
   openedByKeyboard: false,
   suppressFocusOpenFor: null,
   repainting: false,
+  pointerDownInsidePopover: false,
 };
 
 export function currentSettings() {

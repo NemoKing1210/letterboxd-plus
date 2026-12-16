@@ -30,7 +30,7 @@ Kompatibel mit [Tampermonkey](https://www.tampermonkey.net/),
 [ScriptCat](https://scriptcat.org/) und anderen Managern, die den
 Metadatenblock `// ==UserScript==` unterstützen.
 
-> **Status:** `0.27.1`. Enthält Wertungen, erweiterte Besetzung und Crew, Film-,
+> **Status:** `0.27.2`. Enthält Wertungen, erweiterte Besetzung und Crew, Film-,
 > Mitglieder- sowie Besetzungs- und Crew-Minikarten, Übersetzung, Cache-Steuerung
 > und eine Oberfläche in sieben Sprachen. Weitere Letterboxd-Verbesserungen können als
 > unabhängige Module ergänzt werden.

@@ -22,7 +22,7 @@ Letterboxd Plus 在影片页面加入 Rotten Tomatoes 和 Metacritic 评分，�
 [Greasemonkey](https://www.greasespot.net/)、
 [ScriptCat](https://scriptcat.org/) 以及其他支持 `// ==UserScript==` 元数据块的用户脚本管理器。
 
-> **状态：** `0.27.1`。包含评分、增强演职员、影片、会员和演职员迷你卡片、翻译、缓存控制以及七种界面语言。后续的 Letterboxd 增强功能可以作为独立模块添加。
+> **状态：** `0.27.2`。包含评分、增强演职员、影片、会员和演职员迷你卡片、翻译、缓存控制以及七种界面语言。后续的 Letterboxd 增强功能可以作为独立模块添加。
 
 > `@updateURL` / `@downloadURL` 指向 GitHub 的 `main` 分支 —— 下方的直接安装链接始终提供最新版本。
 

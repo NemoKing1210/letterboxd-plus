@@ -2,6 +2,15 @@
 
 All notable changes to Letterboxd Plus are documented in this file.
 
+## [0.27.2] - 2026-12-16
+
+### Fixed
+
+- Keep cast & crew person mini-cards open when clicking non-focusable content
+  inside the card. A `focusout` from a focused trigger (for example after a
+  context-menu open) no longer closes the card, and unrelated page focusout
+  events are ignored.
+
 ## [0.27.1] - 2026-12-16
 
 ### Fixed
